@@ -35,8 +35,8 @@ between pages, Lighthouse (mobile) on the live deployment, and HTTP checks of ev
 
 ## Opportunities (nice to have)
 
-- [x] One generic `og.png` for every page: per-page social images now show each page's headline
-  (`opengraph-image.tsx` routes; `vercel.json` serves them as `image/png`).
+- [x] One generic `og.png` for every page: per-page social images now show each page's headline,
+  written as real files at `/og/<page>.png` (`src/app/og/[file]/route.ts`).
 - [x] Sitemap `lastmod` was the build time on every page, which tells crawlers that every page changed on
   every deploy; `changefreq`/`priority` are ignored by Google. Now a single content date.
 - [x] `Host:` in robots.txt is a Yandex-only directive; removed.
@@ -58,3 +58,41 @@ between pages, Lighthouse (mobile) on the live deployment, and HTTP checks of ev
 - Lighthouse on the live site (mobile): performance 97–98, SEO 100, accessibility 100, best practices 100;
   LCP 1.6–2.1 s, CLS 0.
 - llms.txt and llms-full.txt for AI assistants.
+
+---
+
+# Re-audit after fixes (live site, 2026-12-20)
+
+**Pages analyzed**: 33 (every sitemap URL fetched from the live site)
+**Overall score**: 88/100 (was 72)
+
+## Critical issues
+
+- [x] **Share images didn't load cleanly** (found in this re-audit, caused by the first round of fixes):
+  each `og:image` answered with a 308 redirect to a trailing-slash URL, then `application/octet-stream`.
+  Facebook, LinkedIn and X can refuse that. Fixed: images are now real `.png` files at `/og/<page>.png`.
+
+## Warnings
+
+- [ ] **Comparison pages still 77% identical** (9 pages, 637–652 words each). Unchanged; needs per-tool content.
+- [ ] **Sign-up / log-in / docs links go to `guides.locatify.com`**: they work (all 25 outbound links return 200),
+  but the address is awaiting confirmation.
+
+## Opportunities
+
+- [ ] `hello@useronboarder.com` contact address and pricing are still placeholders.
+- [ ] `sameAs` profile links in the Organization schema once social profiles exist.
+- [ ] Homepage total blocking time 280 ms in one Lighthouse run (others 100–150 ms): the demo-tabs and
+  video client code; fine today, watch it if more client components are added.
+
+## Passing
+
+- All 33 sitemap URLs return 200; URLs without a trailing slash 308 to the canonical form; unknown URLs 404;
+  HTTPS with HSTS preload.
+- Canonicals, sitemap, robots.txt and llms.txt all on `onboarding-website-three.vercel.app`.
+- Titles 45–60 characters and unique; descriptions under 160 and unique; one h1 per page; no heading skips.
+- Open Graph and Twitter tags on every page; JSON-LD valid (Organization, WebSite, SoftwareApplication,
+  FAQPage, BreadcrumbList, ItemList).
+- No broken internal links, no orphans, no broken outbound links.
+- Lighthouse (mobile, live): SEO 100, accessibility 100, best practices 100, performance 93–99;
+  LCP 1.8–2.2 s, CLS 0.
