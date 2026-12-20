@@ -34,6 +34,7 @@ Deploy the `out/` folder to any static host (Vercel, Netlify, Cloudflare Pages, 
 - Unique `<title>`, meta description and canonical per page (`src/lib/seo.ts`)
 - Open Graph / Twitter cards with `public/og.png` (regenerate: `node scripts/og.mjs`, needs Playwright)
 - JSON-LD: Organization, WebSite, SoftwareApplication with offers, FAQPage, BreadcrumbList, ItemList
+- AI assistants: `robots.txt` names and allows the ChatGPT, Claude, Gemini, Copilot, Perplexity, Apple, Meta and other AI crawlers; `/llms.txt` (index) and `/llms-full.txt` (full text) are generated from the same data as the pages (`src/lib/llms.ts`)
 - `sitemap.xml`, `robots.txt`, web manifest, one `<h1>` per page, semantic sections, skip link, alt/aria labels
 - Static HTML, self-hosted fonts (`next/font`), lazy video with poster frames
 

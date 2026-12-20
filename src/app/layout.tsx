@@ -22,6 +22,9 @@ export const viewport: Viewport = { themeColor: "#7c5cff", width: "device-width"
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${manrope.variable} ${mono.variable}`}>
+      <head>
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary" />
+      </head>
       <body className="font-sans">
         <Header />
         <main id="main">{children}</main>

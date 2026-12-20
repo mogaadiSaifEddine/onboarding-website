@@ -111,7 +111,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "Which frameworks does it work with?",
-    a: "Any web app: React, Next.js, Angular, Vue, Svelte or plain HTML. Single-page-app navigation is detected automatically, so guides follow route changes without extra code.",
+    a: "Any web app: React, Next.js, Angular, Vue or plain HTML. Single-page-app navigation is detected automatically, so guides follow route changes without extra code.",
   },
   {
     q: "Will it slow my app down?",
