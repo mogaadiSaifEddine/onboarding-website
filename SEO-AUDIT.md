@@ -124,3 +124,11 @@ Still open (owner decisions):
 - [ ] "Talk to us" CTA emails `hello@useronboarder.com`, a domain that can't receive mail. Left as is (CTA links unchanged on request).
 - [ ] Software rich results in Google need real `aggregateRating` / reviews; add them once you have genuine reviews (never invent them).
 - [ ] Verify the site in Search Console and Bing Webmaster Tools; add `sameAs` once social profiles exist.
+
+## Seobility check (homepage, 83%) – fixes
+
+- [x] Logo images had empty `alt`: now `alt="User Onboarder"` (the visible name is hidden from screen readers so it isn't read twice).
+- [x] Link text too long: whole cards were links, so the anchor text was the mock UI plus the summary (up to 168 characters). The link is now only the card's title and still covers the whole card, so clicking anywhere on it works as before.
+- [x] 34 headings: FAQ questions and footer column titles are no longer headings (34 → 21 on the homepage).
+- [x] H1 lacked title words: H1 is now "No-code user onboarding. Built on your own app."
+- Not fixable in code: subdomain hosting (use a custom domain), backlinks (1 referring domain), repeated anchors (header and footer nav), sharing buttons (not needed for a B2B site).

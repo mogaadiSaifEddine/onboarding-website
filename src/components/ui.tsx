@@ -11,8 +11,8 @@ export function Logo({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2 font-extrabold tracking-tight text-gray-900 ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/logo.svg" alt="" width={28} height={28} />
-      {SITE_NAME}
+      <img src="/logo.svg" alt={SITE_NAME} width={28} height={28} />
+      <span aria-hidden>{SITE_NAME}</span>
     </span>
   );
 }
@@ -86,8 +86,8 @@ export function Footer() {
         <div>
           <span className="inline-flex items-center gap-2 font-extrabold tracking-tight text-white">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.svg" alt="" width={28} height={28} />
-            {SITE_NAME}
+            <img src="/logo.svg" alt={SITE_NAME} width={28} height={28} />
+            <span aria-hidden>{SITE_NAME}</span>
           </span>
           <p className="mt-3 max-w-xs text-[14px] leading-relaxed text-gray-400">
             Onboarding that lives inside your product: tours, checklists, surveys and help, built without code.
@@ -98,7 +98,7 @@ export function Footer() {
         </div>
         {cols.map((c) => (
           <div key={c.title}>
-            <h2 className="text-[13px] font-bold uppercase tracking-wider text-white">{c.title}</h2>
+            <p className="text-[13px] font-bold uppercase tracking-wider text-white">{c.title}</p>
             <ul className="mt-2 text-[14px]">
               {c.items.map(([label, href]) => (
                 <li key={label}>
@@ -203,7 +203,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
       {items.map((f) => (
         <details key={f.q} className="group">
           <summary className="flex min-h-11 items-center justify-between gap-6 py-5 text-left text-[17px] font-bold text-gray-900 hover:text-brand-700">
-            <h3>{f.q}</h3>
+            <span>{f.q}</span>
             <svg viewBox="0 0 20 20" className="h-5 w-5 flex-none text-gray-500 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M5 8l5 5 5-5" />
             </svg>

@@ -72,7 +72,7 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
                 <p className="text-[12px] font-bold uppercase tracking-wider text-brand-700">This afternoon</p>
                 <p className="mt-1 flex items-center gap-2 text-lg font-extrabold text-gray-900">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/logo.svg" alt="" width={24} height={24} /> {SITE_NAME}
+                  <img src="/logo.svg" alt={SITE_NAME} width={24} height={24} /> <span aria-hidden>{SITE_NAME}</span>
                 </p>
                 <ul className="mt-3 space-y-1.5 text-[13px] font-semibold text-gray-700">
                   {focus.map((x) => x.f.name).map((t) => (

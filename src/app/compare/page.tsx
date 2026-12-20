@@ -49,7 +49,7 @@ export default function CompareHub() {
             </div>
             <div className="mx-auto mt-6 flex w-fit items-center gap-3 rounded-2xl bg-white px-5 py-3 shadow-xl ring-2 ring-brand-500" aria-hidden>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.svg" alt="" width={28} height={28} />
+              <img src="/logo.svg" alt={SITE_NAME} width={28} height={28} />
               <span className="font-extrabold text-gray-900">{SITE_NAME}</span>
               <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-[12px] font-bold text-emerald-800">Free to try</span>
             </div>
@@ -60,12 +60,14 @@ export default function CompareHub() {
       <section id="tools" className="px-5 pb-20">
         <div className="mx-auto grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {competitors.map((c) => (
-            <Link key={c.id} href={`/compare/${c.slug}/`} className="card group flex flex-col p-7">
+            <div key={c.id} className="card group relative has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-brand-500 flex flex-col p-7">
               <p className="text-[13px] font-bold uppercase tracking-wider text-gray-500">vs {c.name}</p>
-              <h2 className="mt-2 text-xl font-extrabold text-gray-900 group-hover:text-brand-700">{c.name} alternative</h2>
+              <h2 className="mt-2 text-xl font-extrabold text-gray-900 group-hover:text-brand-700">
+                <Link href={`/compare/${c.slug}/`} className="after:absolute after:inset-0 after:rounded-[inherit] after:content-[''] focus-visible:outline-none">{c.name} alternative</Link>
+              </h2>
               <p className="mt-2 flex-1 leading-relaxed text-gray-600">{c.angle}</p>
-              <span className="mt-4 text-[14px] font-bold text-brand-600">Compare →</span>
-            </Link>
+              <span className="mt-4 text-[14px] font-bold text-brand-600" aria-hidden>Compare →</span>
+            </div>
           ))}
         </div>
         <p className="mx-auto mt-8 max-w-6xl text-[12px] text-gray-500">All product names are trademarks of their respective owners and are used only to identify them.</p>

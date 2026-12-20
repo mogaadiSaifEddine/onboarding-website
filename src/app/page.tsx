@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Headline, Panel, PatternArt } from "@/components/blocks";
+import { FeatureCard, Headline, Panel } from "@/components/blocks";
 import { DemoTabs, type DemoTab } from "@/components/demo-tabs";
 import { HeroMock } from "@/components/hero-mock";
 import { Check, ClosingCta, Faq, IconTile, JsonLd } from "@/components/ui";
@@ -69,8 +69,8 @@ export default function Home() {
           <div>
             <Headline
               as="h1"
-              eyebrow="No-code user onboarding"
-              title="Product tours, checklists and surveys."
+              eyebrow="Product tours · Checklists · Surveys"
+              title="No-code user onboarding."
               accent="Built on your own app."
               intro="Show every new user the way in. Point at the real buttons in your product, write the step right there, and publish without a release. Then see exactly who finished."
             />
@@ -127,13 +127,7 @@ export default function Home() {
           </div>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {guideTypes.map((f) => (
-              <Link key={f.slug} href={`/features/${f.slug}/`} className="card group overflow-hidden">
-                <PatternArt slug={f.slug} />
-                <div className="p-6">
-                  <h3 className="text-lg font-extrabold text-gray-900 group-hover:text-brand-700">{f.name}</h3>
-                  <p className="mt-1.5 leading-relaxed text-gray-600">{f.summary}</p>
-                </div>
-              </Link>
+              <FeatureCard key={f.slug} slug={f.slug} name={f.name} summary={f.summary} href={`/features/${f.slug}/`} />
             ))}
             <div className="sticky-note flex flex-col justify-center p-7">
               <p className="text-[13px] font-bold uppercase tracking-wider text-gray-700">Also in the box</p>
@@ -173,13 +167,13 @@ export default function Home() {
               const f = platformFeatures.find((x) => x.slug === slug)!;
               return (
                 <li key={slug}>
-                  <Link href={`/features/${slug}/`} className="group flex h-full gap-4 rounded-2xl bg-gray-50 p-5 ring-1 ring-gray-200 transition hover:bg-white hover:ring-brand-300">
+                  <div className="group relative flex h-full gap-4 rounded-2xl bg-gray-50 p-5 ring-1 ring-gray-200 transition hover:bg-white hover:ring-brand-300 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-brand-500">
                     <IconTile name={f.icon} />
                     <span>
-                      <span className="block text-lg font-extrabold text-gray-900 group-hover:text-brand-700">{f.name}</span>
+                      <Link href={`/features/${slug}/`} className="block text-lg font-extrabold text-gray-900 group-hover:text-brand-700 after:absolute after:inset-0 after:rounded-[inherit] after:content-[''] focus-visible:outline-none">{f.name}</Link>
                       <span className="mt-1 block leading-relaxed text-gray-600">{f.summary}</span>
                     </span>
-                  </Link>
+                  </div>
                 </li>
               );
             })}

@@ -390,13 +390,15 @@ export function PageHero({
 /** Illustrated card linking to a feature page (same card as the homepage grid). */
 export function FeatureCard({ slug, name, summary, href }: { slug: string; name: string; summary: string; href: string }) {
   return (
-    <Link href={href} className="card group overflow-hidden">
+    <div className="card group relative has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-brand-500 overflow-hidden">
       <PatternArt slug={slug} />
       <div className="p-6">
-        <h3 className="text-lg font-extrabold text-gray-900 group-hover:text-brand-700">{name}</h3>
+        <h3 className="text-lg font-extrabold text-gray-900 group-hover:text-brand-700">
+          <Link href={href} className="after:absolute after:inset-0 after:rounded-[inherit] after:content-[''] focus-visible:outline-none">{name}</Link>
+        </h3>
         <p className="mt-1.5 leading-relaxed text-gray-600">{summary}</p>
       </div>
-    </Link>
+    </div>
   );
 }
 
