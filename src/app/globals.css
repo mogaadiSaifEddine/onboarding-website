@@ -80,7 +80,7 @@ details[open] .faq-plus { transform: rotate(45deg); }
 @keyframes fade-up { from { opacity: 0; translate: 0 32px; } }
 @keyframes lift-in { from { translate: 0 40px; } }
 @keyframes hero-visual { from { opacity: 0; translate: 0 90px; scale: .9; transform: perspective(1400px) rotateX(22deg); } }
-@keyframes rise { from { opacity: 0; translate: 0 80px; scale: .9; } }
+@keyframes rise { from { opacity: 0; translate: 0 64px; scale: .94; } }
 @keyframes zoom-in { from { translate: 0 80px; scale: .8; } }
 @keyframes pop { from { opacity: 0; scale: .3; } 70% { scale: 1.12; } }
 @keyframes grow-x { to { scale: 1 1; } }
@@ -108,28 +108,25 @@ details[open] .faq-plus { transform: rotate(45deg); }
   .hero-grid > :nth-child(2) { transform-origin: 50% 100%; animation: hero-visual 1.2s .25s cubic-bezier(.16,.8,.24,1) both; }
 
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    /* Cards, list items and FAQ rows rise in as they scroll into view. */
-    .reveal, main .card, main .sticky-note, main details {
+    /* Cards and feature tiles rise in as they scroll into view. Headings, body
+       text and FAQ rows don't animate, so reading is never held up. */
+    .reveal, main .card, main .sticky-note {
       animation: rise auto cubic-bezier(.2,.7,.2,1) backwards;
       animation-timeline: view();
-      animation-range: entry 0% cover 35%;
+      animation-range: entry 0% cover 28%;
     }
-    /* Section headings cascade: eyebrow, then heading, then intro. */
-    .reveal-stack > * { animation: fade-up auto cubic-bezier(.2,.7,.2,1) backwards; animation-timeline: view(); animation-range: entry 0% cover 30%; }
-    .reveal-stack > :nth-child(2) { animation: rise auto cubic-bezier(.2,.7,.2,1) backwards; animation-timeline: view(); animation-range: entry 10% cover 35%; }
-    .reveal-stack > :nth-child(3) { animation-range: entry 25% cover 40%; }
     /* Big demo panels zoom up. */
     main .reveal-zoom { animation: zoom-in auto cubic-bezier(.2,.7,.2,1) backwards; animation-timeline: view(); animation-range: entry 0% cover 40%; }
     /* Stat numbers pop. */
     .stat-num { animation: pop auto cubic-bezier(.2,.7,.2,1) backwards; animation-timeline: view(); animation-range: entry 20% cover 45%; }
     /* Stagger grid columns by offsetting where each one starts. */
-    .grid > :nth-child(3n+2):is(.card, .reveal, .sticky-note) { animation-range: entry 15% cover 42%; }
-    .grid > :nth-child(3n):is(.card, .reveal, .sticky-note) { animation-range: entry 30% cover 50%; }
+    .grid > :nth-child(3n+2):is(.card, .reveal, .sticky-note) { animation-range: entry 12% cover 33%; }
+    .grid > :nth-child(3n):is(.card, .reveal, .sticky-note) { animation-range: entry 24% cover 38%; }
     .grid > :nth-child(4n+2) .stat-num { animation-range: entry 30% cover 52%; }
     .grid > :nth-child(4n+3) .stat-num { animation-range: entry 40% cover 58%; }
     .grid > :nth-child(4n) .stat-num { animation-range: entry 50% cover 64%; }
     /* Inside the hero visual nothing scroll-animates: it already animates on load. */
-    .hero-grid > * :is(.card, .reveal, .reveal-zoom, .sticky-note), .hero-grid .reveal-stack > * { animation: none; }
+    .hero-grid > * :is(.card, .reveal, .reveal-zoom, .sticky-note) { animation: none; }
   }
 
   @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
@@ -163,10 +160,12 @@ details[open] .faq-plus { transform: rotate(45deg); }
 }
 
 /* ---------- How it works: a scroll story ----------
-   Default: three cards. Wide screens with scroll-driven animations: the steps
-   scroll past a sticky app window, and each step's view timeline drives its
-   scene. "Active" = the step spans the middle of the viewport (cover 50vh to
-   cover 100% - 50vh); scenes cross-fade over ±6vh around each boundary. */
+   Default: three cards. With scroll-driven animations (and no reduced-motion
+   preference) the steps scroll past a sticky app window, and each step's view
+   timeline drives its scene. --a is how far above the bottom of the viewport
+   the "reading line" sits: a step is active while it spans that line. Desktop:
+   the middle of the screen, window on the right. Phones and tablets: the window
+   sticks under the header and the steps scroll past the line below it. */
 .how-stage { display: none; }
 @keyframes scene-hide { to { opacity: 0; translate: 0 -28px; scale: .97; } }
 @keyframes scene-show { from { opacity: 0; translate: 0 28px; scale: .97; } }
@@ -178,48 +177,68 @@ details[open] .faq-plus { transform: rotate(45deg); }
 @keyframes rail-fill { from { scale: 1 0; } }
 @keyframes step-on { 0%, 100% { scale: 0 1; } 15%, 85% { scale: 1 1; } }
 
-@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+@media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    .how { timeline-scope: --how-1, --how-2, --how-3; }
-    .how-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 4.5rem; }
-    .how-steps { display: block; position: relative; padding-left: 2.25rem; }
+    .how { --a: 28vh; timeline-scope: --how-1, --how-2, --how-3; }
+    .how-layout { display: flex; flex-direction: column; }
+    .how-steps { display: block; position: relative; padding-left: 1.5rem; }
     /* Rail beside the steps fills as you read. */
     .how-steps::before, .how-steps::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 3px; background: var(--color-gray-200); }
     .how-steps::after { background: linear-gradient(var(--color-brand-600), var(--color-brand-400)); transform-origin: 50% 0;
-      animation: rail-fill linear both; animation-timeline: view(); animation-range: cover 50vh cover calc(100% - 50vh); }
-    .how .how-step { min-height: 72vh; display: flex; align-items: center; background: none; box-shadow: none; outline: none; border-radius: 0; overflow: visible; position: relative;
+      animation: rail-fill linear both; animation-timeline: view(); animation-range: cover var(--a) cover calc(100% - 100vh + var(--a)); }
+    .how .how-step { min-height: 62vh; display: flex; align-items: center; background: none; box-shadow: none; outline: none; border-radius: 0; overflow: visible; position: relative;
       animation: none; }
     .how-step:nth-child(1) { view-timeline: --how-1; }
     .how-step:nth-child(2) { view-timeline: --how-2; }
     .how-step:nth-child(3) { view-timeline: --how-3; }
     /* Active marker on the rail. */
-    .how-step::before { content: ""; position: absolute; left: -2.25rem; top: 20%; bottom: 20%; width: 3px; border-radius: 3px; background: var(--color-brand-600);
+    .how-step::before { content: ""; position: absolute; left: -1.5rem; top: 20%; bottom: 20%; width: 3px; border-radius: 3px; background: var(--color-brand-600);
       box-shadow: 0 0 16px var(--color-brand-400); scale: 0 1;
-      animation: step-on linear both; animation-timeline: view(); animation-range: cover calc(50vh - 6vh) cover calc(100% - 50vh + 6vh); }
+      animation: step-on linear both; animation-timeline: view(); animation-range: cover calc(var(--a) - 6vh) cover calc(100% - 100vh + var(--a) + 6vh); }
     .how-mini { display: none; }
     .how-text { padding: 0; }
-    .how-text h3 { font-size: 2rem; line-height: 1.1; }
-    .how-text p:last-child { font-size: 1.125rem; max-width: 28rem; }
+    .how-text h3 { font-size: 1.6rem; line-height: 1.15; }
 
-    .how-stage { display: block; position: sticky; top: calc(50vh - 13.5rem); align-self: start; margin-top: 18vh; margin-bottom: 18vh; }
-    .how-s1 { animation: scene-hide linear both; animation-timeline: --how-1; animation-range: cover calc(100% - 56vh) cover calc(100% - 44vh); }
-    .how-s2 { animation: scene-show linear both, scene-hide linear forwards;
-      animation-timeline: --how-2, --how-2; animation-range: cover 44vh cover 56vh, cover calc(100% - 56vh) cover calc(100% - 44vh); }
-    .how-s3 { animation: scene-show linear both; animation-timeline: --how-3; animation-range: cover 44vh cover 56vh; }
+    /* Phones and tablets: the window sticks under the header, scaled to fit. */
+    .how-stage { display: block; position: sticky; top: 4.25rem; z-index: 1; order: -1; margin: 0 -1.25rem; padding: .75rem 1.25rem 1.25rem;
+      background: linear-gradient(#fbfbfd 85%, rgb(251 251 253 / 0)); }
+    .how-window { width: calc((100vw - 2.5rem) / .6); zoom: .6; }
+
+    .how-s1 { animation: scene-hide linear both; animation-timeline: --how-1; animation-range: cover calc(100% - 100vh + var(--a) - 6vh) cover calc(100% - 100vh + var(--a) + 6vh); }
+    .how-s2 { animation: scene-show linear both, scene-hide linear forwards; animation-timeline: --how-2, --how-2;
+      animation-range: cover calc(var(--a) - 6vh) cover calc(var(--a) + 6vh), cover calc(100% - 100vh + var(--a) - 6vh) cover calc(100% - 100vh + var(--a) + 6vh); }
+    .how-s3 { animation: scene-show linear both; animation-timeline: --how-3; animation-range: cover calc(var(--a) - 6vh) cover calc(var(--a) + 6vh); }
 
     /* Scene 1: lines type in one after another, then "Snippet detected". */
     .how-line { animation: type-in linear both; animation-timeline: --how-1;
-      animation-range: cover calc(14vh + var(--n) * 5vh) cover calc(19vh + var(--n) * 5vh); }
-    .how-toast { animation: pop-in linear both; animation-timeline: --how-1; animation-range: cover 52vh cover 60vh; }
+      animation-range: cover calc(var(--a) * (.28 + var(--n) * .1)) cover calc(var(--a) * (.38 + var(--n) * .1)); }
+    .how-toast { animation: pop-in linear both; animation-timeline: --how-1; animation-range: cover calc(var(--a) * 1.04) cover calc(var(--a) * 1.2); }
     /* Scene 2: the cursor reaches the button, it gets picked, the step appears. */
-    .how-cursor { animation: cursor-move cubic-bezier(.3,.7,.3,1) both; animation-timeline: --how-2; animation-range: cover 52vh cover 64vh; }
+    .how-cursor { animation: cursor-move cubic-bezier(.3,.7,.3,1) both; animation-timeline: --how-2; animation-range: cover calc(var(--a) + 2vh) cover calc(var(--a) + 14vh); }
     .how-target { outline: 2px dashed var(--color-brand-500); outline-offset: 4px;
-      animation: target-on linear both; animation-timeline: --how-2; animation-range: cover 62vh cover 68vh; }
-    .how-tip { transform-origin: 85% 0; animation: pop-in linear both; animation-timeline: --how-2; animation-range: cover 68vh cover 78vh; }
+      animation: target-on linear both; animation-timeline: --how-2; animation-range: cover calc(var(--a) + 12vh) cover calc(var(--a) + 18vh); }
+    .how-tip { transform-origin: 85% 0; animation: pop-in linear both; animation-timeline: --how-2; animation-range: cover calc(var(--a) + 18vh) cover calc(var(--a) + 28vh); }
     /* Scene 3: goes live, bars grow, the goal lift lands. */
-    .how-live { animation: pop-in linear both; animation-timeline: --how-3; animation-range: cover 52vh cover 58vh; }
+    .how-live { animation: pop-in linear both; animation-timeline: --how-3; animation-range: cover calc(var(--a) + 2vh) cover calc(var(--a) + 8vh); }
     .how-bar { transform-origin: 50% 100%; animation: bar-grow cubic-bezier(.2,.7,.2,1) both; animation-timeline: --how-3;
-      animation-range: cover calc(56vh + var(--n) * 4vh) cover calc(66vh + var(--n) * 4vh); }
-    .how-goal { animation: pop-in linear both; animation-timeline: --how-3; animation-range: cover 76vh cover 84vh; }
+      animation-range: cover calc(var(--a) + 6vh + var(--n) * 4vh) cover calc(var(--a) + 16vh + var(--n) * 4vh); }
+    .how-goal { animation: pop-in linear both; animation-timeline: --how-3; animation-range: cover calc(var(--a) + 26vh) cover calc(var(--a) + 34vh); }
+
+    @media (min-width: 640px) {
+      .how-window { width: auto; max-width: 38rem; margin-inline: auto; zoom: 1; }
+      .how { --a: 22vh; }
+    }
+    /* Desktop: window on the right, reading line in the middle of the screen. */
+    @media (min-width: 1024px) {
+      .how { --a: 50vh; }
+      .how-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 4.5rem; }
+      .how-steps { padding-left: 2.25rem; }
+      .how-step::before { left: -2.25rem; }
+      .how .how-step { min-height: 72vh; }
+      .how-text h3 { font-size: 2rem; line-height: 1.1; }
+      .how-text p:last-child { font-size: 1.125rem; max-width: 28rem; }
+      .how-stage { order: 0; top: calc(50vh - 13.5rem); align-self: start; margin: 18vh 0; padding: 0; background: none; }
+      .how-window { max-width: none; }
+    }
   }
 }

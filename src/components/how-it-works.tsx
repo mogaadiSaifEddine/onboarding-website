@@ -52,7 +52,7 @@ const n = (i: number) => ({ "--n": i }) as CSSProperties;
 function Stage() {
   return (
     <div className="how-stage" aria-hidden>
-      <div className="rounded-[1.6rem] bg-gradient-to-br from-brand-400 via-brand-600 to-brand-800 p-2.5 shadow-[0_40px_80px_-30px_rgb(82_54_224/0.6)]">
+      <div className="how-window rounded-[1.6rem] bg-gradient-to-br from-brand-400 via-brand-600 to-brand-800 p-2.5 shadow-[0_40px_80px_-30px_rgb(82_54_224/0.6)]">
         <div className="relative h-[25rem] overflow-hidden rounded-[1.1rem] bg-white text-[12px]">
           <div className="flex items-center gap-3 border-b border-gray-200 bg-gray-50 px-4 py-2">
             <span className="flex gap-1.5">
@@ -118,7 +118,9 @@ function Stage() {
           {/* Scene 3: published, and the numbers come in */}
           <div className="how-scene how-s3 absolute inset-x-0 bottom-0 top-[37px] bg-gray-50 p-6">
             <div className="flex items-center justify-between">
-              <div className="text-lg font-extrabold text-gray-900">Welcome tour</div>
+              <div className="text-lg font-extrabold text-gray-900">
+                Welcome tour <span className="ml-1 align-middle text-[11px] font-semibold text-gray-600">Sample data</span>
+              </div>
               <span className="how-live rounded-md bg-emerald-100 px-2.5 py-1 text-[12px] font-bold text-emerald-800">● Live</span>
             </div>
             <div className="mt-4 rounded-xl bg-white p-4 ring-1 ring-gray-200">

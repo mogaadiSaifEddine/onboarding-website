@@ -22,7 +22,7 @@ export function Headline({
   dark?: boolean;
 }) {
   return (
-    <div className={`${H === "h2" ? "reveal-stack" : ""} ${className}`}>
+    <div className={className}>
       {eyebrow && (
         <p className={`flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.16em] ${dark ? "text-brand-300" : "text-brand-600"}`}>
           <span className="beacon ml-1.5 mr-1 !h-2 !w-2" aria-hidden /> {eyebrow}
