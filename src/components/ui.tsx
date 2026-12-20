@@ -61,20 +61,21 @@ export function Header() {
 
 export function Footer() {
   const cols: { title: string; items: [string, string][] }[] = [
-    { title: "Product", items: features.map((f) => [f.name, `/features/${f.slug}/`]) },
+    { title: "Product", items: features.map((f) => [f.name, `/features/${f.slug}/`] as [string, string]).concat([["All features", "/features/"]]) },
     {
       title: "Platform",
       items: [
+        ["Visual builder", "/#builder"],
         ["Targeting", "/#targeting"],
         ["Analytics & goals", "/#analytics"],
-        ["Languages", "/#languages"],
+        ["Help center", "/#help"],
+        ["Security", "/#security"],
         ["Pricing", "/pricing/"],
-        ["All features", "/features/"],
       ],
     },
     {
       title: "Alternatives",
-      items: competitors.slice(0, 6).map((c) => [`${c.name} alternative`, `/compare/${c.slug}/`] as [string, string]).concat([["All alternatives", "/compare/"]]),
+      items: competitors.map((c) => [`vs ${c.name}`, `/compare/${c.slug}/`] as [string, string]).concat([["All alternatives", "/compare/"]]),
     },
     {
       title: "Developers",
@@ -82,16 +83,21 @@ export function Footer() {
         ["Documentation", links.docs],
         ["Install the snippet", links.install],
         ["Quick start", links.quickStart],
+        ["Import from UserGuiding", links.importUserGuiding],
       ],
     },
   ];
   return (
-    <footer className="border-t border-gray-200 bg-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_repeat(4,1fr)]">
+    <footer className="bg-gray-950 text-gray-300">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-[1.3fr_repeat(4,1fr)]">
         <div>
-          <Logo />
-          <p className="mt-3 max-w-xs text-[14px] leading-relaxed text-gray-600">
-            Product tours, checklists and surveys built on top of your own app. Show the way once.
+          <span className="inline-flex items-center gap-2 font-extrabold tracking-tight text-white">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.svg" alt="" width={28} height={28} />
+            {SITE_NAME}
+          </span>
+          <p className="mt-3 max-w-xs text-[14px] leading-relaxed text-gray-400">
+            Onboarding that lives inside your product: tours, checklists, surveys and help, built without code.
           </p>
           <a href={links.signup} className="btn btn-primary mt-5 min-h-11 !py-2 text-[14px]">
             Start free
@@ -99,11 +105,11 @@ export function Footer() {
         </div>
         {cols.map((c) => (
           <div key={c.title}>
-            <h2 className="text-[13px] font-bold uppercase tracking-wider text-gray-500">{c.title}</h2>
-            <ul className="mt-2 text-[15px]">
+            <h2 className="text-[13px] font-bold uppercase tracking-wider text-white">{c.title}</h2>
+            <ul className="mt-2 text-[14px]">
               {c.items.map(([label, href]) => (
                 <li key={label}>
-                  <a href={href} className="inline-flex min-h-10 items-center text-gray-700 hover:text-brand-600">
+                  <a href={href} className="inline-flex min-h-11 items-center text-gray-400 hover:text-white md:min-h-9">
                     {label}
                   </a>
                 </li>
@@ -112,7 +118,7 @@ export function Footer() {
           </div>
         ))}
       </div>
-      <div className="border-t border-gray-100 py-6 text-center text-[13px] text-gray-500">
+      <div className="mx-auto max-w-6xl border-t border-white/10 px-5 py-6 text-[13px] text-gray-400">
         © {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
       </div>
     </footer>
@@ -228,16 +234,16 @@ export function DemoVideo({ src, label, url = "app.example.com" }: { src: string
 
 export function Faq({ items }: { items: { q: string; a: string }[] }) {
   return (
-    <div className="mx-auto mt-12 max-w-3xl divide-y divide-gray-200 rounded-2xl bg-white ring-1 ring-gray-200">
+    <div className="mx-auto mt-12 max-w-3xl divide-y divide-gray-200 border-y border-gray-200">
       {items.map((f) => (
-        <details key={f.q} className="group px-6">
-          <summary className="flex min-h-11 items-center justify-between gap-6 py-5 text-left text-[17px] font-bold text-gray-900">
+        <details key={f.q} className="group">
+          <summary className="flex min-h-11 items-center justify-between gap-6 py-5 text-left text-[17px] font-bold text-gray-900 hover:text-brand-700">
             <h3>{f.q}</h3>
-            <span className="faq-plus text-2xl font-light text-brand-500 transition-transform" aria-hidden>
-              +
-            </span>
+            <svg viewBox="0 0 20 20" className="h-5 w-5 flex-none text-gray-500 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M5 8l5 5 5-5" />
+            </svg>
           </summary>
-          <p className="-mt-1 pb-5 leading-relaxed text-gray-600">{f.a}</p>
+          <p className="-mt-1 pb-6 pr-10 leading-relaxed text-gray-600">{f.a}</p>
         </details>
       ))}
     </div>
@@ -246,21 +252,20 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
 
 export function ClosingCta({ title = "Your next user signs up today.", accent = "Have a tour waiting." }: { title?: string; accent?: string }) {
   return (
-    <section className="px-5 py-24">
-      <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] bg-gray-950 px-8 py-16 text-center text-white sm:px-16">
-        <div className="pointer-events-none absolute -top-32 left-1/2 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-brand-600/40 blur-3xl" aria-hidden />
-        <h2 className="relative text-3xl font-extrabold sm:text-5xl">
-          {title} <span className="italic font-medium text-brand-300">{accent}</span>
-        </h2>
-        <p className="relative mx-auto mt-5 max-w-xl text-lg text-gray-300">Free to start. Two script tags to install. Your first tour live this afternoon.</p>
-        <div className="relative mt-8 flex flex-wrap justify-center gap-3">
-          <a href={links.signup} className="btn btn-primary">
-            Start free — no card needed
-          </a>
-          <a href={links.docs} className="btn bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/15">
-            Read the docs
-          </a>
-        </div>
+    <section className="relative overflow-hidden bg-gray-950 px-5 pb-28 pt-28 text-center text-white">
+      <div className="pointer-events-none absolute -bottom-40 left-1/2 h-96 w-[56rem] max-w-[140%] -translate-x-1/2 rounded-full bg-brand-600/45 blur-3xl" aria-hidden />
+      <div className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:radial-gradient(circle_at_1px_1px,#fff_1px,transparent_0)] [background-size:22px_22px]" aria-hidden />
+      <h2 className="relative mx-auto max-w-4xl text-4xl font-extrabold leading-[1.05] sm:text-6xl">
+        {title} <span className="italic font-medium text-brand-300">{accent}</span>
+      </h2>
+      <p className="relative mx-auto mt-6 max-w-xl text-lg text-gray-300">Free to start. Two script tags to install. Your first tour live before lunch.</p>
+      <div className="relative mt-9 flex flex-wrap justify-center gap-3">
+        <a href={links.signup} className="btn btn-primary">
+          Start free — no card needed
+        </a>
+        <a href={links.docs} className="btn bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/15">
+          Read the docs
+        </a>
       </div>
     </section>
   );

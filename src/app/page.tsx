@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { DefRows, Headline, Panel, PatternArt, Split } from "@/components/blocks";
+import { DemoTabs, type DemoTab } from "@/components/demo-tabs";
 import { HeroMock } from "@/components/hero-mock";
 import { PricingTable } from "@/components/pricing";
-import { Check, ClosingCta, DemoVideo, Faq, IconTile, JsonLd, SectionTitle } from "@/components/ui";
+import { Check, ClosingCta, Faq, JsonLd } from "@/components/ui";
 import { competitors } from "@/lib/competitors";
 import { features } from "@/lib/features";
 import { faqLd, organizationLd, pageMeta } from "@/lib/seo";
@@ -15,26 +17,19 @@ export const metadata = pageMeta({
   absoluteTitle: true,
 });
 
-const stats = [
-  ["2", "script tags to install"],
-  ["7", "guide types, one snippet"],
-  ["0", "browser extensions to build"],
-  ["1", "click to translate a guide"],
+const demos: DemoTab[] = [
+  { id: "tour", label: "Tour", src: "/media/tour.webm", caption: "A tour that waits for each click", alt: "A product tour creating a project in a sample app" },
+  { id: "checklist", label: "Checklist", src: "/media/checklist.webm", caption: "Tasks that tick themselves off", alt: "An onboarding checklist being completed in a sample app" },
+  { id: "hints", label: "Banner & hotspots", src: "/media/hints.webm", caption: "A release banner and two hotspots", alt: "A banner and two hotspots in a sample app" },
+  { id: "survey", label: "Survey", src: "/media/survey.webm", caption: "NPS plus a follow-up question", alt: "An NPS survey answered in a sample app" },
+  { id: "help", label: "Help center", src: "/media/help.webm", caption: "Search answers without leaving the page", alt: "Searching the in-app help center in a sample app" },
 ];
 
-const targeting = [
-  { icon: "globe" as const, title: "Pages", text: "Contains, equals, starts with, regex, query params — combined with and / or. Single-page-app routes included." },
-  { icon: "target" as const, title: "User attributes", text: "Plan, role, days left in trial, days since last visit — anything you pass to identify()." },
-  { icon: "card" as const, title: "Company", text: "Target whole accounts: company size, plan or any company property." },
-  { icon: "tour" as const, title: "Triggers", text: "Show on page load, after a tracked event, when an element appears, or when a button is clicked." },
-  { icon: "checklist" as const, title: "History", text: "Only users who finished — or never saw — another guide." },
-  { icon: "chart" as const, title: "Frequency & schedule", text: "Once, until completed, or always. Start and end dates, and a delay in seconds." },
-];
-
-const steps = [
-  { title: "Paste the snippet", text: "Two script tags in your app's layout, and identify() after sign-in. Works with React, Angular, Vue or plain HTML." },
-  { title: "Build on your own page", text: "Open the visual builder from the dashboard. Click the element a step should point at and write the step right there." },
-  { title: "Publish and measure", text: "Pick who sees it and press publish — no release. Watch completions, drop-off and goal lift come in." },
+const stats: [string, string][] = [
+  ["2", "script tags, added once by a developer"],
+  ["7", "guide types from the same snippet"],
+  ["0", "browser extensions for your team"],
+  ["1", "click to translate a whole guide"],
 ];
 
 const themes = [
@@ -43,8 +38,14 @@ const themes = [
   { name: "Mint", bg: "#f0fdf8", fg: "#063b2c", accent: "#047857", r: 20 },
   { name: "Sharp", bg: "#ffffff", fg: "#111111", accent: "#111111", r: 0 },
   { name: "Sunrise", bg: "#fff7ed", fg: "#431407", accent: "#c2410c", r: 10 },
-  { name: "Ocean", bg: "#eff6ff", fg: "#0c254d", accent: "#2563eb", r: 24 },
+  { name: "Ocean", bg: "#eff6ff", fg: "#0c254d", accent: "#1d4ed8", r: 24 },
 ];
+
+const chip = (t: string, on = false) => (
+  <span key={t} className={`rounded-lg px-2.5 py-1 text-[12px] font-bold ${on ? "bg-gray-900 text-white" : "bg-white text-gray-700 ring-1 ring-gray-200"}`}>
+    {t}
+  </span>
+);
 
 export default function Home() {
   const growth = plans.find((p) => p.id === "growth");
@@ -72,401 +73,531 @@ export default function Home() {
       <JsonLd data={faqLd(faq)} />
 
       {/* HERO */}
-      <section className="grid-bg relative overflow-hidden px-5 pb-28 pt-16 sm:pt-24">
-        <div className="mx-auto max-w-4xl text-center">
-          <a href="#how" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 py-1 text-[13px] font-semibold text-gray-600 ring-1 ring-gray-200 hover:ring-brand-300">
-            <span className="beacon !h-2 !w-2" /> No-code user onboarding for web apps
-          </a>
-          <h1 className="mt-6 text-[2.6rem] font-extrabold leading-[1.05] text-gray-900 sm:text-7xl">
-            Product tours, checklists and surveys. <span className="accent">Built on your own app.</span>
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-gray-600 sm:text-xl">
-            Show every new user the way in. Build onboarding on top of your real interface in minutes, ship it without a release, and see exactly who finished.
-          </p>
-          <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <a href={links.signup} className="btn btn-primary text-base">
-              Start free
-            </a>
-            <a href="#how" className="btn btn-ghost text-base">
-              See how it works
-            </a>
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#f3f0ff] to-[#fbfbfd] px-5 pb-20 pt-14 sm:pt-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.05fr_1fr] [&>*]:min-w-0">
+          <div>
+            <Headline
+              as="h1"
+              eyebrow="No-code user onboarding"
+              title="Product tours, checklists and surveys."
+              accent="Built on your own app."
+              intro="Show every new user the way in. Point at the real buttons in your product, write the step right there, and publish without a release. Then see exactly who finished."
+            />
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={links.signup} className="btn btn-primary text-base">
+                Start free
+              </a>
+              <a href="#demo" className="btn btn-ghost text-base">
+                Watch it work ↓
+              </a>
+            </div>
+            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[13px] font-semibold text-gray-600">
+              {["Free plan", "No credit card", "No browser extension"].map((t) => (
+                <li key={t} className="flex items-center gap-1.5">
+                  <Check /> {t}
+                </li>
+              ))}
+            </ul>
           </div>
-          <p className="mt-4 text-[13px] text-gray-500">Free plan · No credit card · No browser extension</p>
+          <HeroMock />
         </div>
-        <HeroMock />
+      </section>
+
+      {/* DEMO */}
+      <section id="demo" className="px-5 pb-6">
+        <div className="mx-auto max-w-6xl">
+          <Panel>
+            <DemoTabs tabs={demos} />
+          </Panel>
+          <p className="mt-3 text-center text-[13px] text-gray-500">Real recordings: every clip is a guide built in the dashboard and running on a sample app.</p>
+        </div>
       </section>
 
       {/* STATS */}
-      <section aria-label="At a glance" className="border-y border-gray-200 bg-white">
-        <dl className="mx-auto grid max-w-6xl grid-cols-2 divide-gray-200 md:grid-cols-4 md:divide-x">
-          {stats.map(([n, l]) => (
-            <div key={l} className="px-4 py-7 text-center md:py-10">
-              <dt className="sr-only">{l}</dt>
-              <dd className="bg-gradient-to-br from-brand-500 to-brand-800 bg-clip-text text-6xl font-extrabold text-transparent">{n}</dd>
-              <dd className="mt-2 text-[14px] font-semibold text-gray-600">{l}</dd>
+      <section aria-label="At a glance" className="mt-14 border-y border-gray-200 bg-white">
+        <dl className="mx-auto grid max-w-6xl grid-cols-2 md:grid-cols-4">
+          {stats.map(([n, l], i) => (
+            <div key={l} className={`flex flex-col-reverse justify-end px-5 py-8 md:py-10 ${i ? "md:border-l" : ""} ${i % 2 ? "border-l" : ""} border-gray-200`}>
+              <dt className="mt-2 max-w-[13rem] text-[14px] leading-snug text-gray-600">{l}</dt>
+              <dd className="text-5xl font-extrabold text-gray-900 sm:text-6xl">{n}</dd>
             </div>
           ))}
         </dl>
       </section>
 
-      {/* PITCH */}
-      <section className="px-5 py-20">
-        <p className="mx-auto max-w-3xl text-center text-2xl font-bold leading-snug text-gray-800 sm:text-3xl">
-          Your onboarding shouldn&apos;t wait three sprints for a front-end ticket.{" "}
-          <span className="text-gray-500">Product, success and support teams build it themselves — engineering adds two script tags, once.</span>
-        </p>
-      </section>
-
-      {/* PATTERNS */}
-      <section id="features" className="px-5 py-16">
-        <SectionTitle eyebrow="Features" title="One snippet." accent="Every onboarding pattern." intro="Mix them freely. A checklist can start a tour, a tour can end in a survey, and the resource center keeps all of it one click away." />
-        <div className="mx-auto mt-14 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((f) => (
-            <Link key={f.slug} href={`/features/${f.slug}/`} className="card group p-7">
-              <IconTile name={f.icon} />
-              <h3 className="mt-5 text-xl font-extrabold text-gray-900">{f.name}</h3>
-              <p className="mt-2 leading-relaxed text-gray-600">{f.summary}</p>
-              <span className="mt-4 inline-block text-[14px] font-bold text-brand-600 group-hover:translate-x-0.5">Learn more →</span>
-            </Link>
-          ))}
-          <div className="sticky-note flex flex-col justify-center p-7">
-            <p className="font-mono text-[13px] uppercase tracking-wider text-gray-700">Also included</p>
-            <ul className="mt-3 space-y-1.5 text-[16px] font-bold text-gray-900">
-              <li>Knowledge base</li>
-              <li>Product updates &amp; changelog</li>
-              <li>Session replay</li>
-              <li>Goals &amp; analytics</li>
-            </ul>
+      {/* PITCH BAND */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-brand-100 via-[#e9e6ff] to-[#dfe7ff] px-5 py-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[1.3fr_1fr]">
+          <p className="text-[1.75rem] font-extrabold leading-snug text-gray-900 sm:text-4xl">
+            A developer adds two script tags, once. <span className="accent">After that, onboarding belongs to the people who talk to your users.</span>
+          </p>
+          <div className="relative mx-auto h-56 w-72" aria-hidden>
+            <div className="absolute left-2 top-6 h-40 w-56 -rotate-6 rounded-2xl bg-white/70 shadow-lg ring-1 ring-brand-200" />
+            <div className="absolute left-8 top-2 h-44 w-60 rotate-2 rounded-2xl bg-white p-4 shadow-[0_24px_50px_-20px_rgb(82_54_224/0.5)] ring-1 ring-brand-200">
+              <div className="h-2 w-24 rounded-full bg-gray-200" />
+              <div className="mt-2 h-2 w-36 rounded-full bg-gray-100" />
+              <span className="mt-5 inline-block rounded-lg bg-brand-600 px-3 py-1.5 text-[12px] font-bold text-white ring-4 ring-brand-300/60">Get started</span>
+              <span className="beacon absolute right-6 top-6" />
+            </div>
+            <svg viewBox="0 0 24 24" className="absolute left-36 top-28 h-9 w-9 drop-shadow-md">
+              <path d="M4 3l15 7-6.5 2L10 19z" fill="#14152b" stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" />
+            </svg>
+            <div className="sticky-note absolute -right-2 bottom-0 w-32 p-3 text-[12px] font-bold leading-snug text-gray-900">Published. No deploy needed.</div>
           </div>
         </div>
       </section>
 
-      {/* DEMOS */}
-      <section className="px-5 py-20">
-        <SectionTitle title="What your users will see." accent="Real widgets, real app." intro="Recorded on a sample app. Every clip is a guide built in the dashboard — no code." />
-        <div className="mx-auto mt-16 max-w-6xl space-y-24">
-          {features
-            .filter((f) => f.video && f.slug !== "hotspots-and-tooltips")
-            .slice(0, 4)
-            .map((f, i) => (
-              <div key={f.slug} className="grid items-center gap-10 lg:grid-cols-2">
-                <div className={i % 2 ? "lg:order-2" : ""}>
-                  <DemoVideo src={f.video!.src} label={f.video!.label} />
+      {/* PATTERNS */}
+      <section id="features" className="px-5 py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <Headline eyebrow="Guide types" title="Seven guide types." accent="One script tag." className="max-w-2xl" />
+            <Link href="/features/" className="btn btn-ghost">
+              All features →
+            </Link>
+          </div>
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {features.map((f) => (
+              <Link key={f.slug} href={`/features/${f.slug}/`} className="card group overflow-hidden">
+                <PatternArt slug={f.slug} />
+                <div className="p-6">
+                  <h3 className="text-lg font-extrabold text-gray-900 group-hover:text-brand-700">{f.name}</h3>
+                  <p className="mt-1.5 leading-relaxed text-gray-600">{f.summary}</p>
                 </div>
-                <div>
-                  <IconTile name={f.icon} />
-                  <h3 className="mt-5 text-3xl font-extrabold text-gray-900">
-                    {f.h1} <span className="accent">{f.h1Accent}</span>
-                  </h3>
-                  <p className="mt-4 text-lg leading-relaxed text-gray-600">{f.intro}</p>
-                  <ul className="mt-6 space-y-3">
-                    {f.points.slice(0, 3).map((p) => (
-                      <li key={p.title} className="flex gap-3">
-                        <Check />
-                        <span className="text-gray-700">
-                          <b className="text-gray-900">{p.title}.</b> {p.text}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                  <Link href={`/features/${f.slug}/`} className="mt-4 inline-flex min-h-11 items-center font-bold text-brand-600 hover:underline">
-                    More about {f.name} →
-                  </Link>
-                </div>
-              </div>
+              </Link>
             ))}
+            <div className="sticky-note flex flex-col justify-center p-7">
+              <p className="text-[13px] font-bold uppercase tracking-wider text-gray-700">Also in the box</p>
+              <ul className="mt-3 space-y-1.5 text-[17px] font-extrabold text-gray-900">
+                <li>Knowledge base</li>
+                <li>Product updates &amp; changelog</li>
+                <li>Session replay</li>
+                <li>Goals &amp; analytics</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* BUILDER */}
-      <section id="builder" className="bg-gray-950 px-5 py-24 text-white">
-        <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-2 [&>*]:min-w-0">
-          <div>
-            <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-brand-300">Visual builder</p>
-            <h2 className="mt-3 text-3xl font-extrabold sm:text-[2.6rem] sm:leading-[1.1]">
-              Build on your own page. <span className="italic font-medium text-brand-300">No extension to install.</span>
-            </h2>
-            <p className="mt-5 text-lg leading-relaxed text-gray-300">
-              Press <b className="text-white">Open builder</b> in the dashboard and your app opens with the editor on top. Click any element, write the step, preview it, publish. Your teammates need a login — not a Chrome extension or admin rights on their laptop.
-            </p>
-            <ul className="mt-7 space-y-3 text-gray-200">
-              {[
-                "Point-and-click element picking with selectors that survive deploys",
-                "Reveal steps: hover or click a menu first, then point inside it",
-                "Advance on click, hover or typing — not just ‘Next’",
-                "Preview exactly what a user will see before you publish",
-              ].map((t) => (
-                <li key={t} className="flex gap-3">
-                  <Check />
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="relative rounded-2xl bg-gray-900 p-5 ring-1 ring-white/10" aria-hidden>
-            <div className="flex items-center justify-between rounded-xl bg-gray-800 px-4 py-2.5 text-[13px]">
-              <span className="font-bold">Builder · Welcome tour</span>
-              <span className="rounded-md bg-brand-600 px-2.5 py-1 text-[12px] font-bold">Publish</span>
-            </div>
-            <div className="mt-4 grid gap-4 text-[13px] sm:grid-cols-[1fr_190px]">
-              <div className="relative rounded-xl bg-white p-4 text-gray-800">
-                <div className="h-3 w-24 rounded bg-gray-200" />
-                <div className="mt-3 h-2 w-40 rounded bg-gray-100" />
-                <div className="relative mt-6 inline-block rounded-lg bg-emerald-700 px-3 py-1.5 font-bold text-white outline outline-2 outline-offset-4 outline-dashed outline-brand-500">
-                  + New project
-                  <span className="absolute -top-7 left-0 whitespace-nowrap rounded bg-brand-600 px-1.5 py-0.5 font-mono text-[10px] text-white">button#new-project</span>
+      <section id="builder" className="bg-white">
+        <Split
+          text={
+            <>
+              <Headline eyebrow="Visual builder" title="Write the step next to the button." accent="Not in a settings form." />
+              <p className="mt-5 text-lg leading-relaxed text-gray-600">
+                Press <b className="text-gray-900">Open builder</b> in the dashboard and your own app opens with the editor on top. Teammates only need a login — no extension, no admin rights on their laptop.
+              </p>
+              <DefRows
+                rows={[
+                  ["Point and click", "Pick any element. Selectors are chosen to keep working after your next deploy."],
+                  ["Waits for users", "Advance on click, hover or typing, so people learn by doing instead of pressing Next."],
+                  ["Hidden menus", "Hover or click to reveal a menu first, then point at the item inside it."],
+                  ["Preview", "See exactly what a user will see before anything goes live."],
+                ]}
+              />
+            </>
+          }
+          visual={
+            <Panel>
+              <div className="rounded-2xl bg-gray-900 p-4 text-white shadow-xl" aria-hidden>
+                <div className="flex items-center justify-between rounded-xl bg-gray-800 px-4 py-2.5 text-[13px]">
+                  <span className="font-bold">Welcome tour</span>
+                  <span className="rounded-md bg-brand-600 px-2.5 py-1 text-[12px] font-bold">Publish</span>
                 </div>
-                <div className="mt-6 grid grid-cols-3 gap-2">
-                  {[0, 1, 2].map((i) => (
-                    <div key={i} className="h-12 rounded-lg bg-gray-100" />
-                  ))}
-                </div>
-              </div>
-              <div className="space-y-2">
-                {["1 · Welcome", "2 · New project", "3 · Name it", "4 · Done!"].map((s, i) => (
-                  <div key={s} className={`rounded-lg px-3 py-2 ${i === 1 ? "bg-brand-600 font-bold" : "bg-gray-800 text-gray-300"}`}>
-                    {s}
+                <div className="mt-3 grid grid-cols-[1fr_150px] gap-3 text-[12px] max-sm:grid-cols-1">
+                  <div className="relative rounded-xl bg-white p-4 text-gray-800">
+                    <div className="h-2.5 w-20 rounded bg-gray-200" />
+                    <div className="mt-2 h-2 w-32 rounded bg-gray-100" />
+                    <div className="relative mt-8 inline-block rounded-lg bg-gray-900 px-3 py-1.5 font-bold text-white outline-2 outline-offset-4 outline-brand-500 [outline-style:dashed]">
+                      + New project
+                      <span className="absolute -top-7 left-0 whitespace-nowrap rounded bg-brand-600 px-1.5 py-0.5 font-mono text-[10px] font-normal text-white">#new-project</span>
+                    </div>
+                    <div className="mt-5 grid grid-cols-3 gap-2">
+                      {[0, 1, 2].map((i) => (
+                        <div key={i} className="h-10 rounded-lg bg-gray-100" />
+                      ))}
+                    </div>
                   </div>
-                ))}
-                <div className="rounded-lg border border-dashed border-gray-600 px-3 py-2 text-gray-400">+ Add step</div>
+                  <div className="space-y-1.5">
+                    {["1 · Welcome", "2 · New project", "3 · Name it", "4 · Done"].map((s, i) => (
+                      <div key={s} className={`rounded-lg px-3 py-2 ${i === 1 ? "bg-brand-600 font-bold" : "bg-gray-800 text-gray-300"}`}>
+                        {s}
+                      </div>
+                    ))}
+                    <div className="rounded-lg border border-dashed border-gray-600 px-3 py-2 text-gray-400">+ Add step</div>
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
-        </div>
+            </Panel>
+          }
+        />
       </section>
 
       {/* THEMES */}
-      <section id="themes" className="px-5 py-24">
-        <SectionTitle title="Make it look like your app." accent="Not like a widget." intro="Set your color, text, background, corner radius and font once. Every tour, checklist and survey follows." />
-        <div className="mx-auto mt-14 grid max-w-6xl grid-cols-2 gap-5 md:grid-cols-3">
-          {themes.map((t) => (
-            <div key={t.name} className="card p-5">
-              <div className="p-4 text-[13px] shadow-sm ring-1 ring-black/5" style={{ background: t.bg, color: t.fg, borderRadius: t.r }} aria-hidden>
-                <div className="font-extrabold">Welcome aboard 👋</div>
-                <div className="mt-1 opacity-70">Let&apos;s set up your first project.</div>
-                <div className="mt-3 flex justify-end">
-                  <span className="px-3 py-1 text-[12px] font-bold" style={{ background: t.accent, color: t.bg === "#14152b" ? "#14152b" : "#fff", borderRadius: Math.min(t.r, 10) }}>
-                    Next
-                  </span>
+      <Split
+        id="themes"
+        flip
+        text={
+          <>
+            <Headline eyebrow="Themes" title="Dressed in your brand." accent="Never in ours." />
+            <p className="mt-5 text-lg leading-relaxed text-gray-600">Set the look once per workspace. Every tour, checklist, banner and survey follows it, so guides feel like part of your product.</p>
+            <DefRows
+              rows={[
+                ["Colors", "Primary, text and background colors from your own palette."],
+                ["Shape", "Corner radius from sharp 0px to soft 24px."],
+                ["Type", "Use your app's own font, so nothing looks bolted on."],
+                ["No badge", "On paid plans, nothing says who built the guide."],
+              ]}
+            />
+          </>
+        }
+        visual={
+          <Panel>
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3" aria-hidden>
+              {themes.map((t) => (
+                <div key={t.name}>
+                  <div className="p-3.5 text-[12px] shadow-[0_10px_24px_-12px_rgb(20_21_43/0.35)] ring-1 ring-black/5" style={{ background: t.bg, color: t.fg, borderRadius: t.r }}>
+                    <div className="font-extrabold">Invite your team</div>
+                    <div className="mt-1 opacity-75">Projects are better together.</div>
+                    <div className="mt-3 flex justify-end">
+                      <span className="px-2.5 py-1 text-[11px] font-bold" style={{ background: t.accent, color: t.bg === "#14152b" ? "#14152b" : "#fff", borderRadius: Math.min(t.r, 8) }}>
+                        Next
+                      </span>
+                    </div>
+                  </div>
+                  <p className="mt-2 text-center text-[12px] font-bold text-gray-700">{t.name}</p>
+                </div>
+              ))}
+            </div>
+          </Panel>
+        }
+      />
+
+      {/* TARGETING (bento) */}
+      <section id="targeting" className="bg-white px-5 py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl">
+          <Headline
+            eyebrow="Targeting"
+            title="Shown to the people who need it."
+            accent="Never to everyone."
+            intro="Each guide carries its own rules: where it appears, who sees it, what starts it and how often."
+            className="max-w-3xl"
+          />
+          <div className="mt-12 grid gap-4 md:grid-cols-6">
+            <div className="rounded-2xl bg-gray-50 p-6 ring-1 ring-gray-200 md:col-span-3">
+              <h3 className="text-lg font-extrabold text-gray-900">Pages, with and / or</h3>
+              <p className="mt-1 text-[15px] text-gray-600">Contains, equals, starts with, regex or query parameters — combined the way you think about them.</p>
+              <div className="mt-5 space-y-2 font-mono text-[12px]" aria-hidden>
+                <div className="rounded-lg bg-white px-3 py-2 ring-1 ring-gray-200">
+                  url <span className="text-brand-700">starts with</span> /billing
+                </div>
+                <div className="pl-3 text-[11px] font-bold text-brand-700">OR</div>
+                <div className="rounded-lg bg-gray-900 px-3 py-2 text-white">
+                  url <span className="text-brand-300">contains</span> upgrade <span className="text-brand-300">AND</span> url <span className="text-brand-300">not contains</span> /admin
                 </div>
               </div>
-              <p className="mt-3 text-[14px] font-bold text-gray-700">{t.name}</p>
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* TARGETING */}
-      <section id="targeting" className="bg-white px-5 py-24">
-        <SectionTitle eyebrow="Targeting" title="The right tip, for the right person," accent="at the right moment." intro="A tour nobody needs is noise. Decide exactly who sees each guide, where, and when." />
-        <div className="mx-auto mt-14 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {targeting.map((t) => (
-            <div key={t.title} className="rounded-2xl bg-gray-50 p-7 ring-1 ring-gray-200">
-              <IconTile name={t.icon} />
-              <h3 className="mt-5 text-lg font-extrabold text-gray-900">{t.title}</h3>
-              <p className="mt-2 leading-relaxed text-gray-600">{t.text}</p>
+            <div className="rounded-2xl bg-gray-50 p-6 ring-1 ring-gray-200 md:col-span-3">
+              <h3 className="text-lg font-extrabold text-gray-900">Your own user data</h3>
+              <p className="mt-1 text-[15px] text-gray-600">Plan, role, trial days left, days since the last visit — anything you pass when a user signs in.</p>
+              <pre tabIndex={0} aria-label="identify example" className="mt-5 overflow-x-auto rounded-lg bg-gray-950 p-4 font-mono text-[12px] leading-relaxed text-gray-300">
+                <code>
+                  {"UserOnboarder.identify(user.id, {\n  plan: "}
+                  <span className="text-emerald-300">&quot;trial&quot;</span>
+                  {", role: "}
+                  <span className="text-emerald-300">&quot;admin&quot;</span>
+                  {",\n  plan_days_left: "}
+                  <span className="text-amber-200">3</span>
+                  {"\n});"}
+                </code>
+              </pre>
             </div>
-          ))}
-        </div>
-        <div tabIndex={0} role="region" aria-label="Targeting rule example" className="mx-auto mt-10 max-w-3xl overflow-x-auto rounded-2xl bg-gray-950 p-6 font-mono text-[13px] leading-relaxed text-gray-300">
-          <span className="text-gray-400">{"// Show the upgrade tour to trial users in their last 3 days"}</span>
-          {"\n"}
-          <br />
-          page <span className="text-emerald-300">starts with</span> <span className="text-amber-200">&quot;/billing&quot;</span> <span className="text-brand-300">or</span> page <span className="text-emerald-300">contains</span>{" "}
-          <span className="text-amber-200">&quot;upgrade&quot;</span>
-          <br />
-          user.plan <span className="text-emerald-300">equals</span> <span className="text-amber-200">&quot;trial&quot;</span> <span className="text-brand-300">and</span> user.plan_days_left{" "}
-          <span className="text-emerald-300">&lt;</span> <span className="text-amber-200">3</span>
+            <div className="rounded-2xl bg-gray-50 p-6 ring-1 ring-gray-200 md:col-span-2">
+              <h3 className="text-lg font-extrabold text-gray-900">What starts it</h3>
+              <p className="mt-1 text-[15px] text-gray-600">Page load, a tracked event, a click, or an element appearing.</p>
+              <div className="mt-5 flex flex-wrap gap-2" aria-hidden>
+                {chip("Page load")}
+                {chip("Event", true)}
+                {chip("Click")}
+                {chip("Element appears")}
+              </div>
+            </div>
+            <div className="rounded-2xl bg-gray-50 p-6 ring-1 ring-gray-200 md:col-span-2">
+              <h3 className="text-lg font-extrabold text-gray-900">How often</h3>
+              <p className="mt-1 text-[15px] text-gray-600">Once, until completed or always — with start and end dates.</p>
+              <div className="mt-5 flex flex-wrap gap-2" aria-hidden>
+                {chip("Once")}
+                {chip("Until completed", true)}
+                {chip("Always")}
+              </div>
+            </div>
+            <div className="rounded-2xl bg-gray-50 p-6 ring-1 ring-gray-200 md:col-span-2">
+              <h3 className="text-lg font-extrabold text-gray-900">Their language</h3>
+              <p className="mt-1 text-[15px] text-gray-600">From your app, the user&apos;s profile or the browser. English as fallback.</p>
+              <div className="mt-5 flex flex-wrap gap-2" aria-hidden>
+                {chip("en", true)}
+                {chip("fr")}
+                {chip("de")}
+                {chip("es")}
+                {chip("ar")}
+              </div>
+            </div>
+            <div className="rounded-2xl bg-gray-50 p-6 ring-1 ring-gray-200 md:col-span-3">
+              <h3 className="text-lg font-extrabold text-gray-900">Whole accounts</h3>
+              <p className="mt-1 text-[15px] text-gray-600">Target by company — size, plan or any company property — so every seat in a new account gets the same welcome.</p>
+            </div>
+            <div className="rounded-2xl bg-gray-50 p-6 ring-1 ring-gray-200 md:col-span-3">
+              <h3 className="text-lg font-extrabold text-gray-900">What they&apos;ve already seen</h3>
+              <p className="mt-1 text-[15px] text-gray-600">Only people who finished — or never saw — another guide. No one gets the same tour twice by accident.</p>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* ANALYTICS */}
-      <section id="analytics" className="px-5 py-24">
-        <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-2">
-          <div>
-            <SectionTitle center={false} eyebrow="Analytics & goals" title="See where people drop off." accent="Then prove the tour worked." />
-            <p className="mt-6 text-lg leading-relaxed text-gray-600">
-              Every guide reports views, completions and drop-off per step. Goals go further: pick the event that means success — <i>created a project</i>, <i>invited a teammate</i> — and compare users who finished the guide with those who never saw it.
-            </p>
-            <ul className="mt-6 space-y-3 text-gray-700">
-              {["Step-by-step funnel for every tour", "Goal conversion and lift vs. users who didn't see it", "Daily, weekly and monthly active users", "Survey results and NPS, exportable to CSV", "Session replay of the moments that matter"].map((t) => (
-                <li key={t} className="flex gap-3">
-                  <Check />
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="card p-7" aria-hidden>
-            <div className="flex items-center justify-between">
-              <div className="font-extrabold text-gray-900">Welcome tour · last 30 days</div>
-              <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[12px] font-bold text-emerald-700">Goal lift +38%</span>
-            </div>
-            <div className="mt-6 space-y-3">
-              {[
-                ["Step 1 · Welcome", 100],
-                ["Step 2 · New project", 84],
-                ["Step 3 · Name it", 71],
-                ["Step 4 · Invite team", 46],
-                ["Completed", 44],
-              ].map(([l, v]) => (
-                <div key={l as string}>
-                  <div className="flex justify-between text-[13px] font-semibold text-gray-600">
+      <Split
+        id="analytics"
+        text={
+          <>
+            <Headline eyebrow="Analytics & goals" title="Know which step loses people." accent="And whether the tour paid off." />
+            <DefRows
+              rows={[
+                ["Funnels", "Views, completions and drop-off for every step of every tour."],
+                ["Goals", "Pick the event that means success and compare users who finished a guide with those who never saw it."],
+                ["Audience", "Daily, weekly and monthly active users, devices and companies."],
+                ["Replay", "Watch the session behind a drop-off, with typing masked."],
+                ["Export", "Survey answers and NPS to CSV."],
+              ]}
+            />
+          </>
+        }
+        visual={
+          <Panel>
+            <div className="rounded-2xl bg-white p-6 shadow-xl ring-1 ring-gray-200" aria-hidden>
+              <div className="flex items-center justify-between">
+                <div className="font-extrabold text-gray-900">Welcome tour</div>
+                <span className="font-mono text-[11px] font-bold uppercase text-gray-500">Sample data</span>
+              </div>
+              <div className="mt-4 grid grid-cols-3 gap-3 border-b border-gray-100 pb-4">
+                {[["Viewed", "2,140"], ["Completed", "44%"], ["Goal lift", "+38%"]].map(([k, v], i) => (
+                  <div key={k}>
+                    <div className="text-[11px] font-semibold text-gray-500">{k}</div>
+                    <div className={`text-2xl font-extrabold ${i === 2 ? "text-emerald-700" : "text-gray-900"}`}>{v}</div>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-4 space-y-2.5">
+                {[["Welcome", 100], ["New project", 84], ["Name it", 71], ["Invite team", 46]].map(([l, v]) => (
+                  <div key={l as string} className="grid grid-cols-[90px_1fr_36px] items-center gap-2 text-[12px] font-semibold text-gray-600">
                     <span>{l}</span>
-                    <span>{v}%</span>
+                    <div className="h-2.5 rounded-full bg-gray-100">
+                      <div className="h-full rounded-full bg-gradient-to-r from-brand-400 to-brand-700" style={{ width: `${v}%` }} />
+                    </div>
+                    <span className="text-right font-mono">{v}%</span>
                   </div>
-                  <div className="mt-1 h-3 rounded-full bg-gray-100">
-                    <div className="h-full rounded-full bg-gradient-to-r from-brand-400 to-brand-700" style={{ width: `${v}%` }} />
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="mt-6 grid grid-cols-2 gap-3 text-center">
-              <div className="rounded-xl bg-brand-50 p-4">
-                <div className="text-2xl font-extrabold text-brand-700">62%</div>
-                <div className="text-[12px] font-semibold text-gray-600">created a project · finished tour</div>
-              </div>
-              <div className="rounded-xl bg-gray-50 p-4">
-                <div className="text-2xl font-extrabold text-gray-700">45%</div>
-                <div className="text-[12px] font-semibold text-gray-600">created a project · didn&apos;t see it</div>
+                ))}
               </div>
             </div>
-            <p className="mt-4 text-center text-[12px] text-gray-500">Illustrative data</p>
-          </div>
-        </div>
-      </section>
+          </Panel>
+        }
+      />
 
-      {/* LANGUAGES */}
-      <section id="languages" className="bg-white px-5 py-24">
-        <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-2">
-          <div className="order-2 grid grid-cols-2 gap-4 lg:order-1" aria-hidden>
-            {[
-              ["EN", "Create your first project"],
-              ["FR", "Créez votre premier projet"],
-              ["DE", "Erstellen Sie Ihr erstes Projekt"],
-              ["ES", "Crea tu primer proyecto"],
-            ].map(([c, t]) => (
-              <div key={c} className="card p-5">
-                <span className="rounded bg-gray-900 px-1.5 py-0.5 font-mono text-[11px] font-bold text-white">{c}</span>
-                <div className="mt-3 font-extrabold text-gray-900">{t}</div>
+      {/* HELP CENTER */}
+      <section id="help" className="bg-white">
+        <Split
+          flip
+          text={
+            <>
+              <Headline eyebrow="Resource center" title="Answer the question" accent="before it becomes a ticket." />
+              <p className="mt-5 text-lg leading-relaxed text-gray-600">One launcher in the corner of your app holds everything a stuck user needs.</p>
+              <DefRows
+                rows={[
+                  ["Knowledge base", "Articles in every language — or import them from Zendesk, Intercom or UserGuiding."],
+                  ["Search", "Answers and guides found without leaving the page."],
+                  ["What's new", "Your latest product updates, also published as a public changelog."],
+                  ["Contact", "Email, your support portal, or an event that opens your chat."],
+                ]}
+              />
+              <Link href="/features/resource-center/" className="mt-6 inline-flex min-h-11 items-center font-bold text-brand-600 hover:underline">
+                More about the resource center →
+              </Link>
+            </>
+          }
+          visual={
+            <Panel>
+              <div className="mx-auto w-full max-w-sm overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-gray-200" aria-hidden>
+                <div className="bg-gradient-to-br from-brand-600 to-brand-800 p-5 text-white">
+                  <div className="text-lg font-extrabold">Hi Ada 👋</div>
+                  <div className="text-[13px] text-brand-100">How can we help?</div>
+                  <div className="mt-3 rounded-lg bg-white px-3 py-2 text-[13px] text-gray-500">Search for answers…</div>
+                </div>
+                <div className="divide-y divide-gray-100 text-[13px]">
+                  {[["🧭", "Replay: Welcome tour"], ["✅", "Get started · 2 of 4 done"], ["📘", "Export a report as PDF"], ["✨", "What's new · 2 updates"], ["💬", "Contact support"]].map(([i, t]) => (
+                    <div key={t} className="flex items-center gap-3 px-5 py-3 font-semibold text-gray-800">
+                      <span>{i}</span>
+                      {t}
+                    </div>
+                  ))}
+                </div>
               </div>
-            ))}
-          </div>
-          <div className="order-1 lg:order-2">
-            <SectionTitle center={false} eyebrow="Languages" title="Write once in English." accent="Speak every language." />
-            <p className="mt-6 text-lg leading-relaxed text-gray-600">
-              Add the languages your customers use, translate every guide and help article with one click of AI translation, and fix any line by hand. Each user sees guides in their own language — from your app, their profile or their browser — with English as the fallback.
-            </p>
-          </div>
-        </div>
+            </Panel>
+          }
+        />
       </section>
 
       {/* HOW */}
-      <section id="how" className="px-5 py-24">
-        <SectionTitle eyebrow="How it works" title="Live in an afternoon." accent="Not a sprint." />
-        <ol className="mx-auto mt-14 grid max-w-6xl gap-5 md:grid-cols-3">
-          {steps.map((s, i) => (
-            <li key={s.title} className="card p-7">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-lg font-extrabold text-white shadow-[var(--shadow-brand)]">{i + 1}</span>
-              <h3 className="mt-5 text-xl font-extrabold text-gray-900">{s.title}</h3>
-              <p className="mt-2 leading-relaxed text-gray-600">{s.text}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="mx-auto mt-10 max-w-3xl overflow-hidden rounded-2xl bg-gray-950 ring-1 ring-gray-800">
-          <div className="border-b border-white/10 px-5 py-2.5 font-mono text-[12px] text-gray-400">index.html</div>
-          <pre tabIndex={0} aria-label="Install snippet" className="overflow-x-auto p-5 font-mono text-[12.5px] leading-relaxed text-gray-300">
-            <code>
-              <span className="text-sky-300">&lt;script</span> <span className="text-violet-300">async</span> <span className="text-violet-300">src</span>=<span className="text-emerald-300">&quot;https://…/sdk.js&quot;</span>{" "}
-              <span className="text-violet-300">data-key</span>=<span className="text-emerald-300">&quot;pk_…&quot;</span>
-              <span className="text-sky-300">&gt;&lt;/script&gt;</span>
-              {"\n\n"}
-              <span className="text-gray-400">{"// after sign-in"}</span>
-              {"\nUserOnboarder.identify(user.id, { plan: "}
-              <span className="text-emerald-300">&quot;trial&quot;</span>
-              {", role: "}
-              <span className="text-emerald-300">&quot;admin&quot;</span>
-              {" });"}
-            </code>
-          </pre>
+      <section id="how" className="px-5 py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl">
+          <Headline eyebrow="How it works" title="Live in an afternoon." accent="Not a sprint." className="max-w-2xl" />
+          <ol className="mt-12 grid gap-5 md:grid-cols-3">
+            {[
+              {
+                t: "Paste the snippet",
+                d: "Two script tags in your app's layout, and identify() after sign-in. React, Angular, Vue or plain HTML.",
+                v: (
+                  <code className="block rounded-lg bg-gray-950 px-3 py-2.5 font-mono text-[11px] text-gray-300">
+                    <span className="text-sky-300">&lt;script</span> <span className="text-violet-300">src</span>=<span className="text-emerald-300">&quot;…/sdk.js&quot;</span>
+                    <span className="text-sky-300">&gt;</span>
+                  </code>
+                ),
+              },
+              {
+                t: "Build on your own page",
+                d: "Open the builder from the dashboard, click the element a step points at, and write it there.",
+                v: <span className="inline-block rounded-lg bg-gray-900 px-3 py-1.5 text-[12px] font-bold text-white outline-2 outline-offset-4 outline-brand-500 [outline-style:dashed]">+ New project</span>,
+              },
+              {
+                t: "Publish and measure",
+                d: "Choose who sees it and press publish — no release. Completions and goal lift start coming in.",
+                v: (
+                  <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[12px] font-bold text-gray-900 shadow ring-1 ring-gray-200">
+                    <span className="rounded bg-emerald-100 px-1.5 text-emerald-800">Live</span> Welcome tour
+                  </span>
+                ),
+              },
+            ].map((s, i) => (
+              <li key={s.t} className="card overflow-hidden">
+                <div className="flex h-32 items-center justify-center bg-gradient-to-br from-brand-50 to-[#eef3ff] px-6" aria-hidden>
+                  {s.v}
+                </div>
+                <div className="p-6">
+                  <p className="text-[13px] font-bold text-brand-700">Step {i + 1}</p>
+                  <h3 className="mt-1 text-xl font-extrabold text-gray-900">{s.t}</h3>
+                  <p className="mt-2 leading-relaxed text-gray-600">{s.d}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6 text-[14px] text-gray-600">
+            Full snippet and framework notes in the{" "}
+            <a href={links.install} className="font-semibold text-brand-700 hover:underline">
+              install docs
+            </a>
+            .
+          </p>
         </div>
-        <p className="mt-4 text-center text-[14px] text-gray-500">
-          Full snippet and framework guides in the{" "}
-          <a href={links.install} className="font-semibold text-brand-600 hover:underline">
-            install docs
-          </a>
-          .
-        </p>
+      </section>
+
+      {/* DARK BAND */}
+      <section className="relative overflow-hidden bg-gray-950 px-5 py-24 text-white">
+        <div className="pointer-events-none absolute inset-0 opacity-[0.08] [background-image:radial-gradient(circle_at_1px_1px,#fff_1px,transparent_0)] [background-size:22px_22px]" aria-hidden />
+        <div className="pointer-events-none absolute -right-20 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-brand-600/40 blur-3xl" aria-hidden />
+        <div className="relative mx-auto max-w-6xl">
+          <p className="max-w-3xl text-4xl font-extrabold leading-[1.08] sm:text-6xl">
+            Every new user gets a guide. <span className="italic font-medium text-brand-300">Nobody gets lost.</span>
+          </p>
+          <div className="mt-10 flex gap-6" aria-hidden>
+            {[0, 1, 2, 3, 4].map((i) => (
+              <span key={i} className="beacon" style={{ animationDelay: `${i * 0.3}s` }} />
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* SECURITY */}
-      <section id="security" className="bg-white px-5 py-24">
-        <SectionTitle eyebrow="Privacy & security" title="Your users' data." accent="Your rules." />
-        <div className="mx-auto mt-14 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            ["You choose what's sent", "A user id and the attributes you need for targeting — nothing else is required."],
-            ["Identity verification", "Each user is signed with HMAC-SHA256, so nobody can impersonate another account."],
-            ["Privacy-safe replay", "Session replay masks typing in the browser, before anything is sent, and can block whole elements or pages."],
-            ["Self-host it", "Run the whole stack on your own servers with Docker and your own Postgres."],
-          ].map(([t, d]) => (
-            <div key={t} className="rounded-2xl bg-gray-50 p-6 ring-1 ring-gray-200">
-              <h3 className="font-extrabold text-gray-900">{t}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-gray-600">{d}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <Split
+        id="security"
+        text={
+          <Headline
+            eyebrow="Privacy & security"
+            title="Your users' data."
+            accent="Your rules."
+            intro="Send only what targeting needs, verify who's who, and keep everything on your own servers if you prefer."
+          />
+        }
+        visual={
+          <ul className="divide-y divide-gray-200 border-y border-gray-200">
+            {[
+              ["You choose what's sent", "A user id and the attributes you target on. Nothing else is required."],
+              ["Identity verification", "Each user is signed with HMAC-SHA256, so nobody can pose as another account."],
+              ["Masked session replay", "Typing is masked in the browser before anything is sent; block whole elements or pages."],
+              ["Self-hosting", "Run the whole stack on your own servers with Docker and your own Postgres."],
+            ].map(([t, d]) => (
+              <li key={t} className="flex gap-3 py-5">
+                <Check />
+                <div>
+                  <h3 className="font-extrabold text-gray-900">{t}</h3>
+                  <p className="mt-1 text-[15px] leading-relaxed text-gray-600">{d}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        }
+      />
 
       {/* ALTERNATIVES */}
-      <section id="alternatives" className="px-5 pt-20">
-        <SectionTitle
-          eyebrow="Alternatives"
-          title="Switching from another onboarding tool?"
-          accent="Here's how we compare."
-          intro="User Onboarder is a no-code alternative to the user onboarding and digital adoption tools you already know — with a builder that opens on your own app, and the option to self-host."
-        />
-        <ul className="mx-auto mt-10 flex max-w-5xl flex-wrap justify-center gap-3">
-          {competitors.map((c) => (
-            <li key={c.id}>
-              <Link href={`/compare/${c.slug}/`} className="inline-flex min-h-11 items-center rounded-full bg-white px-4 py-2 text-[15px] font-bold text-gray-800 ring-1 ring-gray-200 hover:text-brand-700 hover:ring-brand-300">
-                {c.name} alternative
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* MIGRATE */}
-      <section className="px-5 py-20">
-        <div className="mx-auto flex max-w-5xl flex-col items-start gap-6 rounded-3xl bg-brand-50 p-10 ring-1 ring-brand-100 md:flex-row md:items-center">
-          <div className="flex-1">
-            <h2 className="text-2xl font-extrabold text-gray-900 sm:text-3xl">
-              Coming from UserGuiding? <span className="accent">Bring everything.</span>
-            </h2>
-            <p className="mt-3 text-gray-600">Import your guides, checklists, product updates and help articles in a few clicks — then switch the snippet.</p>
-          </div>
-          <Link href="/compare/userguiding-alternative/" className="btn btn-primary">
-            See the comparison
-          </Link>
+      <section id="alternatives" className="bg-white px-5 py-20">
+        <div className="mx-auto max-w-6xl">
+          <Headline
+            eyebrow="Alternatives"
+            title="Switching from another onboarding tool?"
+            accent="Here's how we compare."
+            intro="User Onboarder is a no-code alternative to the onboarding and digital adoption tools you already know. Coming from UserGuiding? Import your guides in a few clicks."
+            className="max-w-3xl"
+          />
+          <ul className="mt-10 flex flex-wrap gap-3">
+            {competitors.map((c) => (
+              <li key={c.id}>
+                <Link href={`/compare/${c.slug}/`} className="inline-flex min-h-11 items-center rounded-full bg-gray-50 px-4 py-2 text-[15px] font-bold text-gray-800 ring-1 ring-gray-200 hover:text-brand-700 hover:ring-brand-300">
+                  vs {c.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       {/* PRICING */}
-      <section id="pricing" className="px-5 py-20">
-        <SectionTitle eyebrow="Pricing" title="Start free." accent="Pay when it pays off." />
+      <section id="pricing" className="px-5 py-20 sm:py-28">
         <div className="mx-auto max-w-6xl">
-          <PricingTable />
+          <PricingTable heading={<Headline eyebrow="Pricing" title="Free while you start." accent="Fair when you grow." className="max-w-2xl" />} />
+          <div className="mt-8 grid gap-4 rounded-2xl bg-gray-100/80 p-6 text-[14px] ring-1 ring-gray-200 md:grid-cols-[auto_1fr] md:items-start md:gap-8">
+            <h3 className="font-extrabold text-gray-900">Getting started</h3>
+          <ol className="grid gap-4 md:grid-cols-3">
+            {[
+              ["Create a free workspace", "No card. Every new workspace gets 14 days of Growth."],
+              ["Add the snippet", "Two script tags, then build your first guide in the builder."],
+              ["Upgrade when it works", "Pick a plan from the dashboard whenever you're ready."],
+            ].map(([t, d], i) => (
+              <li key={t} className="flex gap-3">
+                <span className="flex h-6 w-6 flex-none items-center justify-center rounded-full bg-white text-[12px] font-extrabold text-gray-900 ring-1 ring-gray-300">{i + 1}</span>
+                <span>
+                  <b className="text-gray-900">{t}</b>
+                  <span className="block text-gray-600">{d}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          </div>
         </div>
-        <p className="mt-8 text-center text-[14px] text-gray-500">
-          <Link href="/pricing/" className="font-semibold text-brand-600 hover:underline">
-            Compare plans in detail →
-          </Link>
-        </p>
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="px-5 py-20">
-        <SectionTitle title="Questions," accent="answered." />
+      <section id="faq" className="bg-white px-5 py-20 sm:py-28">
+        <h2 className="text-center text-[2.1rem] font-extrabold text-gray-900 sm:text-[3rem]">
+          Before you ask. <span className="accent">Answers.</span>
+        </h2>
         <Faq items={faq} />
       </section>
 

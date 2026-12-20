@@ -24,7 +24,7 @@ export default function PricingPage() {
         <div className="mx-auto max-w-6xl">
           <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Pricing" }]} />
           <div className="mt-10">
-            <SectionTitle as="h1" title="Start free." accent="Pay when it pays off." intro="Every plan includes the visual builder and unlimited teammates." />
+            <SectionTitle as="h1" title="Free while you start." accent="Fair when you grow." intro="Every plan includes the visual builder and unlimited teammates." />
           </div>
           <h2 className="sr-only">Plans</h2>
           <PricingTable />

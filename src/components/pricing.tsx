@@ -1,14 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { CURRENCY, plans } from "@/lib/site";
 import { Check } from "./ui";
 
-export function PricingTable() {
+export function PricingTable({ heading }: { heading?: ReactNode }) {
   const [yearly, setYearly] = useState(true);
   return (
     <div>
-      <div className="mt-10 flex justify-center">
+      <div className={heading ? "flex flex-wrap items-end justify-between gap-6" : "mt-10 flex justify-center"}>
+        {heading}
         <div role="group" aria-label="Billing period" className="inline-flex rounded-full bg-white p-1 text-[14px] font-bold ring-1 ring-gray-200">
           {[
             ["Monthly", false],
@@ -27,7 +28,7 @@ export function PricingTable() {
           ))}
         </div>
       </div>
-      <div className="mt-10 grid gap-6 lg:grid-cols-3">
+      <div className="mt-10 grid gap-6 pt-3 lg:grid-cols-3">
         {plans.map((p) => {
           const price = yearly ? p.yearlyPerMonth : p.monthly;
           return (
