@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { DefRows, FeatureCard, Headline, LiveChip, PageHero, Panel, SnippetChip, Split, StepCards, TargetChip } from "@/components/blocks";
 import { Breadcrumbs, Check, ClosingCta, Faq, JsonLd } from "@/components/ui";
 import { competitors } from "@/lib/competitors";
-import { guideTypes } from "@/lib/features";
+import { featureBySlug } from "@/lib/features";
 import { breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
 import { SITE_NAME, links } from "@/lib/site";
 
@@ -27,20 +27,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   });
 }
 
-const strengths: [string, string][] = [
-  ["Own-app builder", "The visual builder opens on your product from the dashboard. No browser extension for anyone on your team."],
-  ["Every pattern", "Product tours, checklists, announcements, banners, hotspots, surveys, inline cards and a resource center."],
-  ["Proof it works", "Step drop-off, plus goals that compare users who finished a guide with those who never saw it."],
-  ["Every language", "One-click AI translation of guides and help articles, with each user seeing their own language."],
-  ["Your servers", "Identity verification, masked session replay, and the option to self-host on Docker and Postgres."],
-  ["Start free", "A free plan to try it on a real flow, and a 14-day trial of everything."],
-];
 
 export default async function AlternativePage({ params }: { params: Promise<{ slug: string }> }) {
   const c = bySlug((await params).slug);
   if (!c) notFound();
   const path = `/compare/${c.slug}/`;
+  const focus = (c.focus ?? []).map((x) => ({ ...x, f: featureBySlug(x.slug)! }));
   const faq = [
+    ...(c.faq ?? []),
     { q: `Is ${SITE_NAME} a good ${c.name} alternative?`, a: `If you need in-app onboarding for a web app — product tours, checklists, announcements, hotspots, surveys and a help center — ${SITE_NAME} covers it with a no-code builder that runs on your own app, goal analytics, localization and optional self-hosting.` },
     { q: `How do I switch from ${c.name}?`, a: `Add the ${SITE_NAME} snippet next to your current one, rebuild your most important flows in the visual builder (most teams start with 3–5), publish, then remove the old script. Help-center articles can be imported from Zendesk or Intercom.` },
     { q: `Can I try it before cancelling ${c.name}?`, a: "Yes. The free plan and the 14-day trial need no credit card. Just don't show the same guide from both tools to the same users." },
@@ -81,7 +75,7 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
                   <img src="/logo.svg" alt="" width={24} height={24} /> {SITE_NAME}
                 </p>
                 <ul className="mt-3 space-y-1.5 text-[13px] font-semibold text-gray-700">
-                  {["Builder on your own app", "Goals with lift", "Self-hosting option"].map((t) => (
+                  {focus.map((x) => x.f.name).map((t) => (
                     <li key={t} className="flex gap-2">
                       <Check /> {t}
                     </li>
@@ -97,19 +91,28 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
         <Split
           text={
             <>
-              <Headline eyebrow="Why teams switch" title={`Looking beyond ${c.name}?`} accent={`Here's what ${SITE_NAME} brings.`} />
-              <DefRows rows={strengths} />
+              <Headline eyebrow="Who it suits" title={`Looking beyond ${c.name}?`} accent="Start here." intro={c.fit} />
+              <DefRows
+                rows={focus.map((x) => [
+                  x.f.name,
+                  <>
+                    {x.why}{" "}
+                    <Link href={`/features/${x.slug}/`} className="inline-flex min-h-11 items-center font-semibold text-brand-700 hover:underline md:min-h-0">
+                      {x.f.name} in detail →
+                    </Link>
+                  </>,
+                ])}
+              />
             </>
           }
           visual={
             <Panel>
-              <div className="grid grid-cols-2 gap-3" aria-hidden>
-                {["Tours", "Checklists", "Banners", "Hotspots", "Surveys", "Help center"].map((t, i) => (
-                  <div key={t} className={`rounded-2xl p-5 text-[15px] font-extrabold shadow-sm ring-1 ${i % 3 === 0 ? "bg-gray-900 text-white ring-gray-800" : "bg-white text-gray-900 ring-gray-200"}`}>
-                    <span className="beacon mb-3 block !h-2 !w-2" />
-                    {t}
-                  </div>
-                ))}
+              <div className="rounded-2xl bg-white p-6 shadow-xl ring-1 ring-gray-200">
+                <p className="text-[13px] font-bold uppercase tracking-wider text-gray-600">Worth knowing</p>
+                <p className="mt-2 text-[17px] font-semibold leading-relaxed text-gray-900">{c.note}</p>
+                <p className="mt-4 text-[14px] text-gray-600">
+                  We&apos;d rather you switch once and stay, so check this against how you use {c.name} today.
+                </p>
               </div>
             </Panel>
           }
@@ -118,20 +121,16 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
 
       <section className="px-5 py-20 sm:py-28">
         <div className="mx-auto max-w-6xl">
-          <Headline eyebrow="Everything included" title={`What you'd use in ${c.name}.`} accent="And a little more." className="max-w-3xl" />
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {guideTypes.map((f) => (
-              <FeatureCard key={f.slug} slug={f.slug} name={f.name} summary={f.summary} href={`/features/${f.slug}/`} />
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <Headline eyebrow="Where to look first" title={`Coming from ${c.name}?`} accent="Try these three." className="max-w-3xl" />
+            <Link href="/features/" className="btn btn-ghost">
+              All features →
+            </Link>
+          </div>
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
+            {focus.map((x) => (
+              <FeatureCard key={x.slug} slug={x.slug} name={x.f.name} summary={x.f.summary} href={`/features/${x.slug}/`} />
             ))}
-            <div className="sticky-note flex flex-col justify-center p-7">
-              <p className="text-[13px] font-bold uppercase tracking-wider text-gray-700">Plus</p>
-              <ul className="mt-3 space-y-1.5 text-[17px] font-extrabold text-gray-900">
-                <li>Targeting &amp; schedules</li>
-                <li>Goals &amp; session replay</li>
-                <li>Knowledge base</li>
-                <li>Self-hosting</li>
-              </ul>
-            </div>
           </div>
         </div>
       </section>

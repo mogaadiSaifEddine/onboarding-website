@@ -12,6 +12,10 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://onboarding
 // The app people sign up for, log into and read the docs of.
 export const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://guides.locatify.com").replace(/\/$/, "");
 
+// IndexNow key (public by design: served at /<key>.txt so Bing, Yandex and others can
+// check that pings come from this site). See scripts/indexnow.mjs.
+export const INDEXNOW_KEY = "f633f003a1c10ee3383dc80051df2087";
+
 // Bump when page content changes meaningfully: the sitemap's lastmod for every page.
 export const CONTENT_UPDATED = "2026-12-20";
 

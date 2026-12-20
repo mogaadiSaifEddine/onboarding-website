@@ -53,3 +53,16 @@ Deploy the `out/` folder to any static host (Vercel, Netlify, Cloudflare Pages, 
 - [ ] Contact email (`hello@useronboarder.com` placeholder) in `src/lib/site.ts`
 - [ ] Review the UserGuiding comparison rows in `src/app/compare/userguiding-alternative/page.tsx` and the one-line competitor descriptions in `src/lib/competitors.ts`
 - [ ] Submit the sitemap in Google Search Console
+
+## Search engines and indexing
+
+- **Site address**: `NEXT_PUBLIC_SITE_URL`, else Vercel's production domain, else
+  `https://onboarding-website-three.vercel.app`. Set it when a custom domain goes live.
+- **Search Console / Bing Webmaster Tools**: add the site, pick the "HTML tag" method and put the code
+  in Vercel as `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION`, redeploy, then submit
+  `/sitemap.xml` in both.
+- **IndexNow** (Bing, Yandex, …; Bing also feeds ChatGPT search and Copilot): the key is in
+  `src/lib/site.ts` and served at `/<key>.txt`. `.github/workflows/indexnow.yml` pings after every
+  production deploy; run it by hand with `npm run indexnow` (`SITE_URL=` to override).
+- **Comparison pages**: per-tool copy lives in `src/lib/competitors.ts` (`fit`, `focus`, `note`, `faq`).
+  Write only about our product; never state facts about theirs.

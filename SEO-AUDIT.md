@@ -74,7 +74,8 @@ between pages, Lighthouse (mobile) on the live deployment, and HTTP checks of ev
 
 ## Warnings
 
-- [ ] **Comparison pages still 77% identical** (9 pages, 637–652 words each). Unchanged; needs per-tool content.
+- [x] **Comparison pages were 77% identical.** Each now has its own fit, three matched features, an honest
+  "worth knowing" note and two specific FAQs: average similarity 26% (max 32%).
 - [ ] **Sign-up / log-in / docs links go to `guides.locatify.com`**: they work (all 25 outbound links return 200),
   but the address is awaiting confirmation.
 
@@ -96,3 +97,9 @@ between pages, Lighthouse (mobile) on the live deployment, and HTTP checks of ev
 - No broken internal links, no orphans, no broken outbound links.
 - Lighthouse (mobile, live): SEO 100, accessibility 100, best practices 100, performance 93–99;
   LCP 1.8–2.2 s, CLS 0.
+
+## Indexing additions (2026-12-20)
+
+- [x] Search Console / Bing verification meta tags from `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION`.
+- [x] IndexNow key file, `npm run indexnow`, and a GitHub workflow that pings after each production deploy.
+- [ ] Owner action: verify the site in Search Console and Bing Webmaster Tools and submit the sitemap.

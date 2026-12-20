@@ -15,6 +15,12 @@ export const metadata: Metadata = {
   keywords: ["product tours", "user onboarding", "onboarding checklist", "in-app surveys", "NPS", "digital adoption platform", "UserGuiding alternative", "Userpilot alternative", "Appcues alternative", "Pendo alternative", "WalkMe alternative", "Whatfix alternative", "Chameleon alternative", "Userflow alternative", "Product Fruits alternative", "in-app announcements", "SaaS onboarding"],
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   formatDetection: { telephone: false },
+  // Search Console / Bing Webmaster Tools ownership tags: set the codes they give you as
+  // GOOGLE_SITE_VERIFICATION and BING_SITE_VERIFICATION in Vercel, then redeploy.
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#7c5cff", width: "device-width", initialScale: 1 };
