@@ -9,9 +9,9 @@ import { faqLd, organizationLd, pageMeta } from "@/lib/seo";
 import { CURRENCY, SITE_DESCRIPTION, SITE_NAME, SITE_URL, faq, links, plans } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: `No-Code Product Tours, Onboarding Checklists & In-App Surveys | ${SITE_NAME}`,
+  title: `${SITE_NAME}: No-Code User Onboarding & Product Tours`,
   description:
-    "Build product tours, onboarding checklists, announcements, hotspots, NPS surveys and an in-app help center on your own web app — no code, no extension. Start free.",
+    "Product tours, onboarding checklists, surveys and an in-app help center, built on your own web app. No code, no browser extension. Free plan.",
   path: "/",
   absoluteTitle: true,
 });

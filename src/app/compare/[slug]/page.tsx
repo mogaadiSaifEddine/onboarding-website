@@ -21,8 +21,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const c = bySlug((await params).slug);
   if (!c) return {};
   return pageMeta({
-    title: `${c.name} Alternative — No-Code Product Tours, Checklists & Surveys`,
-    description: `Looking for a ${c.name} alternative? ${SITE_NAME} builds product tours, checklists, surveys and an in-app help center on your app. Free plan, self-hostable.`,
+    title: `${c.name} Alternative: No-Code Tours & Checklists`,
+    description: `Looking for a ${c.name} alternative? Build product tours, checklists, surveys and a help center on your own app. Free plan, self-hostable.`,
     path: `/compare/${c.slug}/`,
   });
 }

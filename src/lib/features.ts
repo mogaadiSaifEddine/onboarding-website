@@ -39,7 +39,7 @@ export const features: Feature[] = [
     slug: "product-tours",
     name: "Product tours",
     keyword: "product tour software",
-    title: "Product Tour Software — Interactive Walkthroughs Without Code",
+    title: "Product Tour Software: Interactive Walkthroughs, No Code",
     h1: "Product tours that point at the real button.",
     h1Accent: "And wait for the click.",
     description:
@@ -68,7 +68,7 @@ export const features: Feature[] = [
     slug: "onboarding-checklists",
     name: "Checklists",
     keyword: "onboarding checklist",
-    title: "Onboarding Checklists — Get Every Account to Its First Success",
+    title: "Onboarding Checklists That Get Users to First Success",
     h1: "An onboarding checklist that",
     h1Accent: "ticks itself off.",
     description:
@@ -94,7 +94,7 @@ export const features: Feature[] = [
     slug: "announcements-and-banners",
     name: "Announcements & banners",
     keyword: "in-app announcements",
-    title: "In-App Announcements & Banners for Releases, Trials and Outages",
+    title: "In-App Announcements & Banners for Releases and Trials",
     h1: "Tell users what changed.",
     h1Accent: "Inside the app, not their inbox.",
     description:
@@ -145,7 +145,7 @@ export const features: Feature[] = [
     slug: "in-app-surveys",
     name: "Surveys & NPS",
     keyword: "in-app NPS survey",
-    title: "In-App Surveys & NPS — Ask Users Without Leaving the Page",
+    title: "In-App Surveys & NPS Without Leaving the Page",
     h1: "Ask at the right moment.",
     h1Accent: "Get answers, not open rates.",
     description:
@@ -170,7 +170,7 @@ export const features: Feature[] = [
     slug: "resource-center",
     name: "Resource center",
     keyword: "in-app help center",
-    title: "In-App Resource Center & Knowledge Base for Self-Serve Support",
+    title: "In-App Resource Center for Self-Serve Support",
     h1: "Answers one click away.",
     h1Accent: "Fewer tickets.",
     description:
@@ -196,7 +196,7 @@ export const features: Feature[] = [
     slug: "inline-cards",
     name: "Inline cards",
     keyword: "empty state onboarding",
-    title: "Inline Cards — Onboarding Inside Your Own Pages and Empty States",
+    title: "Inline Cards: Onboarding Inside Your Pages & Empty States",
     h1: "Turn empty states",
     h1Accent: "into the first step.",
     description:
@@ -220,11 +220,11 @@ export const features: Feature[] = [
     category: "platform",
     name: "Session replay",
     keyword: "session replay software",
-    title: "Session Replay — See What Users Did Before They Got Stuck",
+    title: "Session Replay: See What Users Did Before They Got Stuck",
     h1: "Watch the visit,",
     h1Accent: "not just the numbers.",
     description:
-      "Session replay for web apps: replay real visits with clicks, rage clicks, errors and failed API calls. Typing masked in the browser. Same snippet as your guides.",
+      "Session replay for web apps: replay real visits with clicks, rage clicks, errors and failed API calls. Typing is masked in the browser. Same snippet as guides.",
     summary: "Replay real visits with clicks, rage clicks, errors and API calls.",
     icon: "replay",
     video: { src: "/media/replay.webm", label: "A real session replay: a failed export, the error it caused and the rage clicks that followed", url: "app.useronboarder.com/replays" },
@@ -251,11 +251,11 @@ export const features: Feature[] = [
     category: "platform",
     name: "Analytics & goals",
     keyword: "user onboarding analytics",
-    title: "Onboarding Analytics & Goals — See Which Guides Move the Numbers",
+    title: "Onboarding Analytics & Goals for Product Tours",
     h1: "Know which step loses people.",
     h1Accent: "And what the guide changed.",
     description:
-      "People-based onboarding analytics: step funnels, completion and dismissal, active users and stickiness, plus goals that compare users who finished a guide with those who didn't see it.",
+      "People-based onboarding analytics: step funnels, completion and drop-off, active users, and goals comparing users who finished a guide with those who didn't.",
     summary: "Step funnels, active users and goals with a before/after comparison.",
     icon: "chart",
     intro:
@@ -280,7 +280,7 @@ export const features: Feature[] = [
     category: "platform",
     name: "Users & companies",
     keyword: "user and account activity tracking",
-    title: "Users & Companies — Who Saw What, and Which Accounts Are Active",
+    title: "Users & Companies: Onboarding Progress per Account",
     h1: "Every user and account,",
     h1Accent: "with their onboarding story.",
     description:
@@ -308,7 +308,7 @@ export const features: Feature[] = [
     category: "platform",
     name: "Knowledge base",
     keyword: "in-app knowledge base",
-    title: "In-App Knowledge Base — Help Articles Inside Your Product",
+    title: "In-App Knowledge Base: Help Articles Inside Your Product",
     h1: "Help articles where",
     h1Accent: "the question happens.",
     description:
@@ -337,7 +337,7 @@ export const features: Feature[] = [
     category: "platform",
     name: "Product updates",
     keyword: "product changelog tool",
-    title: "Product Updates & Changelog — In-App What's New and a Public Page",
+    title: "Product Updates & Changelog: In-App and a Public Page",
     h1: "Release notes people",
     h1Accent: "actually read.",
     description:
@@ -366,7 +366,7 @@ export const features: Feature[] = [
     category: "platform",
     name: "Targeting & triggers",
     keyword: "in-app message targeting",
-    title: "Targeting & Triggers — Show Each Guide to the Right Users",
+    title: "Targeting & Triggers: Show Each Guide to the Right Users",
     h1: "Shown to the people who need it.",
     h1Accent: "Never to everyone.",
     description:
@@ -396,11 +396,11 @@ export const features: Feature[] = [
     category: "platform",
     name: "Languages & AI translation",
     keyword: "multilingual user onboarding",
-    title: "Multilingual Onboarding in Any Language — One-Click AI Translation",
+    title: "Multilingual Onboarding in Any Language, AI-Translated",
     h1: "Write in English.",
     h1Accent: "Onboard in any language.",
     description:
-      "Show tours, checklists, help articles and the resource center in any language your users speak — French, Japanese, Hindi, Brazilian Portuguese or any other. One-click AI translation; English is the fallback.",
+      "Show tours, checklists and help articles in any language your users speak, from French to Japanese or Hindi. One-click AI translation, English as fallback.",
     summary: "Any language your users speak, translated by AI in one click.",
     icon: "globe",
     intro:
@@ -426,7 +426,7 @@ export const features: Feature[] = [
     category: "platform",
     name: "Visual builder",
     keyword: "no-code product tour builder",
-    title: "Visual Builder — Build Product Tours on Your Own App, No Extension",
+    title: "No-Code Visual Builder for Product Tours, No Extension",
     h1: "Build on your real app.",
     h1Accent: "No extension, no code.",
     description:
@@ -484,7 +484,7 @@ export const features: Feature[] = [
     category: "platform",
     name: "Themes & team",
     keyword: "branded in-app guides",
-    title: "Themes & Team — Guides in Your Brand, Built by Your Whole Team",
+    title: "Themes & Team: On-Brand Guides Built by Your Team",
     h1: "Dressed in your brand.",
     h1Accent: "Built by your team.",
     description:
@@ -542,7 +542,7 @@ export const features: Feature[] = [
     category: "platform",
     name: "Developer API",
     keyword: "product tour JavaScript API",
-    title: "Developer API — JavaScript and HTTP APIs for In-App Onboarding",
+    title: "Developer API: JavaScript & HTTP APIs for Onboarding",
     h1: "Two script tags to start.",
     h1Accent: "An API when you need it.",
     description:

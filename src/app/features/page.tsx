@@ -5,8 +5,8 @@ import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import { SITE_URL, links } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "Features — Product Tours, Checklists, Session Replay & More",
-  description: "Every user onboarding feature in one snippet: product tours, checklists, announcements, hotspots, surveys, a resource center and inline cards — plus session replay, analytics, a knowledge base and product updates.",
+  title: "Features: Product Tours, Checklists & Session Replay",
+  description: "Product tours, checklists, announcements, hotspots, surveys and a help center, plus session replay, analytics and a knowledge base. All in one snippet.",
   path: "/features/",
 });
 

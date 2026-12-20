@@ -1,13 +1,14 @@
 import type { MetadataRoute } from "next";
 import { competitors } from "@/lib/competitors";
 import { features } from "@/lib/features";
-import { SITE_URL } from "@/lib/site";
+import { CONTENT_UPDATED, SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-  const page = (path: string, priority: number): MetadataRoute.Sitemap[number] => ({ url: `${SITE_URL}${path}`, lastModified, changeFrequency: "monthly", priority });
+  // A real content date, not the build time (which would mark every page as changed on every deploy).
+  // Google ignores changefreq and priority, so they're left out.
+  const page = (path: string, _priority?: number): MetadataRoute.Sitemap[number] => ({ url: `${SITE_URL}${path}`, lastModified: CONTENT_UPDATED });
   return [
     page("/", 1),
     page("/features/", 0.9),

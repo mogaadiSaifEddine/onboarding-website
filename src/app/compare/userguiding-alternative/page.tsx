@@ -4,7 +4,7 @@ import { breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
 import { SITE_NAME, links } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "UserGuiding Alternative — Import Your Guides in Minutes",
+  title: "UserGuiding Alternative: Import Your Guides in Minutes",
   description: `A UserGuiding alternative that imports your guides, checklists and help articles, builds without a browser extension, and can be self-hosted.`,
   path: "/compare/userguiding-alternative/",
 });

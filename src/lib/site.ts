@@ -6,10 +6,14 @@ export const SITE_TAGLINE = "No-code product tours, checklists and surveys for w
 export const SITE_DESCRIPTION =
   "Build product tours, onboarding checklists, announcements, hotspots, surveys and an in-app help center on top of your own web app — no code, no release. Then see who finished.";
 
-// TODO before launch: set NEXT_PUBLIC_SITE_URL to the real domain. It drives
-// canonical URLs, the sitemap and Open Graph tags.
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://useronboarder.com").replace(/\/$/, "");
-export const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://app.useronboarder.com").replace(/\/$/, "");
+// The site's own address: NEXT_PUBLIC_SITE_URL, else Vercel's production domain
+// (worked out in next.config.ts). Drives canonicals, sitemap and social images.
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://onboarding-website-three.vercel.app").replace(/\/$/, "");
+// The app people sign up for, log into and read the docs of.
+export const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://guides.locatify.com").replace(/\/$/, "");
+
+// Bump when page content changes meaningfully: the sitemap's lastmod for every page.
+export const CONTENT_UPDATED = "2026-12-20";
 
 export const links = {
   signup: `${APP_URL}/signup`,

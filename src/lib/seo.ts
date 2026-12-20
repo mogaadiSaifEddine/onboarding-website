@@ -5,9 +5,11 @@ import { SITE_NAME, SITE_URL } from "./site";
 // matching Open Graph / Twitter cards. Next replaces (not merges) a parent's
 // openGraph object, so every page goes through here.
 export function pageMeta({ title, description, path, absoluteTitle = false }: { title: string; description: string; path: string; absoluteTitle?: boolean }): Metadata {
-  const fullTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
+  // Google shows ~60 characters: keep the brand suffix only when it fits.
+  const withBrand = `${title} | ${SITE_NAME}`;
+  const fullTitle = absoluteTitle || withBrand.length > 60 ? title : withBrand;
   return {
-    title: absoluteTitle ? { absolute: title } : title,
+    title: { absolute: fullTitle },
     description,
     alternates: { canonical: path },
     openGraph: {
@@ -17,9 +19,9 @@ export function pageMeta({ title, description, path, absoluteTitle = false }: { 
       url: path,
       title: fullTitle,
       description,
-      images: [{ url: "/og.png", width: 1200, height: 630, alt: `${SITE_NAME} — product tours, checklists and surveys` }],
+      // images: from each route's opengraph-image.tsx (per-page headline)
     },
-    twitter: { card: "summary_large_image", title: fullTitle, description, images: ["/og.png"] },
+    twitter: { card: "summary_large_image", title: fullTitle, description },
   };
 }
 

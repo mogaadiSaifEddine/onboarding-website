@@ -4,7 +4,7 @@ import { Breadcrumbs, ClosingCta, Faq, JsonLd } from "@/components/ui";
 import { breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Pricing — Free Plan, Growth and Self-Hosted",
+  title: "Pricing: Free Plan, Growth and Self-Hosted",
   description: "Simple pricing for product tours, onboarding checklists and in-app surveys. Start free, upgrade when it works, or self-host on your own servers.",
   path: "/pricing/",
 });

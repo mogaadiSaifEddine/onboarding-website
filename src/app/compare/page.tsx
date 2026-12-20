@@ -6,8 +6,8 @@ import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import { SITE_NAME, SITE_URL, links } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "Alternatives to UserGuiding, Userpilot, Appcues, Pendo & WalkMe",
-  description: `${SITE_NAME} is a no-code alternative to ${competitorList(5)} and other user onboarding tools. Tours, checklists, surveys and help — self-hostable.`,
+  title: "Alternatives to UserGuiding, Userpilot & Appcues",
+  description: `A no-code alternative to ${competitorList(4)} and other onboarding tools: tours, checklists, surveys and help. Free plan.`,
   path: "/compare/",
 });
 
