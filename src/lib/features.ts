@@ -17,6 +17,7 @@ export type Feature = {
   useCases: string[];
   faq: { q: string; a: string }[];
   docs: string; // docs page slug in the app
+  category?: "guide" | "platform"; // guide types (default) or platform capabilities
 };
 
 export type IconName =
@@ -213,6 +214,358 @@ export const features: Feature[] = [
     faq: [{ q: "Are inline cards visible to search engines?", a: "They're rendered by the SDK in the browser, so they're meant for signed-in app screens rather than public SEO pages." }],
     docs: "inline-cards",
   },
+  // ---- Platform: what sits behind every guide. Facts checked against the app's docs. ----
+  {
+    slug: "session-replay",
+    category: "platform",
+    name: "Session replay",
+    keyword: "session replay software",
+    title: "Session Replay — See What Users Did Before They Got Stuck",
+    h1: "Watch the visit,",
+    h1Accent: "not just the numbers.",
+    description:
+      "Session replay for web apps: replay real visits with clicks, rage clicks, errors and failed API calls. Typing masked in the browser. Same snippet as your guides.",
+    summary: "Replay real visits with clicks, rage clicks, errors and API calls.",
+    icon: "replay",
+    intro:
+      "Session replay rebuilds real visits to your app so you can play them back: the pages people opened, where they clicked, what went wrong. It runs through the snippet you already installed — turn it on in settings.",
+    points: [
+      { title: "What it captures", text: "Pages and every change to them, mouse movement, clicks, scrolling, masked typing and single-page-app navigation." },
+      { title: "What went wrong", text: "Rage clicks, JavaScript errors and your app's API calls with method, URL, status and time." },
+      { title: "Guide activity", text: "See where a tour was started, completed or abandoned, right on the timeline." },
+      { title: "Find the right session", text: "Filter by user, company, page, duration, browser, device, rage clicks, errors, failed requests or unwatched — and share a filtered view." },
+      { title: "A player built for it", text: "Coloured timeline marks, an activity list, skip inactivity, 0.5× to 8× speed and keyboard shortcuts." },
+      { title: "Private by default", text: "Masking happens in the browser before anything is sent, at Strict, Medium or Light — plus block and mask selectors. Passwords are never recorded." },
+      { title: "You decide who and where", text: "Record everyone, identified users only, or chosen users; include or exclude pages; set a sample rate, retention and a cap." },
+    ],
+    useCases: ["See why a tour is abandoned", "What people did before contacting support", "How a new feature is really used", "Debug errors and failed API calls"],
+    faq: [
+      { q: "Do I need to add code for session replay?", a: "No. Turn it on under Session replay → Settings. Until you do, the recorder isn't even downloaded." },
+      { q: "Are passwords or typed text recorded?", a: "Passwords never are, at any masking level. Other typing is masked according to your masking level, in the visitor's browser, so masked text never reaches the server." },
+    ],
+    docs: "session-replay",
+  },
+  {
+    slug: "analytics-and-goals",
+    category: "platform",
+    name: "Analytics & goals",
+    keyword: "user onboarding analytics",
+    title: "Onboarding Analytics & Goals — See Which Guides Move the Numbers",
+    h1: "Know which step loses people.",
+    h1Accent: "And what the guide changed.",
+    description:
+      "People-based onboarding analytics: step funnels, completion and dismissal, active users and stickiness, plus goals that compare users who finished a guide with those who didn't see it.",
+    summary: "Step funnels, active users and goals with a before/after comparison.",
+    icon: "chart",
+    intro:
+      "Every number counts people, not clicks. See who saw each guide, who finished and who dismissed it — then set a goal and compare what those groups went on to do.",
+    points: [
+      { title: "Step funnels", text: "For every tour step, how many people got there — and a ‘lost here’ hint when a step's element can't be found." },
+      { title: "Per guide type", text: "Items completed for checklists, hotspots opened, a question funnel for surveys, most-used items in the resource center." },
+      { title: "Goals", text: "Pick an event and a window of 1 to 90 days. People are split into completed, dismissed, saw but didn't finish, and didn't see it." },
+      { title: "A clear comparison", text: "Completed versus didn't see it, shown once each group is big enough to mean something. Works on past data too." },
+      { title: "Active users", text: "New, daily, weekly and monthly active, stickiness and inactive — with browser, OS, device and language breakdowns." },
+      { title: "Media", text: "Uploaded audio and video show how many people played them to the end." },
+    ],
+    useCases: ["Find the step where people drop off", "Show that a tour leads to ‘project created’", "Track stickiness after a launch", "Spot tours broken by a release"],
+    faq: [
+      { q: "Does a goal work on data from before I set it?", a: "Yes. A goal applies to analytics as soon as you save it, including earlier data, and doesn't need a publish." },
+      { q: "Can events from my server count toward a goal?", a: "Yes — send them with the HTTP API and they count like events tracked in the browser." },
+    ],
+    docs: "analytics",
+  },
+  {
+    slug: "users-and-companies",
+    category: "platform",
+    name: "Users & companies",
+    keyword: "user and account activity tracking",
+    title: "Users & Companies — Who Saw What, and Which Accounts Are Active",
+    h1: "Every user and account,",
+    h1Accent: "with their onboarding story.",
+    description:
+      "See every identified user and company: activity, devices, language, attributes, survey answers and the state of each guide. Filter, search and export to CSV.",
+    summary: "Profiles for every user and account, with guide progress and activity.",
+    icon: "target",
+    intro:
+      "Find any user and see their whole onboarding: attributes, guides started, completed or dismissed, survey answers, recent activity and their latest session replays. Companies roll up from the attributes you send.",
+    points: [
+      { title: "User list", text: "New, weekly active, monthly active and inactive tabs, with filters for company, browser, OS, device and language, plus search." },
+      { title: "Profiles", text: "Details, attributes, survey answers, the state of every guide and recent activity — answering ‘why didn't Anna see the tour?’" },
+      { title: "Companies", text: "Users per account, new, active and inactive counts, guides completed and last seen — sortable and searchable." },
+      { title: "Export", text: "Download the user list as CSV, attributes included." },
+      { title: "Automatic context", text: "Browser, OS, device, language and time zone are captured for you. No IP address or location is stored." },
+    ],
+    useCases: ["Answer a support question about one user", "Check onboarding health per customer account", "Find accounts going inactive", "Export users for your own analysis"],
+    faq: [
+      { q: "Do I need to send browser or device details?", a: "No. They're captured automatically. You only send a user id and the attributes you want to target on." },
+      { q: "How are companies created?", a: "From company attributes you pass when identifying users, such as company_id and company_name." },
+    ],
+    docs: "identify",
+  },
+  {
+    slug: "knowledge-base",
+    category: "platform",
+    name: "Knowledge base",
+    keyword: "in-app knowledge base",
+    title: "In-App Knowledge Base — Help Articles Inside Your Product",
+    h1: "Help articles where",
+    h1Accent: "the question happens.",
+    description:
+      "Write help articles in every language and show them inside your app's resource center, with full-text search. Import from Zendesk, Intercom or UserGuiding.",
+    summary: "Searchable help articles in every language, inside your app.",
+    icon: "book",
+    intro:
+      "Write help articles once, organise them in collections, and let users search them from the resource center without leaving your app — in their own language.",
+    points: [
+      { title: "Rich articles", text: "Headings, text, images, videos, buttons and dividers." },
+      { title: "Collections", text: "Group, rename, translate and order collections of articles." },
+      { title: "Search", text: "Full-text search across every language, in the dashboard and in the help panel." },
+      { title: "Every language", text: "A translation tab per language, with one-click AI translation and status dots for what's missing." },
+      { title: "Import", text: "Bring articles over from Zendesk Guide, Intercom Articles or UserGuiding, translations and images included." },
+      { title: "Draft, then publish", text: "Articles stay drafts until you publish; bulk publish, unpublish and move." },
+    ],
+    useCases: ["Self-serve help inside the app", "Moving off Zendesk or Intercom", "A multilingual help center", "Fewer ‘how do I…’ tickets"],
+    faq: [
+      { q: "Can I import my existing help center?", a: "Yes — from Zendesk Guide, Intercom Articles or UserGuiding. No credentials are stored, and re-importing updates the articles you brought in." },
+      { q: "Where do users read the articles?", a: "In the resource center inside your app, with search, in their own language." },
+    ],
+    docs: "knowledge-base",
+  },
+  {
+    slug: "product-updates",
+    category: "platform",
+    name: "Product updates",
+    keyword: "product changelog tool",
+    title: "Product Updates & Changelog — In-App What's New and a Public Page",
+    h1: "Release notes people",
+    h1Accent: "actually read.",
+    description:
+      "Publish product updates once: they appear in your app's What's new with an unread badge, and on a public changelog page with RSS, reactions and comments.",
+    summary: "A changelog in your app and on a public page, from one post.",
+    icon: "megaphone",
+    intro:
+      "Write a release note once. It appears in the What's new section of your app's resource center with an unread badge, and on a public updates page you can link anywhere.",
+    points: [
+      { title: "Labels", text: "New, Improvement and Fix — readers can filter by them." },
+      { title: "Schedule", text: "Publish now, schedule for later, or backdate — and pin the important one to the top." },
+      { title: "Public page", text: "Your logo, a link back to your app, a page per post and an RSS feed." },
+      { title: "In the app", text: "An unread badge on the launcher and an optional card announcing a new post." },
+      { title: "Feedback", text: "Reactions and comments on each post." },
+      { title: "Every language", text: "Translate posts with AI; the public page has a language switcher." },
+    ],
+    useCases: ["Release notes", "Launch announcements", "Scheduled launch-day posts", "Collecting reactions to new features"],
+    faq: [
+      { q: "Can I schedule a post?", a: "Yes. Use Schedule… to publish at a set time, or backdate a post." },
+      { q: "Is there an RSS feed?", a: "Yes, the public updates page has its own RSS feed." },
+    ],
+    docs: "product-updates",
+  },
+  {
+    slug: "targeting",
+    category: "platform",
+    name: "Targeting & triggers",
+    keyword: "in-app message targeting",
+    title: "Targeting & Triggers — Show Each Guide to the Right Users",
+    h1: "Shown to the people who need it.",
+    h1Accent: "Never to everyone.",
+    description:
+      "Target guides by page rules with and/or, user attributes, events, clicks and elements. Add delays, schedules, repeat rules and priority — no code.",
+    summary: "Pages, user attributes, events, schedules and repeat rules.",
+    icon: "target",
+    intro:
+      "Each guide has its own rules: where it appears, who sees it, what starts it and whether it comes back. Attributes and values come as dropdowns from the data your app already sends.",
+    points: [
+      { title: "Page rules", text: "URL contains or doesn't, path is or starts with, regex, URL parameters — combined with and / or. Single-page apps included." },
+      { title: "User rules", text: "Any attribute you send: is, is not, contains, greater or less than, is set, is not set." },
+      { title: "Built-in recency", text: "A days-since-last-visit attribute, computed for you." },
+      { title: "Triggers", text: "Start automatically, on an event your app tracks, on a click, when an element appears, or only when you call start()." },
+      { title: "Timing", text: "A delay of up to 10 minutes, and From / Until dates in your time zone." },
+      { title: "Repeat rules", text: "Show once, on later visits until completed, or on every load." },
+      { title: "Priority", text: "Decide which guide goes first when several match, and whether anonymous visitors see it." },
+    ],
+    useCases: ["A tips tour after the first project is created", "A banner when the plan ends within five days", "Help when an error message appears", "A time-boxed maintenance notice"],
+    faq: [
+      { q: "Can events from my server start a guide?", a: "No — guides start from events tracked in the browser. Server events tick checklist items and count toward goals." },
+      { q: "Can user rules be combined with OR?", a: "User rules must all match. Page rules support both and and or." },
+    ],
+    docs: "targeting",
+  },
+  {
+    slug: "localization",
+    category: "platform",
+    name: "Languages & AI translation",
+    keyword: "multilingual user onboarding",
+    title: "Multilingual Onboarding — Translate Guides With One Click of AI",
+    h1: "Write in English.",
+    h1Accent: "Onboard in every language.",
+    description:
+      "Show tours, checklists, help articles and the resource center in each user's language. One-click AI translation keeps formatting; English is the fallback.",
+    summary: "Each user sees guides in their language, translated in one click.",
+    icon: "globe",
+    intro:
+      "Add the languages your customers use, translate every guide with one click of AI, then fix any line by hand. Each user sees their own language, with English as the fallback.",
+    points: [
+      { title: "Any language", text: "Add any language or regional code, like fr-CA or pt-BR." },
+      { title: "AI translation", text: "Translate everything that's missing in one click — formatting and placeholders kept. Give the AI context about your product." },
+      { title: "Stay in sync", text: "Filters for missing and outdated translations, and a ‘still correct’ option after small English edits." },
+      { title: "Safe reordering", text: "Translations are attached to each piece of text, so moving steps around keeps them." },
+      { title: "Right language, automatically", text: "From your app's language switcher, the user's profile, the page language or the browser." },
+      { title: "Interface text", text: "Buttons and labels come translated for 12 languages, and you can edit them." },
+    ],
+    useCases: ["A SaaS sold in several countries", "Follow your app's language switcher", "Localize an imported help center", "Add a new market in an afternoon"],
+    faq: [
+      { q: "What happens if a text isn't translated?", a: "The English text shows instead, so nothing is ever blank." },
+      { q: "Do translations go live straight away?", a: "They're part of the guide's draft and go live when you publish changes." },
+    ],
+    docs: "localization",
+  },
+  {
+    slug: "visual-builder",
+    category: "platform",
+    name: "Visual builder",
+    keyword: "no-code product tour builder",
+    title: "Visual Builder — Build Product Tours on Your Own App, No Extension",
+    h1: "Build on your real app.",
+    h1Accent: "No extension, no code.",
+    description:
+      "A no-code builder that opens on your own web app. Click an element, write the step next to it, preview as a visitor and publish. No browser extension needed.",
+    summary: "Point, click and write steps on your own app — no extension.",
+    icon: "tour",
+    intro:
+      "Open the builder from the dashboard and your app loads with an editing panel on top. Click the element a step should point at and write it right there — for product tours, hotspots and inline cards.",
+    points: [
+      { title: "Click to pick", text: "Choose any element; selectors prefer stable ids and data attributes so steps survive your next release." },
+      { title: "Broken-selector warnings", text: "Coloured dots show which steps can't find their element on the current page." },
+      { title: "Edit in place", text: "Change text, buttons and images inline, and add, move or delete blocks." },
+      { title: "Reuse", text: "Duplicate steps, save steps to reuse, start from modal or tooltip templates." },
+      { title: "Preview", text: "Preview a step, or play the whole tour as a visitor across pages." },
+      { title: "No extension", text: "It works through a secure link and the snippet already on your app — nothing to install for your team." },
+    ],
+    useCases: ["Product managers building tours themselves", "Fixing a tour after a redesign", "Multi-page tours", "Reusing steps across guides"],
+    faq: [
+      { q: "Do I need a browser extension?", a: "No. The builder opens through a link from the dashboard, using the snippet already on your app. You need to be logged into your app on that page." },
+      { q: "Which guides are built in the builder?", a: "Product tours, hotspots and inline cards. Checklists, announcements, banners and surveys are edited in the dashboard." },
+    ],
+    docs: "builder",
+  },
+  {
+    slug: "publishing-and-versions",
+    category: "platform",
+    name: "Publishing & versions",
+    keyword: "guide version history",
+    title: "Publishing, Preview & Version History for In-App Guides",
+    h1: "Edit safely.",
+    h1Accent: "Publish when it's right.",
+    description:
+      "Every guide has a draft and a live version. Preview on your real site or share a preview link, publish in one click, and restore any earlier version.",
+    summary: "Drafts, previews, one-click publish and version history.",
+    icon: "checklist",
+    intro:
+      "Edits never reach users by accident. Every guide has a draft and a live version; you preview the draft on your real site, publish when it's ready, and can go back to any earlier version.",
+    points: [
+      { title: "Draft and live", text: "Text, settings and targeting changes wait in the draft until you publish." },
+      { title: "Clear status", text: "Draft, live, unpublished changes or archived — visible at a glance." },
+      { title: "Preview", text: "See the draft on your real site, ignoring targeting, and share a preview link that lasts 24 hours." },
+      { title: "Publish all", text: "One button publishes every guide with pending changes." },
+      { title: "Version history", text: "See what changed between versions — texts, settings, translations, targeting — and restore one." },
+      { title: "Tidy up", text: "Unpublish, archive, duplicate or delete, one at a time or in bulk." },
+    ],
+    useCases: ["Review a tour with your team before launch", "Ship a set of guides together", "Roll back a change that hurt completion", "Retire seasonal guides"],
+    faq: [
+      { q: "Can I test a guide before users see it?", a: "Yes. Preview it on your real site, or share a preview link with a colleague. Previews aren't counted in analytics." },
+      { q: "Will people who finished a tour see my edited version?", a: "No. To show a reworked tour to people who already completed it, duplicate it and publish the copy." },
+    ],
+    docs: "publishing",
+  },
+  {
+    slug: "themes-and-team",
+    category: "platform",
+    name: "Themes & team",
+    keyword: "branded in-app guides",
+    title: "Themes & Team — Guides in Your Brand, Built by Your Whole Team",
+    h1: "Dressed in your brand.",
+    h1Accent: "Built by your team.",
+    description:
+      "Set your colors, corner radius and font once and every guide follows. Invite teammates as editors or owners; manage and rotate keys.",
+    summary: "Your colors and font on every guide, and roles for your team.",
+    icon: "card",
+    intro:
+      "Set the look once per workspace — every tour, checklist, banner and survey follows it. Then bring in your team: editors build guides, owners manage members and keys.",
+    points: [
+      { title: "Your colors", text: "Primary, text and background colors from your own palette." },
+      { title: "Your shape", text: "Corner radius from sharp 0px to soft 24px." },
+      { title: "Your font", text: "Use the font your app already loads, so guides feel native." },
+      { title: "Roles", text: "Editors build and publish guides; owners also manage members, keys and the workspace." },
+      { title: "Keys", text: "A public key for the snippet and a secret key for your server — both can be rotated." },
+    ],
+    useCases: ["Match your design system", "Let product and success teams build guides", "Keep workspace settings with owners", "Rotate keys after a staff change"],
+    faq: [
+      { q: "Can I upload a custom font?", a: "Guides use a font your app already loads, so they match your interface without extra downloads." },
+      { q: "What roles are there?", a: "Editor and Owner. Everyone can edit guides; owners also manage members, keys and the workspace." },
+    ],
+    docs: "workspace",
+  },
+  {
+    slug: "identity-verification-and-privacy",
+    category: "platform",
+    name: "Security & privacy",
+    keyword: "secure user onboarding",
+    title: "Identity Verification & Privacy for In-App Onboarding",
+    h1: "Your users' data.",
+    h1Accent: "Your rules.",
+    description:
+      "Sign each user with HMAC-SHA256 so nobody can impersonate another account, mask session replays in the browser, store no IP addresses — or self-host it all.",
+    summary: "HMAC identity verification, in-browser masking and self-hosting.",
+    icon: "help",
+    intro:
+      "Send only what targeting needs, prove each user is who they say they are, and keep sensitive data out of recordings. If you need to, run the whole stack on your own servers.",
+    points: [
+      { title: "Identity verification", text: "Your server signs each user id with HMAC-SHA256 using your secret key; a wrong signature is always rejected." },
+      { title: "Safe rollout", text: "Send signatures first, then switch on ‘require identity verification’ — no broken sessions." },
+      { title: "Covers the API too", text: "Verification also applies to server-side events, reactions and attribute definitions." },
+      { title: "Owner-only secrets", text: "Only owners see the secret key, and they can rotate it at any time." },
+      { title: "Minimal data", text: "You choose the attributes you send. No IP address or location is stored." },
+      { title: "Masked replays", text: "Session replay masks typing in the browser before anything is sent." },
+      { title: "Self-hosting", text: "Run User Onboarder on your own servers with Docker and your own Postgres." },
+    ],
+    useCases: ["Apps with sensitive customer data", "Preventing user impersonation", "Security reviews", "Data that must stay on your servers"],
+    faq: [
+      { q: "Does identity verification affect anonymous visitors?", a: "No. It applies to identified users; anonymous visitors aren't affected." },
+      { q: "What if our secret key leaks?", a: "An owner rotates it in the dashboard, and you update the key on your server." },
+    ],
+    docs: "identity-verification",
+  },
+  {
+    slug: "developer-api",
+    category: "platform",
+    name: "Developer API",
+    keyword: "product tour JavaScript API",
+    title: "Developer API — JavaScript and HTTP APIs for In-App Onboarding",
+    h1: "Two script tags to start.",
+    h1Accent: "An API when you need it.",
+    description:
+      "A small JavaScript API to identify users, track events, start guides and switch language — plus an HTTP API for server-side events and attribute definitions.",
+    summary: "identify, track, start and more — plus server-side events.",
+    icon: "card",
+    intro:
+      "Most teams only call identify() after sign-in. When you want more, a small JavaScript API and an HTTP API connect guides to everything your app and server know.",
+    points: [
+      { title: "identify()", text: "Tell guides who the user is and pass the attributes you want to target on." },
+      { title: "track()", text: "Send events that start guides, tick checklist items and count toward goals." },
+      { title: "start()", text: "Open a tour, announcement or survey from your own Help button or menu." },
+      { title: "More methods", text: "setLocale(), page(), reset(), openResourceCenter(), closeResourceCenter() and defineAttributes()." },
+      { title: "Safe to call early", text: "Calls are queued until the script loads, and none of them ever throw." },
+      { title: "HTTP API", text: "Send up to 50 server-side events per call, and manage typed attribute definitions with your secret key." },
+    ],
+    useCases: ["Start a tour from a Help menu", "Tick checklist items from server events", "Follow your app's language switcher", "Give authors friendly attribute names"],
+    faq: [
+      { q: "Can a server event start a guide?", a: "No. Server events tick checklist items and count toward goals; guides start from browser events or start()." },
+      { q: "Does it work before the script has loaded?", a: "Yes. Calls are queued and run once it loads." },
+    ],
+    docs: "javascript-api",
+  },
 ];
 
 export const featureBySlug = (slug: string) => features.find((f) => f.slug === slug);
+export const guideTypes = features.filter((f) => (f.category ?? "guide") === "guide");
+export const platformFeatures = features.filter((f) => f.category === "platform");

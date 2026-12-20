@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { DefRows, FeatureCard, Headline, LiveChip, PageHero, Panel, SnippetChip, Split, StepCards, TargetChip } from "@/components/blocks";
 import { Breadcrumbs, Check, ClosingCta, Faq, JsonLd } from "@/components/ui";
 import { competitors } from "@/lib/competitors";
-import { features } from "@/lib/features";
+import { guideTypes } from "@/lib/features";
 import { breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
 import { SITE_NAME, links } from "@/lib/site";
 
@@ -120,7 +120,7 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
         <div className="mx-auto max-w-6xl">
           <Headline eyebrow="Everything included" title={`What you'd use in ${c.name}.`} accent="And a little more." className="max-w-3xl" />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map((f) => (
+            {guideTypes.map((f) => (
               <FeatureCard key={f.slug} slug={f.slug} name={f.name} summary={f.summary} href={`/features/${f.slug}/`} />
             ))}
             <div className="sticky-note flex flex-col justify-center p-7">

@@ -25,7 +25,7 @@ Deploy the `out/` folder to any static host (Vercel, Netlify, Cloudflare Pages, 
 | --- | --- |
 | `/` | no-code product tours / user onboarding software |
 | `/features/` | feature overview |
-| `/features/<slug>/` | one page per guide type (product tours, onboarding checklists, announcements, hotspots, NPS surveys, resource center, inline cards) |
+| `/features/<slug>/` | one page per guide type (product tours, checklists, announcements, hotspots, surveys, resource center, inline cards) and per platform feature (session replay, analytics & goals, users & companies, knowledge base, product updates, targeting, languages, visual builder, publishing, themes & team, security & privacy, developer API) |
 | `/pricing/` | pricing |
 | `/compare/` | hub: alternatives to onboarding tools |
 | `/compare/<tool>-alternative/` | "UserGuiding / Userpilot / Appcues / Pendo / WalkMe / Whatfix / Chameleon / Userflow / Product Fruits / Intro.js alternative" — list in `src/lib/competitors.ts` (add an entry → new page, sitemap, footer, llms.txt) |
@@ -42,7 +42,7 @@ Deploy the `out/` folder to any static host (Vercel, Netlify, Cloudflare Pages, 
 ## Where to edit
 
 - Copy, nav, **pricing** and FAQ: `src/lib/site.ts`
-- Feature pages: `src/lib/features.ts` (add an entry → new page + sitemap entry)
+- Feature pages: `src/lib/features.ts` (add an entry → new page + sitemap + llms.txt entry; `category: "platform"` puts it under Platform instead of guide types). Card illustrations: `PatternArt` in `src/components/blocks.tsx`.
 - Brand tokens: `src/app/globals.css` (same palette and Manrope font as the app)
 - Demo clips: `public/media/*.webm` (copied from the app's `public/landing/`)
 

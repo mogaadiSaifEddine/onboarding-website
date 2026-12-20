@@ -1,12 +1,12 @@
 import { DefRows, FeatureCard, Headline, PageHero, Panel, Split } from "@/components/blocks";
 import { Breadcrumbs, ClosingCta, JsonLd } from "@/components/ui";
-import { features } from "@/lib/features";
+import { features, guideTypes, platformFeatures } from "@/lib/features";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import { SITE_URL, links } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "Features — Product Tours, Checklists, Surveys & More",
-  description: "Every user onboarding feature in one snippet: product tours, onboarding checklists, announcements, hotspots, in-app surveys, a resource center and inline cards.",
+  title: "Features — Product Tours, Checklists, Session Replay & More",
+  description: "Every user onboarding feature in one snippet: product tours, checklists, announcements, hotspots, surveys, a resource center and inline cards — plus session replay, analytics, a knowledge base and product updates.",
   path: "/features/",
 });
 
@@ -35,33 +35,45 @@ export default function FeaturesPage() {
       />
 
       <section className="px-5 pb-20">
-        <h2 className="sr-only">All guide types</h2>
-        <div className="mx-auto grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((f) => (
-            <FeatureCard key={f.slug} slug={f.slug} name={f.name} summary={f.intro} href={`/features/${f.slug}/`} />
-          ))}
-          <div className="sticky-note flex flex-col justify-center p-7">
-            <p className="text-[13px] font-bold uppercase tracking-wider text-gray-700">Also in the box</p>
-            <ul className="mt-3 space-y-1.5 text-[17px] font-extrabold text-gray-900">
-              <li>Knowledge base</li>
-              <li>Product updates &amp; changelog</li>
-              <li>Session replay</li>
-              <li>Goals &amp; analytics</li>
-            </ul>
+        <div className="mx-auto max-w-6xl">
+          <h2 className="text-[1.6rem] font-extrabold text-gray-900 sm:text-[2rem]">
+            Guide types <span className="accent">your users see.</span>
+          </h2>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {guideTypes.map((f) => (
+              <FeatureCard key={f.slug} slug={f.slug} name={f.name} summary={f.intro} href={`/features/${f.slug}/`} />
+            ))}
+            <a href="#platform" className="sticky-note flex flex-col justify-center p-7">
+              <p className="text-[13px] font-bold uppercase tracking-wider text-gray-700">Also in the box</p>
+              <p className="mt-3 text-[17px] font-extrabold text-gray-900">
+                Session replay, analytics, a knowledge base, product updates and {platformFeatures.length - 4} more. ↓
+              </p>
+            </a>
           </div>
         </div>
       </section>
 
-      <section className="bg-white">
+      <section id="platform" className="scroll-mt-24 bg-white px-5 py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl">
+          <Headline eyebrow="Platform" title="Everything behind the guides." accent="Included." className="max-w-2xl" />
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {platformFeatures.map((f) => (
+              <FeatureCard key={f.slug} slug={f.slug} name={f.name} summary={f.summary} href={`/features/${f.slug}/`} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section>
         <Split
           text={
             <>
-              <Headline eyebrow="Under every guide" title="One platform" accent="behind all seven." />
+              <Headline eyebrow="Under every guide" title="One snippet." accent="One dashboard." />
               <DefRows
                 rows={[
                   ["Visual builder", "Opens on your own app. No browser extension."],
-                  ["Targeting", "Pages with and/or, user attributes, company, events, schedule and frequency."],
-                  ["Analytics", "Step drop-off, goals with lift, active users and session replay."],
+                  ["Targeting", "Pages with and/or, user and company attributes, events, schedule and frequency."],
+                  ["Analytics", "Step drop-off, goals compared across groups, active users and session replay."],
                   ["Languages", "One-click AI translation, each user in their own language."],
                   ["Themes", "Your colors, corners and font on every guide."],
                 ]}

@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { IconName } from "@/lib/features";
 import { SITE_NAME, links, nav } from "@/lib/site";
-import { features } from "@/lib/features";
+import { guideTypes, platformFeatures } from "@/lib/features";
 import { competitors } from "@/lib/competitors";
 import { DemoClip } from "./demo-video";
 import { MobileMenu } from "./mobile-menu";
@@ -61,17 +61,10 @@ export function Header() {
 
 export function Footer() {
   const cols: { title: string; items: [string, string][] }[] = [
-    { title: "Product", items: features.map((f) => [f.name, `/features/${f.slug}/`] as [string, string]).concat([["All features", "/features/"]]) },
+    { title: "Product", items: guideTypes.map((f) => [f.name, `/features/${f.slug}/`] as [string, string]).concat([["All features", "/features/"]]) },
     {
       title: "Platform",
-      items: [
-        ["Visual builder", "/#builder"],
-        ["Targeting", "/#targeting"],
-        ["Analytics & goals", "/#analytics"],
-        ["Help center", "/#help"],
-        ["Security", "/#security"],
-        ["Pricing", "/pricing/"],
-      ],
+      items: platformFeatures.map((f) => [f.name, `/features/${f.slug}/`] as [string, string]).concat([["Pricing", "/pricing/"]]),
     },
     {
       title: "Alternatives",

@@ -19,7 +19,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function FeaturePage({ params }: { params: Promise<{ slug: string }> }) {
   const f = featureBySlug((await params).slug);
   if (!f) notFound();
-  const others = features.filter((o) => o.slug !== f.slug).slice(0, 3);
+  const isGuide = (f.category ?? "guide") === "guide";
+  const others = features.filter((o) => o.slug !== f.slug && (o.category ?? "guide") === (f.category ?? "guide")).slice(0, 3);
   const path = `/features/${f.slug}/`;
   return (
     <>
@@ -49,7 +50,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
             </Panel>
           ) : (
             <Panel className="!p-0">
-              <div className="[&>div]:h-80 [&>div>div:last-child]:scale-[1.45]">
+              <div className="[&>div]:h-80 [&>div>div:last-child]:scale-[1.2] sm:[&>div>div:last-child]:scale-[1.45]">
                 <PatternArt slug={f.slug} />
               </div>
             </Panel>
@@ -86,6 +87,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
         />
       </section>
 
+      {isGuide && (
       <section className="px-5 py-20 sm:py-28">
         <div className="mx-auto max-w-6xl">
           <Headline eyebrow="Setup" title={`${f.name} in three steps.`} accent="No release needed." className="max-w-2xl" />
@@ -98,17 +100,23 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
           />
         </div>
       </section>
+      )}
 
-      <section className="bg-white px-5 py-20 sm:py-28">
+      <section className={`px-5 py-20 sm:py-28 ${isGuide ? "bg-white" : ""}`}>
         <h2 className="text-center text-[2.1rem] font-extrabold text-gray-900 sm:text-[3rem]">
           {f.name}: <span className="accent">your questions.</span>
         </h2>
         <Faq items={f.faq} />
       </section>
 
-      <section className="px-5 py-20 sm:py-28">
+      <section className={`px-5 py-20 sm:py-28 ${isGuide ? "" : "bg-white"}`}>
         <div className="mx-auto max-w-6xl">
-          <Headline eyebrow="Works even better with" title="Combine guide types." accent="Same snippet." className="max-w-2xl" />
+          <Headline
+            eyebrow="Works even better with"
+            title={isGuide ? "Combine guide types." : "One platform."}
+            accent={isGuide ? "Same snippet." : "Under every guide."}
+            className="max-w-2xl"
+          />
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {others.map((o) => (
               <FeatureCard key={o.slug} slug={o.slug} name={o.name} summary={o.summary} href={`/features/${o.slug}/`} />

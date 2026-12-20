@@ -163,6 +163,165 @@ export function PatternArt({ slug }: { slug: string }) {
           <span className="rounded-full bg-brand-600 px-3 py-1.5 text-[11px] font-bold text-white shadow-[var(--shadow-brand)]">? Help</span>
         </div>,
       );
+    case "session-replay":
+      return frame(
+        <div className="w-60 overflow-hidden rounded-xl bg-white shadow-[0_14px_34px_-12px_rgb(20_21_43/0.35)] ring-1 ring-gray-200">
+          <div className="relative h-20 bg-gray-50 p-3">
+            <div className="space-y-1.5">{line("55%")}{line("80%", "bg-gray-100")}</div>
+            <span className="absolute left-24 top-10 text-[15px] leading-none">➚</span>
+            <span className="absolute left-[7.2rem] top-[3.1rem] h-5 w-5 rounded-full bg-red-500/25 ring-2 ring-red-500" />
+          </div>
+          <div className="flex items-center gap-2 border-t border-gray-100 px-3 py-2">
+            <span className="text-[10px] font-bold text-gray-900">▶</span>
+            <div className="relative h-1.5 flex-1 rounded-full bg-gray-200">
+              <div className="h-full w-[45%] rounded-full bg-brand-500" />
+              <i className="absolute -top-1 left-[30%] h-3.5 w-1 rounded bg-red-600" />
+              <i className="absolute -top-1 left-[62%] h-3.5 w-1 rounded bg-amber-500" />
+              <i className="absolute -top-1 left-[80%] h-3.5 w-1 rounded bg-brand-700" />
+            </div>
+            <span className="font-mono text-[10px] text-gray-600">2×</span>
+          </div>
+          <div className="flex gap-1.5 px-3 pb-2.5 text-[10px] font-bold">
+            <span className="rounded bg-red-50 px-1.5 py-0.5 text-red-700">Rage click</span>
+            <span className="rounded bg-amber-50 px-1.5 py-0.5 text-amber-800">POST 500</span>
+          </div>
+        </div>,
+      );
+    case "analytics-and-goals":
+      return frame(
+        <div className={`${tip} w-60`}>
+          <div className="flex justify-between text-[11px] font-bold text-gray-900">Welcome tour <span className="text-gray-600">30 days</span></div>
+          {[["Step 1", 100], ["Step 2", 82], ["Step 3", 47], ["Step 4", 41]].map(([t, v]) => (
+            <div key={t as string} className="mt-1.5 flex items-center gap-2 text-[10px] text-gray-600">
+              <span className="w-9">{t as string}</span>
+              <div className="h-2.5 flex-1 rounded bg-gray-100"><div className={`h-full rounded ${v === 47 ? "bg-amber-500" : "bg-brand-500"}`} style={{ width: `${v}%` }} /></div>
+            </div>
+          ))}
+          <div className="mt-2 rounded-md bg-amber-50 px-2 py-1 text-[10px] font-semibold text-amber-800">Lost here: step 3</div>
+        </div>,
+      );
+    case "users-and-companies":
+      return frame(
+        <div className="w-60 overflow-hidden rounded-xl bg-white shadow-[0_14px_34px_-12px_rgb(20_21_43/0.35)] ring-1 ring-gray-200">
+          <div className="border-b border-gray-100 px-3 py-2 text-[11px] font-bold text-gray-900">Users · Weekly active</div>
+          {[["AK", "Anna K.", "Acme", "Tour ✓"], ["JR", "Jon R.", "Globex", "2/3"], ["ML", "Mia L.", "Acme", "New"]].map(([i, n, c, s]) => (
+            <div key={n} className="flex items-center gap-2 px-3 py-1.5 text-[11px]">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-100 text-[9px] font-bold text-brand-800">{i}</span>
+              <span className="flex-1 font-semibold text-gray-800">{n}</span>
+              <span className="text-gray-600">{c}</span>
+              <span className="w-11 rounded bg-gray-100 text-center text-[10px] font-bold text-gray-700">{s}</span>
+            </div>
+          ))}
+        </div>,
+      );
+    case "knowledge-base":
+      return frame(
+        <div className="w-60 overflow-hidden rounded-xl bg-white shadow-[0_14px_34px_-12px_rgb(20_21_43/0.35)] ring-1 ring-gray-200">
+          <div className="border-b border-gray-100 p-2.5"><div className="rounded-md bg-gray-100 px-2 py-1 text-[11px] text-gray-600">🔍 export</div></div>
+          {[["Export a report to PDF", "Reports"], ["Schedule an export", "Reports"], ["Exportar un informe", "ES"]].map(([t, c]) => (
+            <div key={t} className="flex items-center justify-between px-3 py-1.5 text-[11px]">
+              <span className="font-semibold text-gray-800">📄 {t}</span>
+              <span className="text-[10px] text-gray-600">{c}</span>
+            </div>
+          ))}
+        </div>,
+      );
+    case "product-updates":
+      return frame(
+        <div className={`${tip} w-60`}>
+          <div className="flex items-center gap-1.5 text-[10px] font-bold">
+            <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-emerald-800">New</span>
+            <span className="rounded bg-sky-100 px-1.5 py-0.5 text-sky-800">Improvement</span>
+            <span className="ml-auto text-gray-600">📌 Pinned</span>
+          </div>
+          <div className="mt-2 font-extrabold text-gray-900">Dark mode is here</div>
+          <div className="mt-1.5 space-y-1.5">{line("90%", "bg-gray-100")}{line("65%", "bg-gray-100")}</div>
+          <div className="mt-2 flex gap-1.5 text-[11px]"><span className="rounded-full bg-gray-100 px-1.5">😍 24</span><span className="rounded-full bg-gray-100 px-1.5">😐 3</span><span className="ml-auto text-[10px] text-gray-600">RSS</span></div>
+        </div>,
+      );
+    case "targeting":
+      return frame(
+        <div className={`${tip} w-64 space-y-1.5 text-[11px]`}>
+          <div className="font-bold text-gray-900">Show when</div>
+          <div className="flex flex-wrap items-center gap-1">
+            <span className="rounded-md bg-brand-50 px-1.5 py-0.5 font-semibold text-brand-800 ring-1 ring-brand-200">URL contains /reports</span>
+            <span className="font-bold text-gray-600">and</span>
+            <span className="rounded-md bg-brand-50 px-1.5 py-0.5 font-semibold text-brand-800 ring-1 ring-brand-200">plan is trial</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-1">
+            <span className="rounded-md bg-gray-100 px-1.5 py-0.5 font-semibold text-gray-700">On event: project_created</span>
+            <span className="rounded-md bg-gray-100 px-1.5 py-0.5 font-semibold text-gray-700">Once</span>
+          </div>
+        </div>,
+      );
+    case "localization":
+      return frame(
+        <div className={`${tip} w-60`}>
+          <div className="flex flex-wrap gap-1 text-[10px] font-bold">
+            {["EN", "FR", "DE", "ES", "pt-BR"].map((l, i) => <span key={l} className={`rounded px-1.5 py-0.5 ${i === 1 ? "bg-brand-600 text-white" : "bg-gray-100 text-gray-700"}`}>{l}</span>)}
+          </div>
+          <div className="mt-2 text-[11px] text-gray-600">Create your first project</div>
+          <div className="mt-0.5 font-extrabold text-gray-900">Créez votre premier projet</div>
+          <span className="mt-2 inline-block rounded-md bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-800">✨ Translate missing</span>
+        </div>,
+      );
+    case "visual-builder":
+      return frame(
+        <div className="flex items-start gap-2">
+          <div className="w-40 rounded-xl bg-white p-3 shadow-lg ring-1 ring-gray-200">
+            <div className="space-y-1.5">{line("70%")}{line("50%", "bg-gray-100")}</div>
+            <span className="mt-2 inline-block rounded-md bg-brand-600 px-2 py-1 text-[11px] font-bold text-white outline-2 outline-offset-2 outline-dashed outline-brand-500">+ New project</span>
+          </div>
+          <div className="w-24 rounded-xl bg-gray-900 p-2 text-[10px] text-white shadow-lg">
+            <div className="font-bold">Steps</div>
+            {["Welcome", "New project", "Invite"].map((t, i) => <div key={t} className="mt-1 flex items-center gap-1"><i className={`h-1.5 w-1.5 rounded-full ${i === 2 ? "bg-amber-400" : "bg-emerald-400"}`} />{t}</div>)}
+          </div>
+        </div>,
+      );
+    case "publishing-and-versions":
+      return frame(
+        <div className={`${tip} w-60 text-[11px]`}>
+          <div className="flex items-center justify-between font-bold text-gray-900">Version history <span className="rounded bg-amber-100 px-1.5 text-[10px] text-amber-800">Unpublished changes</span></div>
+          {[["v4", "Today", "Live"], ["v3", "3 days ago", "Restore"], ["v2", "Last week", "Restore"]].map(([v, d, a]) => (
+            <div key={v} className="mt-1.5 flex items-center gap-2">
+              <span className="font-mono font-bold text-gray-800">{v}</span>
+              <span className="flex-1 text-gray-600">{d}</span>
+              <span className={`rounded px-1.5 text-[10px] font-bold ${a === "Live" ? "bg-emerald-100 text-emerald-800" : "bg-gray-100 text-gray-700"}`}>{a}</span>
+            </div>
+          ))}
+        </div>,
+      );
+    case "themes-and-team":
+      return frame(
+        <div className="flex items-end gap-3">
+          <div className={`${tip} w-36`}>
+            <div className="text-[10px] font-bold uppercase tracking-wider text-gray-600">Theme</div>
+            <div className="mt-2 flex gap-1.5">{["bg-brand-600", "bg-gray-900", "bg-white ring-1 ring-gray-300", "bg-emerald-600"].map((c) => <i key={c} className={`h-5 w-5 rounded-full ${c}`} />)}</div>
+            <div className="mt-2 text-[10px] text-gray-600">Radius 12px · Manrope</div>
+          </div>
+          <div className={`${tip} w-32 text-[11px]`}>
+            {[["Anna", "Owner"], ["Jon", "Editor"]].map(([n, r]) => <div key={n} className="flex justify-between py-0.5"><span className="font-semibold text-gray-800">{n}</span><span className="text-gray-600">{r}</span></div>)}
+          </div>
+        </div>,
+      );
+    case "identity-verification-and-privacy":
+      return frame(
+        <div className="w-64 rounded-xl bg-gray-900 p-3 font-mono text-[10.5px] leading-relaxed text-gray-200 shadow-lg">
+          <div className="text-gray-400">// on your server</div>
+          <div>hash = <span className="text-brand-300">hmacSha256</span>(</div>
+          <div className="pl-3">secretKey, user.id)</div>
+          <div className="mt-1.5 flex items-center gap-1.5 font-sans text-[10px] font-bold"><span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-emerald-300">✓ Verified</span><span className="rounded bg-white/10 px-1.5 py-0.5">Typing masked</span></div>
+        </div>,
+      );
+    case "developer-api":
+      return frame(
+        <div className="w-56 rounded-xl bg-gray-900 p-3 font-mono text-[10.5px] leading-relaxed text-gray-200 shadow-lg">
+          <div className="text-gray-400">// window.UserOnboarder</div>
+          <div>.<span className="text-brand-300">identify</span>(<span className="text-amber-300">&quot;u_42&quot;</span>, {"{"} plan {"}"})</div>
+          <div>.<span className="text-brand-300">track</span>(<span className="text-amber-300">&quot;project_created&quot;</span>)</div>
+          <div>.<span className="text-brand-300">start</span>(<span className="text-amber-300">&quot;welcome&quot;</span>)</div>
+        </div>,
+      );
     default:
       return frame(
         <div className="w-60 rounded-xl border-2 border-dashed border-brand-300 bg-white/80 p-4 text-center">

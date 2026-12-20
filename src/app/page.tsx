@@ -5,7 +5,7 @@ import { HeroMock } from "@/components/hero-mock";
 import { PricingTable } from "@/components/pricing";
 import { Check, ClosingCta, Faq, JsonLd } from "@/components/ui";
 import { competitors } from "@/lib/competitors";
-import { features } from "@/lib/features";
+import { features, guideTypes, platformFeatures } from "@/lib/features";
 import { faqLd, organizationLd, pageMeta } from "@/lib/seo";
 import { CURRENCY, SITE_DESCRIPTION, SITE_NAME, SITE_URL, faq, links, plans } from "@/lib/site";
 
@@ -64,7 +64,7 @@ export default function Home() {
               operatingSystem: "Web",
               description: SITE_DESCRIPTION,
               url: SITE_URL,
-              featureList: features.map((f) => f.name).concat(["Targeting", "Analytics and goals", "Localization", "Session replay"]),
+              featureList: features.map((f) => f.name),
               offers: { "@type": "AggregateOffer", priceCurrency: CURRENCY === "€" ? "EUR" : "USD", lowPrice: "0", highPrice: String(growth?.monthly ?? 0), offerCount: plans.length },
             },
           ],
@@ -157,7 +157,7 @@ export default function Home() {
             </Link>
           </div>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map((f) => (
+            {guideTypes.map((f) => (
               <Link key={f.slug} href={`/features/${f.slug}/`} className="card group overflow-hidden">
                 <PatternArt slug={f.slug} />
                 <div className="p-6">
@@ -168,11 +168,22 @@ export default function Home() {
             ))}
             <div className="sticky-note flex flex-col justify-center p-7">
               <p className="text-[13px] font-bold uppercase tracking-wider text-gray-700">Also in the box</p>
-              <ul className="mt-3 space-y-1.5 text-[17px] font-extrabold text-gray-900">
-                <li>Knowledge base</li>
-                <li>Product updates &amp; changelog</li>
-                <li>Session replay</li>
-                <li>Goals &amp; analytics</li>
+              <ul className="mt-2 text-[17px] font-extrabold text-gray-900">
+                {["session-replay", "analytics-and-goals", "knowledge-base", "product-updates"].map((slug) => {
+                  const p = platformFeatures.find((x) => x.slug === slug)!;
+                  return (
+                    <li key={slug}>
+                      <Link href={`/features/${slug}/`} className="inline-flex min-h-11 items-center hover:text-brand-700 hover:underline md:min-h-9">
+                        {p.name}
+                      </Link>
+                    </li>
+                  );
+                })}
+                <li>
+                  <Link href="/features/#platform" className="inline-flex min-h-11 items-center text-[15px] text-brand-800 hover:underline md:min-h-9">
+                    + {platformFeatures.length - 4} more platform features
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>
@@ -196,6 +207,9 @@ export default function Home() {
                   ["Preview", "See exactly what a user will see before anything goes live."],
                 ]}
               />
+              <Link href="/features/visual-builder/" className="mt-6 inline-flex min-h-11 items-center font-bold text-brand-600 hover:underline">
+                More about the visual builder →
+              </Link>
             </>
           }
           visual={
@@ -345,13 +359,16 @@ export default function Home() {
             </div>
             <div className="rounded-2xl bg-gray-50 p-6 ring-1 ring-gray-200 md:col-span-3">
               <h3 className="text-lg font-extrabold text-gray-900">Whole accounts</h3>
-              <p className="mt-1 text-[15px] text-gray-600">Target by company — size, plan or any company property — so every seat in a new account gets the same welcome.</p>
+              <p className="mt-1 text-[15px] text-gray-600">Send company details such as company_id or the account&apos;s plan with identify(), and target on them — so every seat in an account gets the same welcome.</p>
             </div>
             <div className="rounded-2xl bg-gray-50 p-6 ring-1 ring-gray-200 md:col-span-3">
-              <h3 className="text-lg font-extrabold text-gray-900">What they&apos;ve already seen</h3>
-              <p className="mt-1 text-[15px] text-gray-600">Only people who finished — or never saw — another guide. No one gets the same tour twice by accident.</p>
+              <h3 className="text-lg font-extrabold text-gray-900">When, and which first</h3>
+              <p className="mt-1 text-[15px] text-gray-600">From / Until dates in your time zone, a delay of up to 10 minutes, and a priority for when several guides match.</p>
             </div>
           </div>
+          <Link href="/features/targeting/" className="mt-6 inline-flex min-h-11 items-center font-bold text-brand-600 hover:underline">
+            More about targeting &amp; triggers →
+          </Link>
         </div>
       </section>
 
@@ -370,6 +387,9 @@ export default function Home() {
                 ["Export", "Survey answers and NPS to CSV."],
               ]}
             />
+            <Link href="/features/analytics-and-goals/" className="mt-6 inline-flex min-h-11 items-center font-bold text-brand-600 hover:underline">
+              More about analytics & goals →
+            </Link>
           </>
         }
         visual={
@@ -519,12 +539,17 @@ export default function Home() {
       <Split
         id="security"
         text={
+          <>
           <Headline
             eyebrow="Privacy & security"
             title="Your users' data."
             accent="Your rules."
             intro="Send only what targeting needs, verify who's who, and keep everything on your own servers if you prefer."
           />
+          <Link href="/features/identity-verification-and-privacy/" className="mt-6 inline-flex min-h-11 items-center font-bold text-brand-600 hover:underline">
+            More about security &amp; privacy →
+          </Link>
+          </>
         }
         visual={
           <ul className="divide-y divide-gray-200 border-y border-gray-200">
