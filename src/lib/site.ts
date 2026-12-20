@@ -22,8 +22,8 @@ export const links = {
 
 export const nav: { label: string; href: string }[] = [
   { label: "Features", href: "/features/" },
-  { label: "Targeting", href: "/#targeting" },
-  { label: "Analytics", href: "/#analytics" },
+  { label: "Targeting", href: "/features/targeting/" },
+  { label: "Session replay", href: "/features/session-replay/" },
   { label: "Pricing", href: "/pricing/" },
   { label: "Alternatives", href: "/compare/" },
   { label: "FAQ", href: "/#faq" },

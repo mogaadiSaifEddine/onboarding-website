@@ -28,7 +28,7 @@ export function HeroMock() {
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <div className="text-base font-extrabold text-gray-900">Projects</div>
-                  <div className="text-gray-500">No projects yet.</div>
+                  <div className="text-gray-600">No projects yet — pick a template.</div>
                 </div>
                 <span className="relative rounded-lg bg-gray-900 px-3 py-1.5 font-bold text-white outline-2 outline-offset-4 outline-brand-500 [outline-style:dashed]">
                   + New project
@@ -36,8 +36,11 @@ export function HeroMock() {
                 </span>
               </div>
               <div className="mt-5 grid grid-cols-2 gap-2.5">
-                {[0, 1, 2, 3].map((i) => (
-                  <div key={i} className="h-16 rounded-lg border border-dashed border-gray-200 bg-gray-50/60" />
+                {[["📋", "Blank project", "Start from scratch"], ["🚀", "Product launch", "12 tasks"], ["🐞", "Bug tracker", "Board · 3 columns"], ["📊", "Weekly report", "Auto-filled"]].map(([e, t, d]) => (
+                  <div key={t} className="h-16 rounded-lg border border-dashed border-gray-300 bg-gray-50/60 px-2.5 py-2">
+                    <div className="font-bold text-gray-800">{e} {t}</div>
+                    <div className="text-[11px] text-gray-600">{d}</div>
+                  </div>
                 ))}
               </div>
 
