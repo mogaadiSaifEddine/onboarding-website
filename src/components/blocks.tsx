@@ -195,8 +195,8 @@ export function PatternArt({ slug }: { slug: string }) {
             <span className="font-mono text-gray-600">0:11</span>
           </div>
           <div className="space-y-0.5 px-2.5 py-2 font-mono">
-            <div className="flex items-center gap-1.5 text-gray-700"><span className="text-gray-500">0:09</span><i className="h-1.5 w-1.5 rounded-full bg-rose-700" />POST /api/reports/export <b className="ml-auto text-rose-700">500</b></div>
-            <div className="flex items-center gap-1.5 rounded bg-brand-50 text-gray-900"><span className="text-gray-500">0:11</span><i className="h-1.5 w-1.5 rounded-full bg-red-500" />Rage click</div>
+            <div className="flex items-center gap-1.5 text-gray-700"><span className="text-gray-600">0:09</span><i className="h-1.5 w-1.5 rounded-full bg-rose-700" />POST /api/reports/export <b className="ml-auto text-rose-700">500</b></div>
+            <div className="flex items-center gap-1.5 rounded bg-brand-50 text-gray-900"><span className="text-gray-700">0:11</span><i className="h-1.5 w-1.5 rounded-full bg-red-500" />Rage click</div>
           </div>
         </div>,
       );
@@ -269,13 +269,20 @@ export function PatternArt({ slug }: { slug: string }) {
       );
     case "localization":
       return frame(
-        <div className={`${tip} w-60`}>
-          <div className="flex flex-wrap gap-1 text-[10px] font-bold">
-            {["EN", "FR", "DE", "ES", "pt-BR"].map((l, i) => <span key={l} className={`rounded px-1.5 py-0.5 ${i === 1 ? "bg-brand-600 text-white" : "bg-gray-100 text-gray-700"}`}>{l}</span>)}
+        <div className={`${tip} w-64`}>
+          <div className="flex items-center justify-between text-[10px] font-bold">
+            <span className="text-gray-900">Welcome tour · Step 2</span>
+            <span className="rounded bg-brand-50 px-1.5 py-0.5 text-brand-800">✨ Translate missing</span>
           </div>
-          <div className="mt-2 text-[11px] text-gray-600">Create your first project</div>
-          <div className="mt-0.5 font-extrabold text-gray-900">Créez votre premier projet</div>
-          <span className="mt-2 inline-block rounded-md bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-800">✨ Translate missing</span>
+          <div className="mt-2 space-y-1 text-[11px]">
+            {[["EN", "Create your first project"], ["FR", "Créez votre premier projet"], ["JA", "最初のプロジェクトを作成"], ["HI", "अपना पहला प्रोजेक्ट बनाएं"]].map(([l, t], i) => (
+              <div key={l} className="flex items-center gap-2">
+                <span className={`w-9 shrink-0 rounded px-1 py-0.5 text-center text-[9px] font-bold ${i === 0 ? "bg-gray-900 text-white" : "bg-gray-100 text-gray-700"}`}>{l}</span>
+                <span className={i === 0 ? "text-gray-600" : "font-semibold text-gray-900"}>{t}</span>
+              </div>
+            ))}
+          </div>
+          <div className="mt-1.5 text-[10px] font-semibold text-brand-700">+ pt-BR, de, el … any language</div>
         </div>,
       );
     case "visual-builder":

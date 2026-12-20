@@ -352,13 +352,14 @@ export default function Home() {
             </div>
             <div className="rounded-2xl bg-gray-50 p-6 ring-1 ring-gray-200 md:col-span-2">
               <h3 className="text-lg font-extrabold text-gray-900">Their language</h3>
-              <p className="mt-1 text-[15px] text-gray-600">From your app, the user&apos;s profile or the browser. English as fallback.</p>
+              <p className="mt-1 text-[15px] text-gray-600">Any language you add — picked from your app, the user&apos;s profile or the browser. English as fallback.</p>
               <div className="mt-5 flex flex-wrap gap-2" aria-hidden>
                 {chip("en", true)}
                 {chip("fr")}
                 {chip("de")}
-                {chip("es")}
-                {chip("ar")}
+                {chip("ja")}
+                {chip("hi")}
+                {chip("+ any")}
               </div>
             </div>
             <div className="rounded-2xl bg-gray-50 p-6 ring-1 ring-gray-200 md:col-span-3">

@@ -119,7 +119,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "Can I show guides in several languages?",
-    a: "Yes. Write in English, translate every guide with one click using AI, then fix any line by hand. Each user sees guides in their own language, with English as the fallback.",
+    a: "Yes, in any language: add any language code, from French to Japanese or Hindi. Write in English, translate every guide with one click using AI, then fix any line by hand. Each user sees guides in their own language, with English as the fallback.",
   },
   {
     q: "Is User Onboarder an alternative to UserGuiding, Userpilot or Appcues?",
