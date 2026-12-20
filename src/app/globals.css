@@ -141,3 +141,85 @@ details[open] .faq-plus { transform: rotate(45deg); }
     .site-header::after { animation: header-shadow auto linear both; animation-timeline: scroll(root); animation-range: 0 80px; }
   }
 }
+
+/* ---------- Hero mockup: comes alive on load, layers separate on scroll ---------- */
+@keyframes tip-pop { from { opacity: 0; scale: .6; } 70% { scale: 1.04; } }
+@keyframes pill-pop { from { opacity: 0; scale: .7; } }
+@keyframes par-slow { to { translate: 0 -40px; } }
+@keyframes par-mid { to { translate: 0 -110px; } }
+@keyframes par-fast { to { transform: translateY(-170px); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hm-step { transform-origin: 90% 0; animation: tip-pop .7s 1.1s cubic-bezier(.2,.8,.2,1.2) both; }
+  .hm-pill { animation: pill-pop .6s 1.5s cubic-bezier(.2,.8,.2,1) both; }
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .hero-grid { view-timeline: --hero; }
+    .hm-frame { animation: par-slow linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
+    .hm-step { animation: tip-pop .7s 1.1s cubic-bezier(.2,.8,.2,1.2) both, par-mid linear both;
+      animation-timeline: auto, --hero; animation-range: normal, exit 0% exit 100%; }
+    .hm-pill { animation: pill-pop .6s 1.5s cubic-bezier(.2,.8,.2,1) both, par-fast linear both;
+      animation-timeline: auto, --hero; animation-range: normal, exit 0% exit 100%; }
+  }
+}
+
+/* ---------- How it works: a scroll story ----------
+   Default: three cards. Wide screens with scroll-driven animations: the steps
+   scroll past a sticky app window, and each step's view timeline drives its
+   scene. "Active" = the step spans the middle of the viewport (cover 50vh to
+   cover 100% - 50vh); scenes cross-fade over ±6vh around each boundary. */
+.how-stage { display: none; }
+@keyframes scene-hide { to { opacity: 0; translate: 0 -28px; scale: .97; } }
+@keyframes scene-show { from { opacity: 0; translate: 0 28px; scale: .97; } }
+@keyframes type-in { from { clip-path: inset(0 100% 0 0); } }
+@keyframes pop-in { from { opacity: 0; scale: .5; } 70% { scale: 1.06; } }
+@keyframes cursor-move { from { translate: -140px 90px; } }
+@keyframes target-on { from { outline-color: transparent; outline-offset: 14px; } }
+@keyframes bar-grow { from { scale: 1 0; } }
+@keyframes rail-fill { from { scale: 1 0; } }
+@keyframes step-on { 0%, 100% { scale: 0 1; } 15%, 85% { scale: 1 1; } }
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .how { timeline-scope: --how-1, --how-2, --how-3; }
+    .how-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 4.5rem; }
+    .how-steps { display: block; position: relative; padding-left: 2.25rem; }
+    /* Rail beside the steps fills as you read. */
+    .how-steps::before, .how-steps::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 3px; background: var(--color-gray-200); }
+    .how-steps::after { background: linear-gradient(var(--color-brand-600), var(--color-brand-400)); transform-origin: 50% 0;
+      animation: rail-fill linear both; animation-timeline: view(); animation-range: cover 50vh cover calc(100% - 50vh); }
+    .how .how-step { min-height: 72vh; display: flex; align-items: center; background: none; box-shadow: none; outline: none; border-radius: 0; overflow: visible; position: relative;
+      animation: none; }
+    .how-step:nth-child(1) { view-timeline: --how-1; }
+    .how-step:nth-child(2) { view-timeline: --how-2; }
+    .how-step:nth-child(3) { view-timeline: --how-3; }
+    /* Active marker on the rail. */
+    .how-step::before { content: ""; position: absolute; left: -2.25rem; top: 20%; bottom: 20%; width: 3px; border-radius: 3px; background: var(--color-brand-600);
+      box-shadow: 0 0 16px var(--color-brand-400); scale: 0 1;
+      animation: step-on linear both; animation-timeline: view(); animation-range: cover calc(50vh - 6vh) cover calc(100% - 50vh + 6vh); }
+    .how-mini { display: none; }
+    .how-text { padding: 0; }
+    .how-text h3 { font-size: 2rem; line-height: 1.1; }
+    .how-text p:last-child { font-size: 1.125rem; max-width: 28rem; }
+
+    .how-stage { display: block; position: sticky; top: calc(50vh - 13.5rem); align-self: start; margin-top: 18vh; margin-bottom: 18vh; }
+    .how-s1 { animation: scene-hide linear both; animation-timeline: --how-1; animation-range: cover calc(100% - 56vh) cover calc(100% - 44vh); }
+    .how-s2 { animation: scene-show linear both, scene-hide linear forwards;
+      animation-timeline: --how-2, --how-2; animation-range: cover 44vh cover 56vh, cover calc(100% - 56vh) cover calc(100% - 44vh); }
+    .how-s3 { animation: scene-show linear both; animation-timeline: --how-3; animation-range: cover 44vh cover 56vh; }
+
+    /* Scene 1: lines type in one after another, then "Snippet detected". */
+    .how-line { animation: type-in linear both; animation-timeline: --how-1;
+      animation-range: cover calc(14vh + var(--n) * 5vh) cover calc(19vh + var(--n) * 5vh); }
+    .how-toast { animation: pop-in linear both; animation-timeline: --how-1; animation-range: cover 52vh cover 60vh; }
+    /* Scene 2: the cursor reaches the button, it gets picked, the step appears. */
+    .how-cursor { animation: cursor-move cubic-bezier(.3,.7,.3,1) both; animation-timeline: --how-2; animation-range: cover 52vh cover 64vh; }
+    .how-target { outline: 2px dashed var(--color-brand-500); outline-offset: 4px;
+      animation: target-on linear both; animation-timeline: --how-2; animation-range: cover 62vh cover 68vh; }
+    .how-tip { transform-origin: 85% 0; animation: pop-in linear both; animation-timeline: --how-2; animation-range: cover 68vh cover 78vh; }
+    /* Scene 3: goes live, bars grow, the goal lift lands. */
+    .how-live { animation: pop-in linear both; animation-timeline: --how-3; animation-range: cover 52vh cover 58vh; }
+    .how-bar { transform-origin: 50% 100%; animation: bar-grow cubic-bezier(.2,.7,.2,1) both; animation-timeline: --how-3;
+      animation-range: cover calc(56vh + var(--n) * 4vh) cover calc(66vh + var(--n) * 4vh); }
+    .how-goal { animation: pop-in linear both; animation-timeline: --how-3; animation-range: cover 76vh cover 84vh; }
+  }
+}

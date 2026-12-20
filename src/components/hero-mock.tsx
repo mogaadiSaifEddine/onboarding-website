@@ -3,7 +3,7 @@
 export function HeroMock() {
   return (
     <div className="relative" aria-hidden>
-      <div className="rounded-[1.6rem] bg-gradient-to-br from-brand-400 via-brand-600 to-brand-800 p-2.5 shadow-[0_40px_80px_-30px_rgb(82_54_224/0.6)]">
+      <div className="hm-frame rounded-[1.6rem] bg-gradient-to-br from-brand-400 via-brand-600 to-brand-800 p-2.5 shadow-[0_40px_80px_-30px_rgb(82_54_224/0.6)]">
         <div className="overflow-hidden rounded-[1.1rem] bg-white">
           <div className="flex items-center gap-3 border-b border-gray-200 bg-gray-50 px-4 py-2">
             <span className="flex gap-1.5">
@@ -45,7 +45,7 @@ export function HeroMock() {
               </div>
 
               {/* The step being written in the builder */}
-              <div className="absolute right-4 top-[78px] w-[230px] rounded-xl bg-white p-3.5 text-left shadow-[0_18px_50px_-12px_rgb(20_21_43/0.4)] ring-2 ring-brand-500">
+              <div className="hm-step absolute right-4 top-[78px] w-[230px] rounded-xl bg-white p-3.5 text-left shadow-[0_18px_50px_-12px_rgb(20_21_43/0.4)] ring-2 ring-brand-500">
                 <div className="text-[10px] font-bold uppercase tracking-wider text-brand-600">Step 2 of 4 · editing</div>
                 <div className="mt-1 text-[14px] font-extrabold text-gray-900">
                   Create your first project<span className="ml-0.5 inline-block h-4 w-px translate-y-0.5 animate-pulse bg-brand-600" />
@@ -66,7 +66,7 @@ export function HeroMock() {
         </div>
       </div>
       {/* Status pill */}
-      <div className="absolute -bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-3 whitespace-nowrap rounded-full bg-white px-4 py-2 text-[13px] font-bold text-gray-900 shadow-[0_14px_34px_-12px_rgb(20_21_43/0.35)] ring-1 ring-gray-200">
+      <div className="hm-pill absolute -bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-3 whitespace-nowrap rounded-full bg-white px-4 py-2 text-[13px] font-bold text-gray-900 shadow-[0_14px_34px_-12px_rgb(20_21_43/0.35)] ring-1 ring-gray-200">
         <span className="beacon !h-2.5 !w-2.5" /> Builder
         <span className="text-gray-300">|</span>
         <span className="text-gray-600">4 steps</span>

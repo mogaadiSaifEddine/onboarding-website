@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FeatureCard, Headline, Panel } from "@/components/blocks";
 import { DemoTabs, type DemoTab } from "@/components/demo-tabs";
+import { HowItWorks } from "@/components/how-it-works";
 import { HeroMock } from "@/components/hero-mock";
 import { Check, ClosingCta, Faq, IconTile, JsonLd } from "@/components/ui";
 import { competitors } from "@/lib/competitors";
@@ -182,57 +183,7 @@ export default function Home() {
       </section>
 
       {/* HOW */}
-      <section id="how" className="px-5 py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl">
-          <Headline eyebrow="How it works" title="Live in an afternoon." accent="Not a sprint." className="max-w-2xl" />
-          <ol className="mt-12 grid gap-5 md:grid-cols-3">
-            {[
-              {
-                t: "Paste the snippet",
-                d: "Two script tags in your app's layout, and identify() after sign-in. React, Angular, Vue or plain HTML.",
-                v: (
-                  <code className="block rounded-lg bg-gray-950 px-3 py-2.5 font-mono text-[11px] text-gray-300">
-                    <span className="text-sky-300">&lt;script</span> <span className="text-violet-300">src</span>=<span className="text-emerald-300">&quot;…/sdk.js&quot;</span>
-                    <span className="text-sky-300">&gt;</span>
-                  </code>
-                ),
-              },
-              {
-                t: "Build on your own page",
-                d: "Open the builder from the dashboard, click the element a step points at, and write it there.",
-                v: <span className="inline-block rounded-lg bg-gray-900 px-3 py-1.5 text-[12px] font-bold text-white outline-2 outline-offset-4 outline-brand-500 [outline-style:dashed]">+ New project</span>,
-              },
-              {
-                t: "Publish and measure",
-                d: "Choose who sees it and press publish — no release. Completions and goal lift start coming in.",
-                v: (
-                  <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[12px] font-bold text-gray-900 shadow ring-1 ring-gray-200">
-                    <span className="rounded bg-emerald-100 px-1.5 text-emerald-800">Live</span> Welcome tour
-                  </span>
-                ),
-              },
-            ].map((s, i) => (
-              <li key={s.t} className="card overflow-hidden">
-                <div className="flex h-32 items-center justify-center bg-gradient-to-br from-brand-50 to-[#eef3ff] px-6" aria-hidden>
-                  {s.v}
-                </div>
-                <div className="p-6">
-                  <p className="text-[13px] font-bold text-brand-700">Step {i + 1}</p>
-                  <h3 className="mt-1 text-xl font-extrabold text-gray-900">{s.t}</h3>
-                  <p className="mt-2 leading-relaxed text-gray-600">{s.d}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-6 text-[14px] text-gray-600">
-            Full snippet and framework notes in the{" "}
-            <a href={links.install} className="font-semibold text-brand-700 hover:underline">
-              install docs
-            </a>
-            .
-          </p>
-        </div>
-      </section>
+      <HowItWorks />
 
       {/* ALTERNATIVES */}
       <section id="alternatives" className="bg-white px-5 py-20">
