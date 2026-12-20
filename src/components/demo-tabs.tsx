@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { DemoClip } from "./demo-video";
 
-export type DemoTab = { id: string; label: string; src: string; caption: string; alt: string };
+export type DemoTab = { id: string; label: string; src: string; caption: string; alt: string; url?: string };
 
 // Tabbed panel of real recordings: each tab is a guide built in the dashboard
 // and recorded on a sample app. Arrow keys move between tabs (WAI-ARIA tabs).
@@ -54,7 +54,7 @@ export function DemoTabs({ tabs }: { tabs: DemoTab[] }) {
             <i className="h-2.5 w-2.5 rounded-full bg-gray-300" />
             <i className="h-2.5 w-2.5 rounded-full bg-gray-300" />
           </span>
-          <span className="mx-auto rounded bg-white px-3 py-0.5 font-mono text-[11px] text-gray-500 ring-1 ring-gray-200">app.acme.io/projects</span>
+          <span className="mx-auto rounded bg-white px-3 py-0.5 font-mono text-[11px] text-gray-500 ring-1 ring-gray-200">{t.url ?? "app.acme.io/projects"}</span>
         </div>
         <DemoClip key={t.id} src={t.src} label={t.alt} />
       </div>

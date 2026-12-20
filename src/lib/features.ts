@@ -11,7 +11,7 @@ export type Feature = {
   description: string; // meta description, ~150 chars
   summary: string; // one line for cards
   icon: IconName;
-  video?: { src: string; label: string };
+  video?: { src: string; label: string; url?: string };
   intro: string;
   points: { title: string; text: string }[];
   useCases: string[];
@@ -227,6 +227,7 @@ export const features: Feature[] = [
       "Session replay for web apps: replay real visits with clicks, rage clicks, errors and failed API calls. Typing masked in the browser. Same snippet as your guides.",
     summary: "Replay real visits with clicks, rage clicks, errors and API calls.",
     icon: "replay",
+    video: { src: "/media/replay.webm", label: "A real session replay: a failed export, the error it caused and the rage clicks that followed", url: "app.useronboarder.com/replays" },
     intro:
       "Session replay rebuilds real visits to your app so you can play them back: the pages people opened, where they clicked, what went wrong. It runs through the snippet you already installed — turn it on in settings.",
     points: [

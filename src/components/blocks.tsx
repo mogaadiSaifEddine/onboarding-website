@@ -83,7 +83,6 @@ export function Split({ text, visual, flip = false, id }: { text: ReactNode; vis
 }
 
 const tip = "rounded-xl bg-white p-3 text-left text-[12px] shadow-[0_14px_34px_-12px_rgb(20_21_43/0.35)] ring-1 ring-gray-200";
-const line = (w: string, c = "bg-gray-200") => <i className={`block h-2 rounded-full ${c}`} style={{ width: w }} />;
 
 /** Small illustration on top of each guide-type card. */
 export function PatternArt({ slug }: { slug: string }) {
@@ -127,13 +126,13 @@ export function PatternArt({ slug }: { slug: string }) {
           <div className="flex items-center justify-between bg-brand-600 px-3 py-1.5 text-[11px] font-semibold text-white">
             New: export reports to PDF <span className="rounded bg-white px-1.5 text-brand-800">Try it</span>
           </div>
-          <div className="space-y-2 p-3">{line("70%")}{line("90%", "bg-gray-100")}{line("55%", "bg-gray-100")}</div>
+          <div className="p-3 text-[11px]"><div className="text-[13px] font-extrabold text-gray-900">Reports</div><div className="text-gray-600">12 reports this month</div><div className="mt-1.5 flex justify-between border-t border-gray-100 pt-1.5 font-semibold text-gray-800">Q3 revenue <span className="font-normal text-gray-600">Today</span></div></div>
         </div>,
       );
     case "hotspots-and-tooltips":
       return frame(
         <div className="relative w-56 rounded-xl bg-white p-3 shadow-[0_14px_34px_-12px_rgb(20_21_43/0.35)] ring-1 ring-gray-200">
-          <div className="space-y-2">{line("60%")}{line("85%", "bg-gray-100")}{line("40%", "bg-gray-100")}</div>
+          <div className="text-[11px]"><div className="text-[13px] font-extrabold text-gray-900">Projects</div><div className="mt-1 flex justify-between font-semibold text-gray-800">Spring launch <span className="rounded bg-emerald-50 px-1 font-normal text-emerald-800">Live</span></div><div className="mt-1 flex justify-between font-semibold text-gray-800">Pricing refresh <span className="rounded bg-gray-100 px-1 font-normal text-gray-700">Draft</span></div></div>
           <span className="beacon absolute -right-1.5 top-3" />
           <div className="absolute -right-6 top-8 w-36 rounded-lg bg-gray-900 p-2 text-[11px] leading-snug text-white shadow-lg">Filter by owner, status or date.</div>
         </div>,
@@ -167,7 +166,7 @@ export function PatternArt({ slug }: { slug: string }) {
       return frame(
         <div className="w-60 overflow-hidden rounded-xl bg-white shadow-[0_14px_34px_-12px_rgb(20_21_43/0.35)] ring-1 ring-gray-200">
           <div className="relative h-20 bg-gray-50 p-3">
-            <div className="space-y-1.5">{line("55%")}{line("80%", "bg-gray-100")}</div>
+            <div className="text-[11px]"><div className="font-extrabold text-gray-900">Export a report</div><div className="mt-1 w-36 rounded border border-gray-200 bg-white px-1.5 font-mono text-[10px] text-gray-700">**********</div></div>
             <span className="absolute left-24 top-10 text-[15px] leading-none">➚</span>
             <span className="absolute left-[7.2rem] top-[3.1rem] h-5 w-5 rounded-full bg-red-500/25 ring-2 ring-red-500" />
           </div>
@@ -235,7 +234,7 @@ export function PatternArt({ slug }: { slug: string }) {
             <span className="ml-auto text-gray-600">📌 Pinned</span>
           </div>
           <div className="mt-2 font-extrabold text-gray-900">Dark mode is here</div>
-          <div className="mt-1.5 space-y-1.5">{line("90%", "bg-gray-100")}{line("65%", "bg-gray-100")}</div>
+          <p className="mt-1 text-[11px] leading-snug text-gray-600">Switch themes in Settings → Appearance. It follows your system by default.</p>
           <div className="mt-2 flex gap-1.5 text-[11px]"><span className="rounded-full bg-gray-100 px-1.5">😍 24</span><span className="rounded-full bg-gray-100 px-1.5">😐 3</span><span className="ml-auto text-[10px] text-gray-600">RSS</span></div>
         </div>,
       );
@@ -269,7 +268,7 @@ export function PatternArt({ slug }: { slug: string }) {
       return frame(
         <div className="flex items-start gap-2">
           <div className="w-40 rounded-xl bg-white p-3 shadow-lg ring-1 ring-gray-200">
-            <div className="space-y-1.5">{line("70%")}{line("50%", "bg-gray-100")}</div>
+            <div className="text-[11px]"><div className="text-[13px] font-extrabold text-gray-900">Projects</div><div className="text-gray-600">3 projects · 2 members</div></div>
             <span className="mt-2 inline-block rounded-md bg-brand-600 px-2 py-1 text-[11px] font-bold text-white outline-2 outline-offset-2 outline-dashed outline-brand-500">+ New project</span>
           </div>
           <div className="w-24 rounded-xl bg-gray-900 p-2 text-[10px] text-white shadow-lg">

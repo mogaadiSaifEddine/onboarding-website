@@ -23,6 +23,7 @@ const demos: DemoTab[] = [
   { id: "hints", label: "Banner & hotspots", src: "/media/hints.webm", caption: "A release banner and two hotspots", alt: "A banner and two hotspots in a sample app" },
   { id: "survey", label: "Survey", src: "/media/survey.webm", caption: "NPS plus a follow-up question", alt: "An NPS survey answered in a sample app" },
   { id: "help", label: "Help center", src: "/media/help.webm", caption: "Search answers without leaving the page", alt: "Searching the in-app help center in a sample app" },
+  { id: "replay", label: "Session replay", src: "/media/replay.webm", caption: "A real recording: failed export, then rage clicks", url: "app.useronboarder.com/replays", alt: "A real session replay: a failed export, the error it caused and the rage clicks that followed" },
 ];
 
 const stats: [string, string][] = [
@@ -134,8 +135,8 @@ export default function Home() {
           <div className="relative mx-auto h-56 w-72" aria-hidden>
             <div className="absolute left-2 top-6 h-40 w-56 -rotate-6 rounded-2xl bg-white/70 shadow-lg ring-1 ring-brand-200" />
             <div className="absolute left-8 top-2 h-44 w-60 rotate-2 rounded-2xl bg-white p-4 shadow-[0_24px_50px_-20px_rgb(82_54_224/0.5)] ring-1 ring-brand-200">
-              <div className="h-2 w-24 rounded-full bg-gray-200" />
-              <div className="mt-2 h-2 w-36 rounded-full bg-gray-100" />
+              <div className="text-[15px] font-extrabold text-gray-900">Welcome to Acme 👋</div>
+              <div className="mt-1 text-[12px] text-gray-600">Let&apos;s set up your first project.</div>
               <span className="mt-5 inline-block rounded-lg bg-brand-600 px-3 py-1.5 text-[12px] font-bold text-white ring-4 ring-brand-300/60">Get started</span>
               <span className="beacon absolute right-6 top-6" />
             </div>
@@ -221,15 +222,18 @@ export default function Home() {
                 </div>
                 <div className="mt-3 grid grid-cols-[1fr_150px] gap-3 text-[12px] max-sm:grid-cols-1">
                   <div className="relative rounded-xl bg-white p-4 text-gray-800">
-                    <div className="h-2.5 w-20 rounded bg-gray-200" />
-                    <div className="mt-2 h-2 w-32 rounded bg-gray-100" />
+                    <div className="text-[14px] font-extrabold text-gray-900">Projects</div>
+                    <div className="text-[11px] text-gray-600">3 projects · 2 members</div>
                     <div className="relative mt-8 inline-block rounded-lg bg-gray-900 px-3 py-1.5 font-bold text-white outline-2 outline-offset-4 outline-brand-500 [outline-style:dashed]">
                       + New project
                       <span className="absolute -top-7 left-0 whitespace-nowrap rounded bg-brand-600 px-1.5 py-0.5 font-mono text-[10px] font-normal text-white">#new-project</span>
                     </div>
                     <div className="mt-5 grid grid-cols-3 gap-2">
-                      {[0, 1, 2].map((i) => (
-                        <div key={i} className="h-10 rounded-lg bg-gray-100" />
+                      {[["Active", "3"], ["Reports", "12"], ["Members", "2"]].map(([k, v]) => (
+                        <div key={k} className="rounded-lg bg-gray-100 px-2 py-1.5">
+                          <div className="text-[10px] text-gray-600">{k}</div>
+                          <div className="text-[13px] font-extrabold text-gray-900">{v}</div>
+                        </div>
                       ))}
                     </div>
                   </div>

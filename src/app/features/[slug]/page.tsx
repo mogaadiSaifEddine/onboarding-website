@@ -46,7 +46,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
         visual={
           f.video ? (
             <Panel className="!p-4 sm:!p-6">
-              <DemoVideo src={f.video.src} label={f.video.label} url="app.acme.io/projects" />
+              <DemoVideo src={f.video.src} label={f.video.label} url={f.video.url ?? "app.acme.io/projects"} />
             </Panel>
           ) : (
             <Panel className="!p-0">

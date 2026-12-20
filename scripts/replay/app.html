@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acme</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: #14152b; background: #f7f7fb; }
+  .app { display: grid; grid-template-columns: 200px 1fr; min-height: 100vh; }
+  aside { background: #fff; border-right: 1px solid #e6e6ef; padding: 18px 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; padding: 0 2px 18px; }
+  .brand i { width: 24px; height: 24px; border-radius: 7px; background: #14152b; display: block; }
+  nav a { display: block; padding: 7px 12px; border-radius: 8px; color: #3b3d55; text-decoration: none; margin-bottom: 2px; cursor: pointer; }
+  nav a.on { background: #f1f1f6; color: #14152b; font-weight: 600; box-shadow: inset 0 0 0 1px #e6e6ef; }
+  main { padding: 26px 34px; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  h1 { margin: 0; font-size: 22px; }
+  .sub { color: #6b6d85; font-size: 13px; margin-top: 2px; }
+  .btn { font: inherit; font-weight: 600; font-size: 14px; border: 1px solid #d9d9e4; background: #fff; color: #14152b; border-radius: 9px; padding: 8px 14px; cursor: pointer; }
+  .btn.dark { background: #14152b; color: #fff; border-color: #14152b; }
+  .row { display: flex; gap: 10px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 22px 0; }
+  .stat { background: #fff; border: 1px solid #e6e6ef; border-radius: 12px; padding: 14px 16px; }
+  .stat small { color: #6b6d85; font-size: 13px; }
+  .stat b { display: block; font-size: 21px; margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: #6b6d85; font-weight: 600; padding: 10px 0; border-bottom: 1px solid #e6e6ef; }
+  td { padding: 12px 0; border-bottom: 1px solid #ececf3; font-size: 14px; }
+  td:first-child { font-weight: 600; }
+  .pill { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: #e8f6ee; color: #18794e; }
+  .pill.g { background: #f1f1f6; color: #5b5d75; }
+  .panel { background: #fff; border: 1px solid #e6e6ef; border-radius: 14px; padding: 20px 22px; margin-top: 22px; max-width: 560px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 5px; }
+  input, select { font: inherit; width: 100%; padding: 9px 11px; border: 1px solid #d9d9e4; border-radius: 9px; background: #fff; }
+  input:focus { outline: 2px solid #7c5cff; outline-offset: 1px; }
+  .formats { display: flex; gap: 8px; }
+  .formats .btn.sel { box-shadow: 0 0 0 2px #7c5cff; border-color: #7c5cff; }
+  .actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+  .spin { display: inline-block; width: 12px; height: 12px; border: 2px solid #fff6; border-top-color: #fff; border-radius: 50%; animation: s .7s linear infinite; vertical-align: -2px; margin-right: 6px; }
+  @keyframes s { to { transform: rotate(360deg); } }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><i></i>Acme</div>
+    <nav>
+      <a>Home</a>
+      <a id="nav-projects" class="on">Projects</a>
+      <a id="nav-reports">Reports</a>
+      <a>Team</a>
+      <a>Settings</a>
+    </nav>
+  </aside>
+  <main id="view"></main>
+</div>
+<script>
+  const view = document.getElementById("view");
+  const state = { exporting: false };
+
+  function projects() {
+    view.innerHTML = `
+      <div class="top"><div><h1>Projects</h1><div class="sub">3 projects · 2 members</div></div>
+        <div class="row"><button class="btn">Export</button><button class="btn dark">+ New project</button></div></div>
+      <div class="stats">
+        <div class="stat"><small>Active projects</small><b>3</b></div>
+        <div class="stat"><small>Reports this month</small><b>12</b></div>
+        <div class="stat"><small>Team members</small><b>2</b></div>
+      </div>
+      <table><tr><th>Name</th><th>Owner</th><th>Status</th><th>Updated</th></tr>
+        <tr><td>Spring launch</td><td>Anna K.</td><td><span class="pill">Live</span></td><td>2h ago</td></tr>
+        <tr><td>Pricing page refresh</td><td>Jon R.</td><td><span class="pill g">Draft</span></td><td>Yesterday</td></tr>
+        <tr><td>Q3 customer survey</td><td>Anna K.</td><td><span class="pill">Live</span></td><td>Mar 14</td></tr>
+      </table>`;
+  }
+
+  function reports() {
+    view.innerHTML = `
+      <div class="top"><div><h1>Reports</h1><div class="sub">Share results with your team</div></div></div>
+      <div class="panel">
+        <b style="font-size:16px">Export a report</b>
+        <label for="name">Report name</label><input id="name" autocomplete="off">
+        <label for="email">Send to</label><input id="email" type="email" autocomplete="off">
+        <label>Format</label>
+        <div class="formats"><button class="btn sel" id="f-pdf">PDF</button><button class="btn" id="f-csv">CSV</button><button class="btn" id="f-xlsx">Excel</button></div>
+        <div class="actions"><button class="btn">Cancel</button><button class="btn dark" id="export">Export report</button></div>
+      </div>`;
+    for (const id of ["f-pdf", "f-csv", "f-xlsx"]) document.getElementById(id).onclick = (e) => {
+      document.querySelectorAll(".formats .btn").forEach((b) => b.classList.remove("sel"));
+      e.currentTarget.classList.add("sel");
+    };
+    document.getElementById("export").onclick = exportReport;
+  }
+
+  // The bug the replay shows: a 500 from the API, then code that assumes success throws,
+  // leaving `exporting` stuck on, so every later click does nothing.
+  async function exportReport() {
+    if (state.exporting) return;
+    state.exporting = true;
+    const btn = document.getElementById("export");
+    btn.innerHTML = '<span class="spin"></span>Exporting…';
+    const res = await fetch("/api/reports/export", { method: "POST" });
+    const data = await res.json();
+    btn.textContent = "Export report";
+    window.open(data.file.url);
+    state.exporting = false;
+  }
+
+  function go(path) {
+    history.pushState({}, "", path);
+    document.getElementById("nav-projects").classList.toggle("on", path === "/projects");
+    document.getElementById("nav-reports").classList.toggle("on", path === "/reports");
+    path === "/reports" ? reports() : projects();
+    window.__onNav && window.__onNav();
+  }
+  document.getElementById("nav-reports").onclick = () => go("/reports");
+  document.getElementById("nav-projects").onclick = () => go("/projects");
+  projects();
+  fetch("/api/projects").then((r) => r.json());
+</script>
+</body>
+</html>

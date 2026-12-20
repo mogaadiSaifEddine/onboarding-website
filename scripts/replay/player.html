@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Replay</title>
+<style>/*RRWEB_CSS*/</style>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1100px; height: 700px; overflow: hidden; background: #f6f6fa; color: #14152b; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  header { height: 56px; background: #fff; border-bottom: 1px solid #e7e7f0; display: flex; align-items: center; gap: 12px; padding: 0 22px; }
+  header .back { color: #6847f5; font-weight: 600; font-size: 13px; }
+  header .who { font-weight: 700; font-size: 15px; }
+  header .chip { font-size: 12px; color: #4b4d65; background: #f1f1f7; border-radius: 99px; padding: 3px 9px; }
+  header .chip.red { background: #fdecec; color: #b42323; font-weight: 600; }
+  .wrap { display: grid; grid-template-columns: 742px 1fr; gap: 16px; padding: 16px 20px; }
+  .card { background: #fff; border: 1px solid #e7e7f0; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 2px rgb(20 21 43 / .04); }
+  .stage-box { width: 740px; height: 462px; background: #eeeef4; display: flex; justify-content: center; align-items: flex-start; }
+  .stage-clip { width: 740px; height: 462.5px; overflow: hidden; background: #fff; }
+  #stage { width: 1024px; height: 640px; transform: scale(0.72266); transform-origin: 0 0; }
+  .controls { padding: 12px 16px 14px; border-top: 1px solid #f0f0f5; }
+  .bar { position: relative; height: 20px; }
+  .bar .track { position: absolute; left: 0; right: 0; top: 8px; height: 6px; border-radius: 9px; background: #e4e4ee; }
+  .bar .fill { position: absolute; left: 0; top: 8px; height: 6px; border-radius: 9px; background: #7c5cff; }
+  .bar .mk { position: absolute; top: 4px; width: 4px; height: 14px; border-radius: 4px; transform: translateX(-50%); }
+  .bar .head { position: absolute; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .25), 0 0 0 2px #7c5cff; transform: translateX(-50%); }
+  .row { display: flex; align-items: center; gap: 12px; margin-top: 8px; font-size: 13px; color: #4b4d65; }
+  .play { width: 34px; height: 34px; border-radius: 50%; background: #6847f5; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+  .time { font-variant-numeric: tabular-nums; }
+  .right { margin-left: auto; display: flex; gap: 14px; align-items: center; }
+  .box { display: inline-flex; width: 15px; height: 15px; border-radius: 4px; background: #6847f5; color: #fff; font-size: 10px; align-items: center; justify-content: center; margin-right: 5px; vertical-align: -3px; }
+  .sel { border: 1px solid #d9d9e4; border-radius: 8px; padding: 4px 10px; }
+  .fs { color: #6847f5; font-weight: 600; }
+  .act { padding: 16px; height: 100%; }
+  .act h2 { margin: 0 0 10px; font-size: 14px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+  .filters span { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 500; color: #3b3d55; background: #f7f7fb; border-radius: 99px; padding: 2px 8px; box-shadow: inset 0 0 0 1px #d9d9e4; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; gap: 8px; align-items: flex-start; padding: 6px 8px; border-radius: 8px; transition: background .25s, opacity .25s; opacity: .45; }
+  li.seen { opacity: 1; }
+  li.now { background: #f1edff; }
+  li .t { width: 32px; flex: none; font-size: 11.5px; color: #6b6d85; font-variant-numeric: tabular-nums; line-height: 18px; }
+  li .dot { margin-top: 5px; }
+  li .l { min-width: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; line-height: 18px; word-break: break-word; }
+  li .l.sans { font-family: inherit; font-size: 13px; }
+  li .d { display: block; font-family: system-ui, sans-serif; color: #6b6d85; font-size: 11.5px; }
+  li .d.bad { color: #be123c; font-weight: 600; }
+  .replayer-mouse { width: 22px; height: 22px; }
+</style>
+</head>
+<body>
+<header>
+  <span class="back">← Replays</span>
+  <span class="who">Anna K. · Acme</span>
+  <span class="chip">Chrome · macOS · Desktop</span>
+  <span class="chip">Today, 10:42</span>
+  <span class="chip red">2 rage clicks · 1 error · 1 failed request</span>
+</header>
+<div class="wrap">
+  <div class="card">
+    <div class="stage-box"><div class="stage-clip"><div id="stage"></div></div></div>
+    <div class="controls">
+      <div class="bar"><div class="track"></div><div class="fill" id="fill"></div><div id="marks"></div><div class="head" id="head"></div></div>
+      <div class="row">
+        <span class="play" id="pp">❚❚</span>
+        <span class="time" id="time">0:00 / 0:00</span>
+        <span class="right"><span><span class="box">✓</span>Skip inactivity</span><span class="sel">1× ▾</span><span class="fs">Full screen</span></span>
+      </div>
+    </div>
+  </div>
+  <div class="card act">
+    <h2>Activity</h2>
+    <div class="filters" id="filters"></div>
+    <ol id="list"></ol>
+  </div>
+</div>
+<script>/*RRWEB_JS*/</script>
+<script>
+const events = /*EVENTS*/;
+const TAGS = { nav: "uo:nav", rage: "uo:rage", error: "uo:error", guide: "uo:guide", net: "uo:net" };
+const kinds = {
+  page: { label: "Page", dot: "#9a9cb0" }, rage: { label: "Rage click", dot: "#ef4444" }, error: { label: "Error", dot: "#f59e0b" },
+  failed: { label: "Failed request", dot: "#be123c" }, guide: { label: "Guide", dot: "#7c5cff" }, net: { label: "Request", dot: "#0ea5e9" },
+};
+const failed = (s) => typeof s === "number" && (s === 0 || s >= 400);
+const clock = (ms) => { const s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+const path = (h) => { try { const u = new URL(h); return u.pathname + u.search; } catch { return String(h || ""); } };
+// Same rules as the app's player (buildMarkers in player.tsx).
+function buildMarkers(evts, start) {
+  const out = [];
+  for (const e of evts) {
+    const t = e.timestamp - start, d = e.data || {};
+    if (e.type === 4) out.push({ t, kind: "page", label: path(d.href) || "Page loaded" });
+    if (e.type !== 5) continue;
+    const p = d.payload || {};
+    if (d.tag === TAGS.nav) out.push({ t, kind: "page", label: path(p.href) });
+    else if (d.tag === TAGS.rage) out.push({ t, kind: "rage", label: "Rage click", sans: true });
+    else if (d.tag === TAGS.error) out.push({ t, kind: "error", label: String(p.message || "Error") });
+    else if (d.tag === TAGS.net) {
+      const early = typeof p.early === "number";
+      const status = p.status === 0 ? "no answer" : typeof p.status === "number" ? String(p.status) : "status unknown";
+      out.push({ t, kind: failed(p.status) ? "failed" : "net", label: (p.method || "Request") + " " + path(p.url), detail: status + " · " + p.ms + " ms" + (early ? " · while the page loaded" : "") });
+    }
+  }
+  return out;
+}
+events.sort((a, b) => a.timestamp - b.timestamp);
+const r = new Replayer(events, { root: document.getElementById("stage"), skipInactive: true, speed: 1, showWarning: false, mouseTail: { strokeStyle: "#6847f5", lineWidth: 2, duration: 600 } });
+const meta = r.getMetaData(), total = meta.totalTime;
+const markers = buildMarkers(events, meta.startTime);
+const counts = {};
+markers.forEach((m) => (counts[m.kind] = (counts[m.kind] || 0) + 1));
+document.getElementById("filters").innerHTML = Object.keys(kinds).map((k) => `<span><i class="dot" style="background:${kinds[k].dot}"></i>${kinds[k].label} ${counts[k] || 0}</span>`).join("");
+document.getElementById("marks").innerHTML = markers.map((m) => `<i class="mk" style="left:${(m.t / total) * 100}%;background:${kinds[m.kind].dot}"></i>`).join("");
+const list = document.getElementById("list");
+list.innerHTML = markers.map((m) => `<li><span class="t">${clock(m.t)}</span><i class="dot" style="background:${kinds[m.kind].dot}"></i><span class="l${m.sans ? " sans" : ""}">${m.label.replace(/</g, "&lt;")}${m.detail ? `<span class="d${m.kind === "failed" ? " bad" : ""}">${m.detail}</span>` : ""}</span></li>`).join("");
+const items = [...list.children];
+r.pause(0);
+function tick() {
+  const t = Math.min(total, r.getCurrentTime());
+  const pct = (t / total) * 100 + "%";
+  document.getElementById("fill").style.width = pct;
+  document.getElementById("head").style.left = pct;
+  document.getElementById("time").textContent = clock(t) + " / " + clock(total);
+  let cur = -1;
+  markers.forEach((m, i) => { if (m.t <= t) cur = i; });
+  items.forEach((li, i) => { li.classList.toggle("seen", i <= cur); li.classList.toggle("now", i === cur); });
+  requestAnimationFrame(tick);
+}
+tick();
+r.on("finish", () => (document.getElementById("pp").textContent = "▶"));
+window.startReplay = () => r.play(0);
+window.replayTotal = total;
+</script>
+</body>
+</html>
