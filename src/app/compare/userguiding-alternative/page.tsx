@@ -57,10 +57,10 @@ export default function ComparePage() {
       </section>
 
       <section className="px-5 py-16">
-        <div className="mx-auto max-w-4xl overflow-x-auto rounded-2xl bg-white ring-1 ring-gray-200">
+        <div tabIndex={0} role="region" aria-label="Feature comparison table" className="mx-auto max-w-4xl overflow-x-auto rounded-2xl bg-white ring-1 ring-gray-200">
           <table className="w-full text-left text-[15px]">
             <caption className="sr-only">{SITE_NAME} compared with UserGuiding</caption>
-            <thead className="bg-gray-50 text-[13px] uppercase tracking-wider text-gray-500">
+            <thead className="bg-gray-50 text-[13px] uppercase tracking-wider text-gray-600">
               <tr>
                 <th scope="col" className="px-6 py-4">Feature</th>
                 <th scope="col" className="px-6 py-4 text-brand-700">{SITE_NAME}</th>
@@ -80,7 +80,7 @@ export default function ComparePage() {
             </tbody>
           </table>
         </div>
-        <p className="mx-auto mt-4 max-w-4xl text-[12px] text-gray-400">UserGuiding is a trademark of its owner. Comparison based on publicly available information as of December 2026; tell us if something has changed.</p>
+        <p className="mx-auto mt-4 max-w-4xl text-[12px] text-gray-500">UserGuiding is a trademark of its owner. Comparison based on publicly available information as of December 2026; tell us if something has changed.</p>
       </section>
 
       <section className="bg-white px-5 py-20">

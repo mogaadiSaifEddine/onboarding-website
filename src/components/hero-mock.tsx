@@ -29,14 +29,14 @@ export function HeroMock() {
                 <div className="text-lg font-extrabold text-gray-900">Projects</div>
                 <div className="text-gray-500">You don&apos;t have any projects yet.</div>
               </div>
-              <span className="relative rounded-lg bg-emerald-500 px-3.5 py-2 font-bold text-white ring-4 ring-brand-400/50">+ New project</span>
+              <span className="relative rounded-lg bg-emerald-700 px-3.5 py-2 font-bold text-white ring-4 ring-brand-400/50">+ New project</span>
             </div>
             <div className="mt-6 grid grid-cols-3 gap-3 max-md:grid-cols-2">
               {[0, 1, 2].map((i) => (
                 <div key={i} className="h-24 rounded-xl border border-dashed border-gray-200 bg-gray-50/60" />
               ))}
             </div>
-            <div className="mt-4 flex items-center gap-2 text-gray-400">
+            <div className="mt-4 flex items-center gap-2 text-gray-500">
               <span className="beacon" /> <span>Import from CSV</span>
             </div>
 
@@ -52,7 +52,7 @@ export function HeroMock() {
                     <i key={i} className={`h-1.5 w-4 rounded-full ${i <= 1 ? "bg-brand-500" : "bg-gray-200"}`} />
                   ))}
                 </div>
-                <span className="text-[12px] font-semibold text-gray-400">Waiting for click…</span>
+                <span className="text-[12px] font-semibold text-gray-500">Waiting for click…</span>
               </div>
             </div>
           </div>
@@ -74,8 +74,8 @@ export function HeroMock() {
           ["Connect Slack", false],
         ].map(([t, done]) => (
           <div key={t as string} className="mt-2.5 flex items-center gap-2">
-            <span className={`flex h-4 w-4 items-center justify-center rounded-full text-[10px] text-white ${done ? "bg-brand-500" : "ring-2 ring-gray-300"}`}>{done ? "✓" : ""}</span>
-            <span className={done ? "text-gray-400 line-through" : "font-semibold text-gray-800"}>{t as string}</span>
+            <span className={`flex h-4 w-4 items-center justify-center rounded-full text-[10px] text-white ${done ? "bg-brand-600" : "ring-2 ring-gray-300"}`}>{done ? "✓" : ""}</span>
+            <span className={done ? "text-gray-500 line-through" : "font-semibold text-gray-800"}>{t as string}</span>
           </div>
         ))}
       </div>
@@ -85,7 +85,7 @@ export function HeroMock() {
         <div className="font-bold text-gray-900">How likely are you to recommend Acme?</div>
         <div className="mt-3 grid grid-cols-11 gap-0.5">
           {Array.from({ length: 11 }, (_, i) => (
-            <span key={i} className={`rounded py-1 text-center text-[10px] font-bold ${i === 9 ? "bg-brand-500 text-white" : "bg-gray-100 text-gray-500"}`}>
+            <span key={i} className={`rounded py-1 text-center text-[10px] font-bold ${i === 9 ? "bg-brand-600 text-white" : "bg-gray-100 text-gray-600"}`}>
               {i}
             </span>
           ))}

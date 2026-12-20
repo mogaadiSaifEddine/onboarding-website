@@ -4,6 +4,8 @@ import type { IconName } from "@/lib/features";
 import { SITE_NAME, links, nav } from "@/lib/site";
 import { features } from "@/lib/features";
 import { competitors } from "@/lib/competitors";
+import { DemoClip } from "./demo-video";
+import { MobileMenu } from "./mobile-menu";
 
 export function Logo({ className = "" }: { className?: string }) {
   return (
@@ -21,50 +23,35 @@ export function Header() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">
         Skip to content
       </a>
-      <div className="bg-gray-900 px-4 py-2 text-center text-[13px] text-gray-200">
-        <span className="mr-2 rounded bg-brand-500 px-1.5 py-0.5 text-[11px] font-bold uppercase text-white">New</span>
+      <aside aria-label="Announcement" className="bg-gray-900 px-4 py-2 text-center text-[13px] text-gray-200">
+        <span className="mr-2 rounded bg-brand-600 px-1.5 py-0.5 text-[11px] font-bold uppercase text-white">New</span>
         Switching from UserGuiding, Userpilot or Appcues? See how we compare.{" "}
         <Link href="/compare/" className="font-semibold text-white underline-offset-2 hover:underline">
           See how →
         </Link>
-      </div>
+      </aside>
       <header className="sticky top-0 z-40 border-b border-gray-200/70 bg-[#fbfbfd]/85 backdrop-blur">
         <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-5">
-          <Link href="/" aria-label={`${SITE_NAME} home`}>
+          <Link href="/" aria-label={`${SITE_NAME} home`} className="flex min-h-11 items-center">
             <Logo />
           </Link>
           <ul className="hidden flex-1 items-center gap-5 text-[14px] font-semibold text-gray-600 lg:flex">
             {nav.map((n) => (
               <li key={n.label}>
-                <a href={n.href} className="hover:text-gray-900">
+                <a href={n.href} className="flex min-h-11 items-center hover:text-gray-900">
                   {n.label}
                 </a>
               </li>
             ))}
           </ul>
           <div className="ml-auto flex items-center gap-2">
-            <a href={links.login} className="hidden px-3 text-[14px] font-semibold text-gray-600 hover:text-gray-900 sm:inline">
+            <a href={links.login} className="hidden min-h-11 items-center px-3 text-[14px] font-semibold text-gray-600 hover:text-gray-900 sm:flex">
               Log in
             </a>
-            <a href={links.signup} className="btn btn-primary !py-2 text-[14px]">
+            <a href={links.signup} className="btn btn-primary min-h-11 !py-2 text-[14px]">
               Start free
             </a>
-            <details className="relative lg:hidden">
-              <summary aria-label="Menu" className="flex h-10 w-10 items-center justify-center rounded-lg ring-1 ring-gray-300">
-                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
-                  <path d="M4 7h16M4 12h16M4 17h16" />
-                </svg>
-              </summary>
-              <ul className="absolute right-0 top-12 w-56 rounded-2xl bg-white p-2 text-[15px] font-semibold shadow-[var(--shadow-window)] ring-1 ring-gray-200">
-                {nav.concat([{ label: "Log in", href: links.login }]).map((n) => (
-                  <li key={n.label}>
-                    <a href={n.href} className="block rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-50">
-                      {n.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </details>
+            <MobileMenu items={nav.concat([{ label: "Log in", href: links.login }])} />
           </div>
         </nav>
       </header>
@@ -106,17 +93,17 @@ export function Footer() {
           <p className="mt-3 max-w-xs text-[14px] leading-relaxed text-gray-600">
             Product tours, checklists and surveys built on top of your own app. Show the way once.
           </p>
-          <a href={links.signup} className="btn btn-primary mt-5 !py-2 text-[14px]">
+          <a href={links.signup} className="btn btn-primary mt-5 min-h-11 !py-2 text-[14px]">
             Start free
           </a>
         </div>
         {cols.map((c) => (
           <div key={c.title}>
-            <h2 className="text-[13px] font-bold uppercase tracking-wider text-gray-400">{c.title}</h2>
-            <ul className="mt-3 space-y-2 text-[14px]">
+            <h2 className="text-[13px] font-bold uppercase tracking-wider text-gray-500">{c.title}</h2>
+            <ul className="mt-2 text-[15px]">
               {c.items.map(([label, href]) => (
                 <li key={label}>
-                  <a href={href} className="text-gray-700 hover:text-brand-600">
+                  <a href={href} className="inline-flex min-h-10 items-center text-gray-700 hover:text-brand-600">
                     {label}
                   </a>
                 </li>
@@ -233,7 +220,7 @@ export function DemoVideo({ src, label, url = "app.example.com" }: { src: string
         </span>
         <span className="mx-auto rounded bg-white px-3 py-0.5 font-mono text-[11px] text-gray-500 ring-1 ring-gray-200">{url}</span>
       </div>
-      <video className="block aspect-[11/7] w-full bg-gray-100 object-cover" src={src} poster={src.replace(/\.webm$/, ".webp")} autoPlay muted loop playsInline preload="metadata" aria-label={label} />
+      <DemoClip src={src} label={label} />
       <figcaption className="sr-only">{label}</figcaption>
     </figure>
   );
@@ -243,14 +230,14 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
   return (
     <div className="mx-auto mt-12 max-w-3xl divide-y divide-gray-200 rounded-2xl bg-white ring-1 ring-gray-200">
       {items.map((f) => (
-        <details key={f.q} className="group px-6 py-5">
-          <summary className="flex items-center justify-between gap-6 text-left text-[17px] font-bold text-gray-900">
+        <details key={f.q} className="group px-6">
+          <summary className="flex min-h-11 items-center justify-between gap-6 py-5 text-left text-[17px] font-bold text-gray-900">
             <h3>{f.q}</h3>
             <span className="faq-plus text-2xl font-light text-brand-500 transition-transform" aria-hidden>
               +
             </span>
           </summary>
-          <p className="mt-3 leading-relaxed text-gray-600">{f.a}</p>
+          <p className="-mt-1 pb-5 leading-relaxed text-gray-600">{f.a}</p>
         </details>
       ))}
     </div>
@@ -287,7 +274,7 @@ export function Breadcrumbs({ items }: { items: { name: string; href?: string }[
           <li key={it.name} className="flex items-center gap-1.5">
             {i > 0 && <span aria-hidden>/</span>}
             {it.href ? (
-              <Link href={it.href} className="hover:text-brand-600">
+              <Link href={it.href} className="inline-flex min-h-11 items-center hover:text-brand-600">
                 {it.name}
               </Link>
             ) : (

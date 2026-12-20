@@ -38,11 +38,11 @@ const steps = [
 ];
 
 const themes = [
-  { name: "Brand", bg: "#ffffff", fg: "#14152b", accent: "#7c5cff", r: 14 },
+  { name: "Brand", bg: "#ffffff", fg: "#14152b", accent: "#6847f5", r: 14 },
   { name: "Midnight", bg: "#14152b", fg: "#ffffff", accent: "#9c7fff", r: 14 },
-  { name: "Mint", bg: "#f0fdf8", fg: "#063b2c", accent: "#10b981", r: 20 },
+  { name: "Mint", bg: "#f0fdf8", fg: "#063b2c", accent: "#047857", r: 20 },
   { name: "Sharp", bg: "#ffffff", fg: "#111111", accent: "#111111", r: 0 },
-  { name: "Sunrise", bg: "#fff7ed", fg: "#431407", accent: "#f97316", r: 10 },
+  { name: "Sunrise", bg: "#fff7ed", fg: "#431407", accent: "#c2410c", r: 10 },
   { name: "Ocean", bg: "#eff6ff", fg: "#0c254d", accent: "#2563eb", r: 24 },
 ];
 
@@ -74,7 +74,7 @@ export default function Home() {
       {/* HERO */}
       <section className="grid-bg relative overflow-hidden px-5 pb-28 pt-16 sm:pt-24">
         <div className="mx-auto max-w-4xl text-center">
-          <a href="#how" className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-[13px] font-semibold text-gray-600 ring-1 ring-gray-200 hover:ring-brand-300">
+          <a href="#how" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 py-1 text-[13px] font-semibold text-gray-600 ring-1 ring-gray-200 hover:ring-brand-300">
             <span className="beacon !h-2 !w-2" /> No-code user onboarding for web apps
           </a>
           <h1 className="mt-6 text-[2.6rem] font-extrabold leading-[1.05] text-gray-900 sm:text-7xl">
@@ -100,7 +100,7 @@ export default function Home() {
       <section aria-label="At a glance" className="border-y border-gray-200 bg-white">
         <dl className="mx-auto grid max-w-6xl grid-cols-2 divide-gray-200 md:grid-cols-4 md:divide-x">
           {stats.map(([n, l]) => (
-            <div key={l} className="px-6 py-10 text-center">
+            <div key={l} className="px-4 py-7 text-center md:py-10">
               <dt className="sr-only">{l}</dt>
               <dd className="bg-gradient-to-br from-brand-500 to-brand-800 bg-clip-text text-6xl font-extrabold text-transparent">{n}</dd>
               <dd className="mt-2 text-[14px] font-semibold text-gray-600">{l}</dd>
@@ -113,7 +113,7 @@ export default function Home() {
       <section className="px-5 py-20">
         <p className="mx-auto max-w-3xl text-center text-2xl font-bold leading-snug text-gray-800 sm:text-3xl">
           Your onboarding shouldn&apos;t wait three sprints for a front-end ticket.{" "}
-          <span className="text-gray-400">Product, success and support teams build it themselves — engineering adds two script tags, once.</span>
+          <span className="text-gray-500">Product, success and support teams build it themselves — engineering adds two script tags, once.</span>
         </p>
       </section>
 
@@ -169,7 +169,7 @@ export default function Home() {
                       </li>
                     ))}
                   </ul>
-                  <Link href={`/features/${f.slug}/`} className="mt-6 inline-block font-bold text-brand-600 hover:underline">
+                  <Link href={`/features/${f.slug}/`} className="mt-4 inline-flex min-h-11 items-center font-bold text-brand-600 hover:underline">
                     More about {f.name} →
                   </Link>
                 </div>
@@ -206,13 +206,13 @@ export default function Home() {
           <div className="relative rounded-2xl bg-gray-900 p-5 ring-1 ring-white/10" aria-hidden>
             <div className="flex items-center justify-between rounded-xl bg-gray-800 px-4 py-2.5 text-[13px]">
               <span className="font-bold">Builder · Welcome tour</span>
-              <span className="rounded-md bg-brand-500 px-2.5 py-1 text-[12px] font-bold">Publish</span>
+              <span className="rounded-md bg-brand-600 px-2.5 py-1 text-[12px] font-bold">Publish</span>
             </div>
             <div className="mt-4 grid gap-4 text-[13px] sm:grid-cols-[1fr_190px]">
               <div className="relative rounded-xl bg-white p-4 text-gray-800">
                 <div className="h-3 w-24 rounded bg-gray-200" />
                 <div className="mt-3 h-2 w-40 rounded bg-gray-100" />
-                <div className="relative mt-6 inline-block rounded-lg bg-emerald-500 px-3 py-1.5 font-bold text-white outline outline-2 outline-offset-4 outline-dashed outline-brand-500">
+                <div className="relative mt-6 inline-block rounded-lg bg-emerald-700 px-3 py-1.5 font-bold text-white outline outline-2 outline-offset-4 outline-dashed outline-brand-500">
                   + New project
                   <span className="absolute -top-7 left-0 whitespace-nowrap rounded bg-brand-600 px-1.5 py-0.5 font-mono text-[10px] text-white">button#new-project</span>
                 </div>
@@ -268,8 +268,8 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <div className="mx-auto mt-10 max-w-3xl overflow-x-auto rounded-2xl bg-gray-950 p-6 font-mono text-[13px] leading-relaxed text-gray-300">
-          <span className="text-gray-500">{"// Show the upgrade tour to trial users in their last 3 days"}</span>
+        <div tabIndex={0} role="region" aria-label="Targeting rule example" className="mx-auto mt-10 max-w-3xl overflow-x-auto rounded-2xl bg-gray-950 p-6 font-mono text-[13px] leading-relaxed text-gray-300">
+          <span className="text-gray-400">{"// Show the upgrade tour to trial users in their last 3 days"}</span>
           {"\n"}
           <br />
           page <span className="text-emerald-300">starts with</span> <span className="text-amber-200">&quot;/billing&quot;</span> <span className="text-brand-300">or</span> page <span className="text-emerald-300">contains</span>{" "}
@@ -331,7 +331,7 @@ export default function Home() {
                 <div className="text-[12px] font-semibold text-gray-600">created a project · didn&apos;t see it</div>
               </div>
             </div>
-            <p className="mt-4 text-center text-[11px] text-gray-400">Illustrative data</p>
+            <p className="mt-4 text-center text-[12px] text-gray-500">Illustrative data</p>
           </div>
         </div>
       </section>
@@ -375,13 +375,13 @@ export default function Home() {
         </ol>
         <div className="mx-auto mt-10 max-w-3xl overflow-hidden rounded-2xl bg-gray-950 ring-1 ring-gray-800">
           <div className="border-b border-white/10 px-5 py-2.5 font-mono text-[12px] text-gray-400">index.html</div>
-          <pre className="overflow-x-auto p-5 font-mono text-[12.5px] leading-relaxed text-gray-300">
+          <pre tabIndex={0} aria-label="Install snippet" className="overflow-x-auto p-5 font-mono text-[12.5px] leading-relaxed text-gray-300">
             <code>
               <span className="text-sky-300">&lt;script</span> <span className="text-violet-300">async</span> <span className="text-violet-300">src</span>=<span className="text-emerald-300">&quot;https://…/sdk.js&quot;</span>{" "}
               <span className="text-violet-300">data-key</span>=<span className="text-emerald-300">&quot;pk_…&quot;</span>
               <span className="text-sky-300">&gt;&lt;/script&gt;</span>
               {"\n\n"}
-              <span className="text-gray-500">{"// after sign-in"}</span>
+              <span className="text-gray-400">{"// after sign-in"}</span>
               {"\nUserOnboarder.identify(user.id, { plan: "}
               <span className="text-emerald-300">&quot;trial&quot;</span>
               {", role: "}
@@ -428,7 +428,7 @@ export default function Home() {
         <ul className="mx-auto mt-10 flex max-w-5xl flex-wrap justify-center gap-3">
           {competitors.map((c) => (
             <li key={c.id}>
-              <Link href={`/compare/${c.slug}/`} className="inline-block rounded-full bg-white px-4 py-2 text-[15px] font-bold text-gray-800 ring-1 ring-gray-200 hover:text-brand-700 hover:ring-brand-300">
+              <Link href={`/compare/${c.slug}/`} className="inline-flex min-h-11 items-center rounded-full bg-white px-4 py-2 text-[15px] font-bold text-gray-800 ring-1 ring-gray-200 hover:text-brand-700 hover:ring-brand-300">
                 {c.name} alternative
               </Link>
             </li>

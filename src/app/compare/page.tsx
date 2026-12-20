@@ -38,14 +38,14 @@ export default function CompareHub() {
         <div className="mx-auto grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {competitors.map((c) => (
             <Link key={c.id} href={`/compare/${c.slug}/`} className="card group p-7">
-              <p className="text-[13px] font-bold uppercase tracking-wider text-gray-400">vs. {c.name}</p>
+              <p className="text-[13px] font-bold uppercase tracking-wider text-gray-500">vs. {c.name}</p>
               <h2 className="mt-2 text-xl font-extrabold text-gray-900">{c.name} alternative</h2>
               <p className="mt-2 leading-relaxed text-gray-600">{c.angle}</p>
               <span className="mt-4 inline-block text-[14px] font-bold text-brand-600">Compare →</span>
             </Link>
           ))}
         </div>
-        <p className="mx-auto mt-8 max-w-6xl text-[12px] text-gray-400">All product names are trademarks of their respective owners and are used only to identify them.</p>
+        <p className="mx-auto mt-8 max-w-6xl text-[12px] text-gray-500">All product names are trademarks of their respective owners and are used only to identify them.</p>
       </section>
       <ClosingCta />
     </>

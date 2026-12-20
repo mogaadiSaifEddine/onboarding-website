@@ -26,6 +26,7 @@ export default function PricingPage() {
           <div className="mt-10">
             <SectionTitle as="h1" title="Start free." accent="Pay when it pays off." intro="Every plan includes the visual builder and unlimited teammates." />
           </div>
+          <h2 className="sr-only">Plans</h2>
           <PricingTable />
         </div>
       </section>

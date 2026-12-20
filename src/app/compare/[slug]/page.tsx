@@ -94,7 +94,7 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
         <p className="mx-auto mt-8 max-w-3xl text-center text-[14px] text-gray-500">
           Also comparing other tools? <Link href="/compare/" className="font-semibold text-brand-600 hover:underline">See all alternatives →</Link>
         </p>
-        <p className="mx-auto mt-4 max-w-3xl text-center text-[12px] text-gray-400">{c.name} is a trademark of its owner, used only to identify the product.</p>
+        <p className="mx-auto mt-4 max-w-3xl text-center text-[12px] text-gray-500">{c.name} is a trademark of its owner, used only to identify the product.</p>
       </section>
       <ClosingCta />
     </>
