@@ -1,10 +1,11 @@
 import { PricingTable } from "@/components/pricing";
-import { Breadcrumbs, ClosingCta, Faq, JsonLd, SectionTitle } from "@/components/ui";
+import { GettingStarted, Headline } from "@/components/blocks";
+import { Breadcrumbs, ClosingCta, Faq, JsonLd } from "@/components/ui";
 import { breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "Pricing — Free Plan, Growth and Self-Hosted",
-  description: "Simple pricing for product tours, onboarding checklists and in-app surveys. Start free, upgrade when it pays off, or self-host on your own servers.",
+  description: "Simple pricing for product tours, onboarding checklists and in-app surveys. Start free, upgrade when it works, or self-host on your own servers.",
   path: "/pricing/",
 });
 
@@ -20,18 +21,32 @@ export default function PricingPage() {
     <>
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing/" }])} />
       <JsonLd data={faqLd(pricingFaq)} />
-      <section className="grid-bg px-5 pb-20 pt-12">
+      <section className="bg-gradient-to-b from-[#f3f0ff] to-[#fbfbfd] px-5 pb-20 pt-8 sm:pb-28">
         <div className="mx-auto max-w-6xl">
           <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Pricing" }]} />
-          <div className="mt-10">
-            <SectionTitle as="h1" title="Free while you start." accent="Fair when you grow." intro="Every plan includes the visual builder and unlimited teammates." />
+          <div className="mt-8 sm:mt-12">
+            <PricingTable
+              plansHeading="Plans"
+              heading={
+                <Headline
+                  as="h1"
+                  eyebrow="Pricing"
+                  title="Free while you start."
+                  accent="Fair when you grow."
+                  intro="Every plan includes the visual builder and unlimited teammates."
+                  className="max-w-2xl"
+                />
+              }
+            />
           </div>
-          <h2 className="sr-only">Plans</h2>
-          <PricingTable />
+          <h2 className="sr-only">How to get started</h2>
+          <GettingStarted />
         </div>
       </section>
-      <section className="px-5 py-16">
-        <SectionTitle title="Pricing" accent="questions." />
+      <section className="bg-white px-5 py-20 sm:py-28">
+        <h2 className="text-center text-[2.1rem] font-extrabold text-gray-900 sm:text-[3rem]">
+          Pricing <span className="accent">questions.</span>
+        </h2>
         <Faq items={pricingFaq} />
       </section>
       <ClosingCta />

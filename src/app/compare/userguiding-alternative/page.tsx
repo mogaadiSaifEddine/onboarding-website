@@ -1,4 +1,5 @@
-import { Breadcrumbs, Check, ClosingCta, Faq, JsonLd, SectionTitle } from "@/components/ui";
+import { Headline, LiveChip, PageHero, Panel, StepCards, TargetChip } from "@/components/blocks";
+import { Breadcrumbs, Check, ClosingCta, Faq, JsonLd } from "@/components/ui";
 import { breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
 import { SITE_NAME, links } from "@/lib/site";
 
@@ -34,74 +35,101 @@ export default function ComparePage() {
     <>
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Compare", path: "/compare/" }, { name: "UserGuiding alternative", path }])} />
       <JsonLd data={faqLd(migrateFaq)} />
-      <section className="grid-bg px-5 pb-16 pt-12">
-        <div className="mx-auto max-w-6xl">
-          <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Compare", href: "/compare/" }, { name: "UserGuiding alternative" }]} />
-          <div className="mt-10">
-            <SectionTitle
-              as="h1"
-              title="The UserGuiding alternative"
-              accent="you can move to in an afternoon."
-              intro={`${SITE_NAME} covers the same onboarding patterns, builds right on your app without an extension, and imports what you already have.`}
-            />
-          </div>
-          <div className="mt-8 flex justify-center gap-3">
+
+      <PageHero
+        crumbs={<Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Compare", href: "/compare/" }, { name: "UserGuiding alternative" }]} />}
+        eyebrow="UserGuiding alternative"
+        title="The UserGuiding alternative"
+        accent="you can move to in an afternoon."
+        intro={`${SITE_NAME} covers the same onboarding patterns, builds right on your app without an extension, and imports what you already have.`}
+        actions={
+          <>
             <a href={links.signup} className="btn btn-primary">
               Start free
             </a>
             <a href={links.importUserGuiding} className="btn btn-ghost">
               Import guide
             </a>
-          </div>
-        </div>
-      </section>
+          </>
+        }
+        visual={
+          <Panel>
+            <div className="mx-auto max-w-sm rounded-2xl bg-white p-5 shadow-xl ring-1 ring-gray-200" aria-hidden>
+              <div className="flex items-center justify-between">
+                <span className="font-extrabold text-gray-900">Import from UserGuiding</span>
+                <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800">Done</span>
+              </div>
+              <div className="mt-3 rounded-lg bg-gray-100 px-3 py-2 font-mono text-[12px] text-gray-700">container id · 48213</div>
+              <ul className="mt-4 space-y-2.5 text-[13px] font-semibold text-gray-800">
+                {[["Guides", "12"], ["Checklists", "2"], ["Product updates", "9"], ["Help articles", "31"]].map(([k, v]) => (
+                  <li key={k} className="flex items-center justify-between">
+                    <span className="flex gap-2">
+                      <Check /> {k}
+                    </span>
+                    <span className="font-mono text-gray-500">{v}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-[11px] text-gray-500">Sample import</p>
+            </div>
+          </Panel>
+        }
+      />
 
-      <section className="px-5 py-16">
-        <div tabIndex={0} role="region" aria-label="Feature comparison table" className="mx-auto max-w-4xl overflow-x-auto rounded-2xl bg-white ring-1 ring-gray-200">
-          <table className="w-full text-left text-[15px]">
-            <caption className="sr-only">{SITE_NAME} compared with UserGuiding</caption>
-            <thead className="bg-gray-50 text-[13px] uppercase tracking-wider text-gray-600">
-              <tr>
-                <th scope="col" className="px-6 py-4">Feature</th>
-                <th scope="col" className="px-6 py-4 text-brand-700">{SITE_NAME}</th>
-                <th scope="col" className="px-6 py-4">UserGuiding</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100">
-              {rows.map(([f, us, them]) => (
-                <tr key={f}>
-                  <th scope="row" className="px-6 py-4 font-semibold text-gray-900">{f}</th>
-                  <td className="px-6 py-4 font-semibold text-gray-900">
-                    <span className="flex gap-2"><Check />{us}</span>
-                  </td>
-                  <td className="px-6 py-4 text-gray-500">{them}</td>
+      <section className="bg-white px-5 py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl">
+          <Headline eyebrow="Side by side" title="UserGuiding and User Onboarder," accent="feature by feature." className="max-w-3xl" />
+          <div tabIndex={0} role="region" aria-label="Feature comparison table" className="mt-12 overflow-x-auto rounded-2xl ring-1 ring-gray-200">
+            <table className="w-full min-w-[560px] text-left text-[15px]">
+              <caption className="sr-only">{SITE_NAME} compared with UserGuiding</caption>
+              <thead className="bg-gray-50 text-[13px] uppercase tracking-wider text-gray-600">
+                <tr>
+                  <th scope="col" className="px-6 py-4">Feature</th>
+                  <th scope="col" className="bg-brand-50 px-6 py-4 text-brand-800">{SITE_NAME}</th>
+                  <th scope="col" className="px-6 py-4">UserGuiding</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-gray-100">
+                {rows.map(([f, us, them]) => (
+                  <tr key={f}>
+                    <th scope="row" className="px-6 py-4 font-semibold text-gray-900">{f}</th>
+                    <td className="bg-brand-50/40 px-6 py-4 font-semibold text-gray-900">
+                      <span className="flex gap-2">
+                        <Check />
+                        {us}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 text-gray-600">{them}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 text-[12px] text-gray-500">UserGuiding is a trademark of its owner. Comparison based on publicly available information as of December 2026; tell us if something has changed.</p>
         </div>
-        <p className="mx-auto mt-4 max-w-4xl text-[12px] text-gray-500">UserGuiding is a trademark of its owner. Comparison based on publicly available information as of December 2026; tell us if something has changed.</p>
       </section>
 
-      <section className="bg-white px-5 py-20">
-        <SectionTitle title="Switch in three steps." accent="Keep your work." />
-        <ol className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-3">
-          {[
-            ["Import", "Paste your UserGuiding container id. Guides, checklists and product updates come across."],
-            ["Check in the builder", "Open each tour on your app, confirm every step finds its element, tweak the theme."],
-            ["Swap the snippet", "Replace the old script with ours and publish. Your users won't notice the switch — only the improvements."],
-          ].map(([t, d], i) => (
-            <li key={t} className="card p-7">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-brand-700 font-extrabold text-white">{i + 1}</span>
-              <h3 className="mt-5 text-xl font-extrabold text-gray-900">{t}</h3>
-              <p className="mt-2 text-gray-600">{d}</p>
-            </li>
-          ))}
-        </ol>
+      <section className="px-5 py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl">
+          <Headline eyebrow="Migration" title="Switch in three steps." accent="Keep your work." className="max-w-2xl" />
+          <StepCards
+            steps={[
+              {
+                title: "Import",
+                text: "Paste your UserGuiding container id. Guides, checklists and product updates come across.",
+                visual: <span className="rounded-lg bg-white px-3 py-2 font-mono text-[12px] text-gray-700 shadow ring-1 ring-gray-200">container id · 48213</span>,
+              },
+              { title: "Check in the builder", text: "Open each tour on your app, confirm every step finds its element, tweak the theme.", visual: <TargetChip /> },
+              { title: "Swap the snippet", text: "Replace the old script with ours and publish. Users only notice the improvements.", visual: <LiveChip /> },
+            ]}
+          />
+        </div>
       </section>
 
-      <section className="px-5 py-16">
-        <SectionTitle title="Migration" accent="questions." />
+      <section className="bg-white px-5 py-20 sm:py-28">
+        <h2 className="text-center text-[2.1rem] font-extrabold text-gray-900 sm:text-[3rem]">
+          Migration <span className="accent">questions.</span>
+        </h2>
         <Faq items={migrateFaq} />
       </section>
       <ClosingCta title="Bring your guides." accent="Keep your momentum." />

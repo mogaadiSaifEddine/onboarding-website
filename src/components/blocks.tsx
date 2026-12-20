@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 // Layout blocks for the editorial sections: a left-aligned two-tone headline,
@@ -172,3 +173,109 @@ export function PatternArt({ slug }: { slug: string }) {
       );
   }
 }
+
+/** Top of an inner page: breadcrumbs, left-aligned headline and CTAs, visual on the right. */
+export function PageHero({
+  crumbs,
+  eyebrow,
+  title,
+  accent,
+  intro,
+  actions,
+  visual,
+}: {
+  crumbs: ReactNode;
+  eyebrow?: string;
+  title: string;
+  accent?: string;
+  intro?: ReactNode;
+  actions?: ReactNode;
+  visual?: ReactNode;
+}) {
+  return (
+    <section className="relative overflow-hidden bg-gradient-to-b from-[#f3f0ff] to-[#fbfbfd] px-5 pb-16 pt-8 sm:pb-24">
+      <div className="mx-auto max-w-6xl">
+        {crumbs}
+        <div className={`mt-8 grid items-center gap-12 sm:mt-12 [&>*]:min-w-0 ${visual ? "lg:grid-cols-[1.05fr_1fr]" : ""}`}>
+          <div className={visual ? "" : "max-w-3xl"}>
+            <Headline as="h1" eyebrow={eyebrow} title={title} accent={accent} intro={intro} />
+            {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
+          </div>
+          {visual}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Illustrated card linking to a feature page (same card as the homepage grid). */
+export function FeatureCard({ slug, name, summary, href }: { slug: string; name: string; summary: string; href: string }) {
+  return (
+    <Link href={href} className="card group overflow-hidden">
+      <PatternArt slug={slug} />
+      <div className="p-6">
+        <h3 className="text-lg font-extrabold text-gray-900 group-hover:text-brand-700">{name}</h3>
+        <p className="mt-1.5 leading-relaxed text-gray-600">{summary}</p>
+      </div>
+    </Link>
+  );
+}
+
+/** Numbered step cards with a small visual on top. */
+export function StepCards({ steps }: { steps: { title: string; text: string; visual: ReactNode }[] }) {
+  return (
+    <ol className="mt-12 grid gap-5 md:grid-cols-3">
+      {steps.map((s, i) => (
+        <li key={s.title} className="card overflow-hidden">
+          <div className="flex h-32 items-center justify-center bg-gradient-to-br from-brand-50 to-[#eef3ff] px-6" aria-hidden>
+            {s.visual}
+          </div>
+          <div className="p-6">
+            <p className="text-[13px] font-bold text-brand-700">Step {i + 1}</p>
+            <h3 className="mt-1 text-xl font-extrabold text-gray-900">{s.title}</h3>
+            <p className="mt-2 leading-relaxed text-gray-600">{s.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export function GettingStarted() {
+  return (
+    <div className="mt-8 grid gap-4 rounded-2xl bg-gray-100/80 p-6 text-[14px] ring-1 ring-gray-200 md:grid-cols-[auto_1fr] md:items-start md:gap-8">
+      <h3 className="font-extrabold text-gray-900">Getting started</h3>
+      <ol className="grid gap-4 md:grid-cols-3">
+        {[
+          ["Create a free workspace", "No card. Every new workspace gets 14 days of Growth."],
+          ["Add the snippet", "Two script tags, then build your first guide in the builder."],
+          ["Upgrade when it works", "Pick a plan from the dashboard whenever you're ready."],
+        ].map(([t, d], i) => (
+          <li key={t} className="flex gap-3">
+            <span className="flex h-6 w-6 flex-none items-center justify-center rounded-full bg-white text-[12px] font-extrabold text-gray-900 ring-1 ring-gray-300">{i + 1}</span>
+            <span>
+              <b className="text-gray-900">{t}</b>
+              <span className="block text-gray-600">{d}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/** Small mono chip used in step visuals. */
+export const SnippetChip = () => (
+  <code className="block rounded-lg bg-gray-950 px-3 py-2.5 font-mono text-[11px] text-gray-300">
+    <span className="text-sky-300">&lt;script</span> <span className="text-violet-300">src</span>=<span className="text-emerald-300">&quot;…/sdk.js&quot;</span>
+    <span className="text-sky-300">&gt;</span>
+  </code>
+);
+export const TargetChip = () => (
+  <span className="inline-block rounded-lg bg-gray-900 px-3 py-1.5 text-[12px] font-bold text-white outline-2 outline-offset-4 outline-brand-500 [outline-style:dashed]">+ New project</span>
+);
+export const LiveChip = ({ label = "Welcome tour" }: { label?: string }) => (
+  <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[12px] font-bold text-gray-900 shadow ring-1 ring-gray-200">
+    <span className="rounded bg-emerald-100 px-1.5 text-emerald-800">Live</span> {label}
+  </span>
+);

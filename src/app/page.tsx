@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { DefRows, Headline, Panel, PatternArt, Split } from "@/components/blocks";
+import { DefRows, GettingStarted, Headline, Panel, PatternArt, Split } from "@/components/blocks";
 import { DemoTabs, type DemoTab } from "@/components/demo-tabs";
 import { HeroMock } from "@/components/hero-mock";
 import { PricingTable } from "@/components/pricing";
@@ -572,24 +572,7 @@ export default function Home() {
       <section id="pricing" className="px-5 py-20 sm:py-28">
         <div className="mx-auto max-w-6xl">
           <PricingTable heading={<Headline eyebrow="Pricing" title="Free while you start." accent="Fair when you grow." className="max-w-2xl" />} />
-          <div className="mt-8 grid gap-4 rounded-2xl bg-gray-100/80 p-6 text-[14px] ring-1 ring-gray-200 md:grid-cols-[auto_1fr] md:items-start md:gap-8">
-            <h3 className="font-extrabold text-gray-900">Getting started</h3>
-          <ol className="grid gap-4 md:grid-cols-3">
-            {[
-              ["Create a free workspace", "No card. Every new workspace gets 14 days of Growth."],
-              ["Add the snippet", "Two script tags, then build your first guide in the builder."],
-              ["Upgrade when it works", "Pick a plan from the dashboard whenever you're ready."],
-            ].map(([t, d], i) => (
-              <li key={t} className="flex gap-3">
-                <span className="flex h-6 w-6 flex-none items-center justify-center rounded-full bg-white text-[12px] font-extrabold text-gray-900 ring-1 ring-gray-300">{i + 1}</span>
-                <span>
-                  <b className="text-gray-900">{t}</b>
-                  <span className="block text-gray-600">{d}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
-          </div>
+          <GettingStarted />
         </div>
       </section>
 

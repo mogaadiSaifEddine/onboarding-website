@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 import { CURRENCY, plans } from "@/lib/site";
 import { Check } from "./ui";
 
-export function PricingTable({ heading }: { heading?: ReactNode }) {
+export function PricingTable({ heading, plansHeading }: { heading?: ReactNode; plansHeading?: string }) {
   const [yearly, setYearly] = useState(true);
   return (
     <div>
@@ -28,6 +28,7 @@ export function PricingTable({ heading }: { heading?: ReactNode }) {
           ))}
         </div>
       </div>
+      {plansHeading && <h2 className="sr-only">{plansHeading}</h2>}
       <div className="mt-10 grid gap-6 pt-3 lg:grid-cols-3">
         {plans.map((p) => {
           const price = yearly ? p.yearlyPerMonth : p.monthly;

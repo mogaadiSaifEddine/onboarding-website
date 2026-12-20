@@ -125,34 +125,6 @@ export function Footer() {
   );
 }
 
-/** Section title in the "statement. *lighter clause.*" pattern. */
-export function SectionTitle({
-  eyebrow,
-  title,
-  accent,
-  intro,
-  center = true,
-  as: H = "h2",
-}: {
-  eyebrow?: string;
-  title: string;
-  accent?: string;
-  intro?: ReactNode;
-  center?: boolean;
-  as?: "h1" | "h2";
-}) {
-  return (
-    <div className={center ? "mx-auto max-w-3xl text-center" : "max-w-2xl"}>
-      {eyebrow && <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-brand-600">{eyebrow}</p>}
-      <H className={`mt-3 font-extrabold text-gray-900 ${H === "h1" ? "text-4xl sm:text-6xl" : "text-3xl sm:text-[2.6rem] sm:leading-[1.1]"}`}>
-        {title} {accent && <span className="accent">{accent}</span>}
-      </H>
-      <div className={`mt-5 h-1 w-14 rounded-full bg-gradient-to-r from-brand-400 to-brand-700 ${center ? "mx-auto" : ""}`} aria-hidden />
-      {intro && <p className="mt-5 text-lg leading-relaxed text-gray-600">{intro}</p>}
-    </div>
-  );
-}
-
 export function Check() {
   return (
     <svg viewBox="0 0 20 20" className="mt-0.5 h-5 w-5 flex-none text-brand-500" aria-hidden>
