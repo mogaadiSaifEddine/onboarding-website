@@ -242,3 +242,37 @@ details[open] .faq-plus { transform: rotate(45deg); }
     }
   }
 }
+
+
+/* ---------- Demo reel: scroll down, the recordings slide sideways ----------
+   Default: the tabbed demo panel. With scroll-driven animations (and no
+   reduced-motion preference) the section pins under the header and its own
+   view timeline (contain range) moves the track one clip at a time, holding
+   on each. Pills and a small bar show where you are. */
+.demo-reel { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .demo-tabs { display: none; }
+    .demo-reel { display: block; }
+    .reel { view-timeline: --reel; height: calc(var(--n) * 65vh + 100vh); }
+    .reel-sticky { position: sticky; top: 4rem; height: calc(100svh - 4rem); display: flex; flex-direction: column; justify-content: center; gap: 1rem; padding-block: 1rem; }
+    .reel-window { overflow: hidden; }
+    .reel-track { display: flex; width: calc(var(--n) * 100%); animation: reel-x linear both; animation-timeline: --reel; animation-range: contain; }
+    .reel-slide { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; align-items: center; padding-inline: 1.25rem; }
+    .reel-frame { width: min(100%, 72rem, calc((100svh - 17rem) * 11 / 7)); }
+    .reel-bar > div { scale: 0 1; animation: grow-x linear both; animation-timeline: --reel; animation-range: contain; }
+    @keyframes reel-x { 0%, 4% { translate: calc(-100% / 6 * 0) 0; } 16%, 24% { translate: calc(-100% / 6 * 1) 0; } 36%, 44% { translate: calc(-100% / 6 * 2) 0; } 56%, 64% { translate: calc(-100% / 6 * 3) 0; } 76%, 84% { translate: calc(-100% / 6 * 4) 0; } 96%, 100% { translate: calc(-100% / 6 * 5) 0; } }
+    @keyframes pill-0 { 0% { background-color: var(--color-gray-900); color: #fff; } 8% { background-color: var(--color-gray-900); color: #fff; } 12% { background-color: #fff; color: var(--color-gray-700); } 100% { background-color: #fff; color: var(--color-gray-700); } }
+    .reel-pill:nth-child(1) { animation: pill-0 linear both; animation-timeline: --reel; animation-range: contain; }
+    @keyframes pill-1 { 0% { background-color: #fff; color: var(--color-gray-700); } 8% { background-color: #fff; color: var(--color-gray-700); } 12% { background-color: var(--color-gray-900); color: #fff; } 28% { background-color: var(--color-gray-900); color: #fff; } 32% { background-color: #fff; color: var(--color-gray-700); } 100% { background-color: #fff; color: var(--color-gray-700); } }
+    .reel-pill:nth-child(2) { animation: pill-1 linear both; animation-timeline: --reel; animation-range: contain; }
+    @keyframes pill-2 { 0% { background-color: #fff; color: var(--color-gray-700); } 28% { background-color: #fff; color: var(--color-gray-700); } 32% { background-color: var(--color-gray-900); color: #fff; } 48% { background-color: var(--color-gray-900); color: #fff; } 52% { background-color: #fff; color: var(--color-gray-700); } 100% { background-color: #fff; color: var(--color-gray-700); } }
+    .reel-pill:nth-child(3) { animation: pill-2 linear both; animation-timeline: --reel; animation-range: contain; }
+    @keyframes pill-3 { 0% { background-color: #fff; color: var(--color-gray-700); } 48% { background-color: #fff; color: var(--color-gray-700); } 52% { background-color: var(--color-gray-900); color: #fff; } 68% { background-color: var(--color-gray-900); color: #fff; } 72% { background-color: #fff; color: var(--color-gray-700); } 100% { background-color: #fff; color: var(--color-gray-700); } }
+    .reel-pill:nth-child(4) { animation: pill-3 linear both; animation-timeline: --reel; animation-range: contain; }
+    @keyframes pill-4 { 0% { background-color: #fff; color: var(--color-gray-700); } 68% { background-color: #fff; color: var(--color-gray-700); } 72% { background-color: var(--color-gray-900); color: #fff; } 88% { background-color: var(--color-gray-900); color: #fff; } 92% { background-color: #fff; color: var(--color-gray-700); } 100% { background-color: #fff; color: var(--color-gray-700); } }
+    .reel-pill:nth-child(5) { animation: pill-4 linear both; animation-timeline: --reel; animation-range: contain; }
+    @keyframes pill-5 { 0% { background-color: #fff; color: var(--color-gray-700); } 88% { background-color: #fff; color: var(--color-gray-700); } 92% { background-color: var(--color-gray-900); color: #fff; } 100% { background-color: var(--color-gray-900); color: #fff; } }
+    .reel-pill:nth-child(6) { animation: pill-5 linear both; animation-timeline: --reel; animation-range: contain; }
+  }
+}

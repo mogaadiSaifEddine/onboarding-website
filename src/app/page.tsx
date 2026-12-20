@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FeatureCard, Headline, Panel } from "@/components/blocks";
 import { DemoTabs, type DemoTab } from "@/components/demo-tabs";
 import { HowItWorks } from "@/components/how-it-works";
+import { DemoReel } from "@/components/demo-reel";
 import { HeroMock } from "@/components/hero-mock";
 import { Check, ClosingCta, Faq, IconTile, JsonLd } from "@/components/ui";
 import { competitors } from "@/lib/competitors";
@@ -96,12 +97,15 @@ export default function Home() {
       </section>
 
       {/* DEMO */}
-      <section id="demo" className="px-5 pb-6">
-        <div className="mx-auto max-w-6xl">
+      <section id="demo" className="pb-6">
+        <div className="demo-tabs mx-auto max-w-6xl px-5">
           <Panel>
             <DemoTabs tabs={demos} />
           </Panel>
-          <p className="mt-3 text-center text-[13px] text-gray-500">Real recordings: every clip is a guide built in the dashboard and running on a sample app.</p>
+          <p className="mt-3 text-center text-[13px] text-gray-600">Real recordings: every clip is a guide built in the dashboard and running on a sample app.</p>
+        </div>
+        <div className="demo-reel">
+          <DemoReel tabs={demos} />
         </div>
       </section>
 
