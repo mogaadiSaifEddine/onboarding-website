@@ -190,7 +190,7 @@ export function DemoVideo({ src, label, url = "app.example.com" }: { src: string
           <i className="h-2.5 w-2.5 rounded-full bg-gray-300" />
           <i className="h-2.5 w-2.5 rounded-full bg-gray-300" />
         </span>
-        <span className="mx-auto rounded bg-white px-3 py-0.5 font-mono text-[11px] text-gray-500 ring-1 ring-gray-200">{url}</span>
+        <span className="mx-auto rounded bg-white px-3 py-0.5 font-mono text-[11px] text-gray-600 ring-1 ring-gray-200">{url}</span>
       </div>
       <DemoClip src={src} label={label} />
       <figcaption className="sr-only">{label}</figcaption>

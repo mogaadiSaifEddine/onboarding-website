@@ -11,7 +11,7 @@ export function HeroMock() {
               <i className="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]" />
               <i className="h-2.5 w-2.5 rounded-full bg-[#28c941]" />
             </span>
-            <span className="mx-auto rounded bg-white px-3 py-0.5 font-mono text-[11px] text-gray-500 ring-1 ring-gray-200">app.acme.io/projects</span>
+            <span className="mx-auto rounded bg-white px-3 py-0.5 font-mono text-[11px] text-gray-600 ring-1 ring-gray-200">app.acme.io/projects</span>
           </div>
           <div className="grid min-h-[250px] grid-cols-[120px_1fr] sm:min-h-[330px] text-[12px] max-sm:grid-cols-1">
             <aside className="border-r border-gray-100 bg-gray-50/70 p-3 max-sm:hidden">

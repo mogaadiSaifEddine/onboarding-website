@@ -81,7 +81,7 @@ details[open] .faq-plus { transform: rotate(45deg); }
 @keyframes lift-in { from { translate: 0 40px; } }
 @keyframes hero-visual { from { opacity: 0; translate: 0 90px; scale: .9; transform: perspective(1400px) rotateX(22deg); } }
 @keyframes rise { from { opacity: 0; translate: 0 80px; scale: .9; } }
-@keyframes zoom-in { from { opacity: 0; translate: 0 60px; scale: .82; } }
+@keyframes zoom-in { from { translate: 0 80px; scale: .8; } }
 @keyframes pop { from { opacity: 0; scale: .3; } 70% { scale: 1.12; } }
 @keyframes grow-x { to { scale: 1 1; } }
 @keyframes header-shadow { to { opacity: 1; } }
