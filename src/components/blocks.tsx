@@ -164,25 +164,39 @@ export function PatternArt({ slug }: { slug: string }) {
       );
     case "session-replay":
       return frame(
-        <div className="w-60 overflow-hidden rounded-xl bg-white shadow-[0_14px_34px_-12px_rgb(20_21_43/0.35)] ring-1 ring-gray-200">
-          <div className="relative h-20 bg-gray-50 p-3">
-            <div className="text-[11px]"><div className="font-extrabold text-gray-900">Export a report</div><div className="mt-1 w-36 rounded border border-gray-200 bg-white px-1.5 font-mono text-[10px] text-gray-700">**********</div></div>
-            <span className="absolute left-24 top-10 text-[15px] leading-none">➚</span>
-            <span className="absolute left-[7.2rem] top-[3.1rem] h-5 w-5 rounded-full bg-red-500/25 ring-2 ring-red-500" />
+        <div className="w-64 overflow-hidden rounded-xl bg-white text-[10px] shadow-[0_14px_34px_-12px_rgb(20_21_43/0.35)] ring-1 ring-gray-200">
+          <div className="flex items-center justify-between border-b border-gray-100 px-2.5 py-1.5">
+            <span className="font-bold text-gray-900">Anna K. · Acme</span>
+            <span className="rounded-full bg-red-50 px-1.5 font-semibold text-red-700">2 rage clicks</span>
           </div>
-          <div className="flex items-center gap-2 border-t border-gray-100 px-3 py-2">
-            <span className="text-[10px] font-bold text-gray-900">▶</span>
-            <div className="relative h-1.5 flex-1 rounded-full bg-gray-200">
-              <div className="h-full w-[45%] rounded-full bg-brand-500" />
-              <i className="absolute -top-1 left-[30%] h-3.5 w-1 rounded bg-red-600" />
-              <i className="absolute -top-1 left-[62%] h-3.5 w-1 rounded bg-amber-500" />
-              <i className="absolute -top-1 left-[80%] h-3.5 w-1 rounded bg-brand-700" />
+          <div className="relative flex items-center justify-between bg-gray-50 px-3 py-2.5">
+            <div>
+              <div className="text-[11px] font-extrabold text-gray-900">Export a report</div>
+              <div className="mt-0.5 font-mono text-gray-600">Name: ••••••••••</div>
             </div>
-            <span className="font-mono text-[10px] text-gray-600">2×</span>
+            <span className="relative mr-2 rounded-md bg-gray-900 px-2 py-1 text-[10px] font-bold text-white">
+              Export report
+              <span className="absolute -bottom-2.5 -right-2.5 h-5 w-5 rounded-full bg-red-500/15 ring-2 ring-red-500/80" />
+              <span className="absolute -bottom-4.5 -right-4.5 h-9 w-9 rounded-full ring-1 ring-red-400/40" />
+              <svg viewBox="0 0 16 16" className="absolute -bottom-2.5 -right-3 h-3.5 w-3.5 drop-shadow">
+                <path d="M2 1l11 6.5-4.6 1.1L6.5 13z" fill="#14152b" stroke="#fff" strokeWidth="1.2" strokeLinejoin="round" />
+              </svg>
+            </span>
           </div>
-          <div className="flex gap-1.5 px-3 pb-2.5 text-[10px] font-bold">
-            <span className="rounded bg-red-50 px-1.5 py-0.5 text-red-700">Rage click</span>
-            <span className="rounded bg-amber-50 px-1.5 py-0.5 text-amber-800">POST 500</span>
+          <div className="flex items-center gap-2 px-2.5 pt-2">
+            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-brand-600 text-[7px] text-white">❚❚</span>
+            <div className="relative h-1 flex-1 rounded-full bg-gray-200">
+              <div className="h-full w-[68%] rounded-full bg-brand-500" />
+              <i className="absolute -top-1 left-[51%] h-3 w-0.5 rounded bg-rose-700" />
+              <i className="absolute -top-1 left-[57%] h-3 w-0.5 rounded bg-amber-500" />
+              <i className="absolute -top-1 left-[68%] h-3 w-0.5 rounded bg-red-500" />
+              <i className="absolute -top-1 left-[88%] h-3 w-0.5 rounded bg-red-500" />
+            </div>
+            <span className="font-mono text-gray-600">0:11</span>
+          </div>
+          <div className="space-y-0.5 px-2.5 py-2 font-mono">
+            <div className="flex items-center gap-1.5 text-gray-700"><span className="text-gray-500">0:09</span><i className="h-1.5 w-1.5 rounded-full bg-rose-700" />POST /api/reports/export <b className="ml-auto text-rose-700">500</b></div>
+            <div className="flex items-center gap-1.5 rounded bg-brand-50 text-gray-900"><span className="text-gray-500">0:11</span><i className="h-1.5 w-1.5 rounded-full bg-red-500" />Rage click</div>
           </div>
         </div>,
       );
