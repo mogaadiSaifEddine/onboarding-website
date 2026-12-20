@@ -9,8 +9,11 @@ export const SITE_DESCRIPTION =
 // The site's own address: NEXT_PUBLIC_SITE_URL, else Vercel's production domain
 // (worked out in next.config.ts). Drives canonicals, sitemap and social images.
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://onboarding-website-three.vercel.app").replace(/\/$/, "");
-// The app people sign up for, log into and read the docs of.
-export const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://guides.locatify.com").replace(/\/$/, "");
+// The app's dashboard. Sign-up, log-in and docs live at the root of the same host.
+export const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://user-guider.vercel.app/app").replace(/\/$/, "");
+export const APP_ORIGIN = new URL(APP_URL).origin;
+/** The dashboard address without the scheme, for decorative browser bars. */
+export const APP_ADDRESS = APP_URL.replace(/^https?:\/\//, "");
 
 // IndexNow key (public by design: served at /<key>.txt so Bing, Yandex and others can
 // check that pings come from this site). See scripts/indexnow.mjs.
@@ -20,12 +23,12 @@ export const INDEXNOW_KEY = "f633f003a1c10ee3383dc80051df2087";
 export const CONTENT_UPDATED = "2026-12-20";
 
 export const links = {
-  signup: `${APP_URL}/signup`,
-  login: `${APP_URL}/login`,
-  docs: `${APP_URL}/docs`,
-  install: `${APP_URL}/docs/install`,
-  quickStart: `${APP_URL}/docs/quick-start`,
-  importUserGuiding: `${APP_URL}/docs/import-userguiding`,
+  signup: `${APP_ORIGIN}/signup`,
+  login: `${APP_ORIGIN}/login`,
+  docs: `${APP_ORIGIN}/docs`,
+  install: `${APP_ORIGIN}/docs/install`,
+  quickStart: `${APP_ORIGIN}/docs/quick-start`,
+  importUserGuiding: `${APP_ORIGIN}/docs/import-userguiding`,
 };
 
 export const nav: { label: string; href: string }[] = [

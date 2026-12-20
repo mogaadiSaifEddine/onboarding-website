@@ -17,7 +17,7 @@ Deploy the `out/` folder to any static host (Vercel, Netlify, Cloudflare Pages, 
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical domain of this site — used for canonical URLs, sitemap, robots, OG tags. **Set before launch.** |
-| `NEXT_PUBLIC_APP_URL` | Where the app runs; sign-up, log-in and docs links point there. |
+| `NEXT_PUBLIC_APP_URL` | The app's dashboard URL (e.g. `https://user-guider.vercel.app/app`). Sign-up, log-in and docs links use its host. |
 
 ## Pages
 

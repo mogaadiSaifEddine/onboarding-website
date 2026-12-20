@@ -22,7 +22,7 @@ export function Headline({
   dark?: boolean;
 }) {
   return (
-    <div className={`${H === "h2" ? "reveal" : ""} ${className}`}>
+    <div className={`${H === "h2" ? "reveal-stack" : ""} ${className}`}>
       {eyebrow && (
         <p className={`flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.16em] ${dark ? "text-brand-300" : "text-brand-600"}`}>
           <span className="beacon ml-1.5 mr-1 !h-2 !w-2" aria-hidden /> {eyebrow}
@@ -63,7 +63,7 @@ export function DefRows({ rows, dark = false }: { rows: [string, ReactNode][]; d
 /** Soft violet panel that frames a product visual. */
 export function Panel({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`relative overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-brand-100 via-[#eef0ff] to-[#e6f0ff] p-6 ring-1 ring-brand-200/60 sm:p-10 ${className}`}>
+    <div className={`reveal-zoom relative overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-brand-100 via-[#eef0ff] to-[#e6f0ff] p-6 ring-1 ring-brand-200/60 sm:p-10 ${className}`}>
       <div className="grid-bg pointer-events-none absolute inset-0 opacity-60" aria-hidden />
       <div className="relative">{children}</div>
     </div>

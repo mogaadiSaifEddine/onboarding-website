@@ -3,7 +3,7 @@ import { DefRows, FeatureCard, Headline, LiveChip, PageHero, Panel, PatternArt, 
 import { Breadcrumbs, Check, ClosingCta, DemoVideo, Faq, JsonLd } from "@/components/ui";
 import { featureBySlug, features } from "@/lib/features";
 import { breadcrumbLd, faqLd, pageMeta, videoLd } from "@/lib/seo";
-import { APP_URL, SITE_NAME, links } from "@/lib/site";
+import { SITE_NAME, links } from "@/lib/site";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -39,7 +39,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
             <a href={links.signup} className="btn btn-primary">
               Start free
             </a>
-            <a href={`${APP_URL}/docs/${f.docs}`} className="btn btn-ghost">
+            <a href={`${links.docs}/${f.docs}`} className="btn btn-ghost">
               Read the docs
             </a>
           </>

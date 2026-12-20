@@ -6,7 +6,7 @@ import { Check, ClosingCta, Faq, IconTile, JsonLd } from "@/components/ui";
 import { competitors } from "@/lib/competitors";
 import { features, guideTypes, platformFeatures } from "@/lib/features";
 import { faqLd, organizationLd, pageMeta, videoLd } from "@/lib/seo";
-import { APP_URL, CURRENCY, SITE_DESCRIPTION, SITE_NAME, SITE_URL, faq, links, plans } from "@/lib/site";
+import { APP_ADDRESS, CURRENCY, SITE_DESCRIPTION, SITE_NAME, SITE_URL, faq, links, plans } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: `${SITE_NAME}: No-Code User Onboarding & Product Tours`,
@@ -22,7 +22,7 @@ const demos: DemoTab[] = [
   { id: "hints", label: "Banner & hotspots", src: "/media/hints.webm", caption: "A release banner and two hotspots", alt: "A banner and two hotspots in a sample app" },
   { id: "survey", label: "Survey", src: "/media/survey.webm", caption: "NPS plus a follow-up question", alt: "An NPS survey answered in a sample app" },
   { id: "help", label: "Help center", src: "/media/help.webm", caption: "Search answers without leaving the page", alt: "Searching the in-app help center in a sample app" },
-  { id: "replay", label: "Session replay", src: "/media/replay.webm", caption: "A real recording: failed export, then rage clicks", url: `${new URL(APP_URL).host}/replays`, alt: "A real session replay: a failed export, the error it caused and the rage clicks that followed" },
+  { id: "replay", label: "Session replay", src: "/media/replay.webm", caption: "A real recording: failed export, then rage clicks", url: `${APP_ADDRESS}/replays`, alt: "A real session replay: a failed export, the error it caused and the rage clicks that followed" },
 ];
 
 const stats: [string, string][] = [
@@ -110,7 +110,7 @@ export default function Home() {
           {stats.map(([n, l], i) => (
             <div key={l} className={`flex flex-col-reverse justify-end px-5 py-8 md:py-10 ${i ? "md:border-l" : ""} ${i % 2 ? "border-l" : ""} border-gray-200`}>
               <dt className="mt-2 max-w-[13rem] text-[14px] leading-snug text-gray-600">{l}</dt>
-              <dd className="text-5xl font-extrabold text-gray-900 sm:text-6xl">{n}</dd>
+              <dd className="stat-num text-5xl font-extrabold text-gray-900 sm:text-6xl">{n}</dd>
             </div>
           ))}
         </dl>
