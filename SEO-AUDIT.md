@@ -103,3 +103,24 @@ between pages, Lighthouse (mobile) on the live deployment, and HTTP checks of ev
 - [x] Search Console / Bing verification meta tags from `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION`.
 - [x] IndexNow key file, `npm run indexnow`, and a GitHub workflow that pings after each production deploy.
 - [ ] Owner action: verify the site in Search Console and Bing Webmaster Tools and submit the sitemap.
+
+---
+
+# Third audit (live site, 2026-12-20)
+
+**Pages analyzed**: 33 + 404. **Score**: 93/100 (was 88).
+
+Fixed in this round:
+- [x] Demo videos had no structured data: `VideoObject` (name, description, thumbnail, duration, upload
+  date) on the 7 feature pages with a clip and on the homepage, so they can show in video results.
+- [x] Pricing had no offer data: `SoftwareApplication` with an `Offer` per priced plan.
+- [x] Homepage software data had no image: `image` and `screenshot` added.
+- [x] Decorative browser-bar label still showed the placeholder domain; it now shows the app's host.
+- [x] 404 page linked only to the homepage: now also links to features, product tours, session replay,
+  pricing and alternatives.
+- [x] Body text under 16px on phones (DefRows descriptions, pricing lists and blurbs): raised to 16px / 15px.
+
+Still open (owner decisions):
+- [ ] "Talk to us" CTA emails `hello@useronboarder.com`, a domain that can't receive mail. Left as is (CTA links unchanged on request).
+- [ ] Software rich results in Google need real `aggregateRating` / reviews; add them once you have genuine reviews (never invent them).
+- [ ] Verify the site in Search Console and Bing Webmaster Tools; add `sameAs` once social profiles exist.

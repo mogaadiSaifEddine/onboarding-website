@@ -2,8 +2,8 @@ import { notFound } from "next/navigation";
 import { DefRows, FeatureCard, Headline, LiveChip, PageHero, Panel, PatternArt, SnippetChip, Split, StepCards, TargetChip } from "@/components/blocks";
 import { Breadcrumbs, Check, ClosingCta, DemoVideo, Faq, JsonLd } from "@/components/ui";
 import { featureBySlug, features } from "@/lib/features";
-import { breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
-import { APP_URL, links } from "@/lib/site";
+import { breadcrumbLd, faqLd, pageMeta, videoLd } from "@/lib/seo";
+import { APP_URL, SITE_NAME, links } from "@/lib/site";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -26,6 +26,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
     <>
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Features", path: "/features/" }, { name: f.name, path }])} />
       <JsonLd data={faqLd(f.faq)} />
+      {f.video && <JsonLd data={videoLd({ src: f.video.src, name: `${f.name} demo`, description: `${f.video.label}. Recorded in ${SITE_NAME}.` })} />}
 
       <PageHero
         crumbs={<Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Features", href: "/features/" }, { name: f.name }]} />}

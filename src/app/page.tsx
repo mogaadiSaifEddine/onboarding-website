@@ -5,8 +5,8 @@ import { HeroMock } from "@/components/hero-mock";
 import { Check, ClosingCta, Faq, IconTile, JsonLd } from "@/components/ui";
 import { competitors } from "@/lib/competitors";
 import { features, guideTypes, platformFeatures } from "@/lib/features";
-import { faqLd, organizationLd, pageMeta } from "@/lib/seo";
-import { CURRENCY, SITE_DESCRIPTION, SITE_NAME, SITE_URL, faq, links, plans } from "@/lib/site";
+import { faqLd, organizationLd, pageMeta, videoLd } from "@/lib/seo";
+import { APP_URL, CURRENCY, SITE_DESCRIPTION, SITE_NAME, SITE_URL, faq, links, plans } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: `${SITE_NAME}: No-Code User Onboarding & Product Tours`,
@@ -22,7 +22,7 @@ const demos: DemoTab[] = [
   { id: "hints", label: "Banner & hotspots", src: "/media/hints.webm", caption: "A release banner and two hotspots", alt: "A banner and two hotspots in a sample app" },
   { id: "survey", label: "Survey", src: "/media/survey.webm", caption: "NPS plus a follow-up question", alt: "An NPS survey answered in a sample app" },
   { id: "help", label: "Help center", src: "/media/help.webm", caption: "Search answers without leaving the page", alt: "Searching the in-app help center in a sample app" },
-  { id: "replay", label: "Session replay", src: "/media/replay.webm", caption: "A real recording: failed export, then rage clicks", url: "app.useronboarder.com/replays", alt: "A real session replay: a failed export, the error it caused and the rage clicks that followed" },
+  { id: "replay", label: "Session replay", src: "/media/replay.webm", caption: "A real recording: failed export, then rage clicks", url: `${new URL(APP_URL).host}/replays`, alt: "A real session replay: a failed export, the error it caused and the rage clicks that followed" },
 ];
 
 const stats: [string, string][] = [
@@ -53,12 +53,15 @@ export default function Home() {
               description: SITE_DESCRIPTION,
               url: SITE_URL,
               featureList: features.map((f) => f.name),
+              image: `${SITE_URL}/og/home.png`,
+              screenshot: `${SITE_URL}/media/tour.webp`,
               offers: { "@type": "AggregateOffer", priceCurrency: CURRENCY === "€" ? "EUR" : "USD", lowPrice: "0", highPrice: String(growth?.monthly ?? 0), offerCount: plans.length },
             },
           ],
         }}
       />
       <JsonLd data={faqLd(faq)} />
+      <JsonLd data={videoLd({ src: demos[0].src, name: `${SITE_NAME} product tour demo`, description: `${demos[0].alt}. Recorded in ${SITE_NAME}.` })} />
 
       {/* HERO */}
       <section className="relative overflow-hidden bg-gradient-to-b from-[#f3f0ff] to-[#fbfbfd] px-5 pb-20 pt-14 sm:pt-20">

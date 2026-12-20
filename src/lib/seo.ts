@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ogImagePath } from "./og-pages";
-import { SITE_NAME, SITE_URL } from "./site";
+import { CONTENT_UPDATED, SITE_NAME, SITE_URL } from "./site";
 
 // Builds per-page metadata: unique title + description, a canonical URL and
 // matching Open Graph / Twitter cards. Next replaces (not merges) a parent's
@@ -47,5 +47,23 @@ export function faqLd(items: { q: string; a: string }[]) {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
+}
+
+// Clip lengths in seconds (public/media/*.webm), for VideoObject.duration.
+const clipSeconds: Record<string, number> = { tour: 14, checklist: 13, hints: 10, survey: 11, help: 11, replay: 17 };
+
+/** schema.org VideoObject for a demo clip, so it can show in video results. */
+export function videoLd({ src, name, description }: { src: string; name: string; description: string }) {
+  const id = src.replace(/^.*\/|\.webm$/g, "");
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name,
+    description,
+    thumbnailUrl: `${SITE_URL}${src.replace(/\.webm$/, ".webp")}`,
+    contentUrl: `${SITE_URL}${src}`,
+    uploadDate: CONTENT_UPDATED,
+    duration: `PT${clipSeconds[id] ?? 12}S`,
   };
 }

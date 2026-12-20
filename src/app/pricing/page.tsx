@@ -2,6 +2,7 @@ import { PricingTable } from "@/components/pricing";
 import { GettingStarted, Headline } from "@/components/blocks";
 import { Breadcrumbs, ClosingCta, Faq, JsonLd } from "@/components/ui";
 import { breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
+import { CURRENCY, SITE_NAME, SITE_URL, plans } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Pricing: Free Plan, Growth and Self-Hosted",
@@ -21,6 +22,28 @@ export default function PricingPage() {
     <>
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing/" }])} />
       <JsonLd data={faqLd(pricingFaq)} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: SITE_NAME,
+          applicationCategory: "BusinessApplication",
+          operatingSystem: "Web",
+          url: SITE_URL,
+          image: `${SITE_URL}/og/pricing.png`,
+          offers: plans
+            .filter((p) => typeof p.monthly === "number")
+            .map((p) => ({
+              "@type": "Offer",
+              name: p.name,
+              description: p.blurb,
+              price: String(p.monthly),
+              priceCurrency: CURRENCY === "€" ? "EUR" : "USD",
+              url: `${SITE_URL}/pricing/`,
+              ...(p.monthly ? { priceSpecification: { "@type": "UnitPriceSpecification", price: String(p.monthly), priceCurrency: CURRENCY === "€" ? "EUR" : "USD", unitCode: "MON" } } : {}),
+            })),
+        }}
+      />
       <section className="bg-gradient-to-b from-[#f3f0ff] to-[#fbfbfd] px-5 pb-20 pt-8 sm:pb-28">
         <div className="mx-auto max-w-6xl">
           <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Pricing" }]} />

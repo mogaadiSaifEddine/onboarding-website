@@ -53,7 +53,7 @@ export function DefRows({ rows, dark = false }: { rows: [string, ReactNode][]; d
       {rows.map(([k, v]) => (
         <div key={k} className="grid gap-1 py-4 sm:grid-cols-[150px_1fr] sm:gap-6">
           <dt className={`font-bold ${dark ? "text-white" : "text-gray-900"}`}>{k}</dt>
-          <dd className={`text-[15px] leading-relaxed ${dark ? "text-gray-300" : "text-gray-600"}`}>{v}</dd>
+          <dd className={`text-base leading-relaxed ${dark ? "text-gray-300" : "text-gray-600"}`}>{v}</dd>
         </div>
       ))}
     </dl>

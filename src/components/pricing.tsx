@@ -41,7 +41,7 @@ export function PricingTable({ heading, plansHeading }: { heading?: ReactNode; p
                 <span className={`absolute -top-3 left-8 rounded-full px-3 py-1 text-[12px] font-bold ${p.highlight ? "bg-brand-600 text-white" : "bg-note text-gray-900"}`}>{p.badge}</span>
               )}
               <h3 className="text-xl font-extrabold">{p.name}</h3>
-              <p className={`mt-2 text-[14px] ${p.highlight ? "text-gray-300" : "text-gray-600"}`}>{p.blurb}</p>
+              <p className={`mt-2 text-[15px] ${p.highlight ? "text-gray-300" : "text-gray-600"}`}>{p.blurb}</p>
               <div className="mt-6 flex items-baseline gap-1">
                 {price === null ? (
                   <span className="text-4xl font-extrabold">Custom</span>
@@ -61,7 +61,7 @@ export function PricingTable({ heading, plansHeading }: { heading?: ReactNode; p
               <a href={p.cta.href} className={`btn mt-6 w-full ${p.highlight ? "btn-primary" : "btn-ghost"}`}>
                 {p.cta.label}
               </a>
-              <ul className="mt-8 space-y-3 text-[14px]">
+              <ul className="mt-8 space-y-3 text-base">
                 {p.features.map((f) => (
                   <li key={f} className="flex gap-3">
                     <Check />

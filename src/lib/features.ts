@@ -1,3 +1,4 @@
+import { APP_URL } from "./site";
 // One entry per feature landing page (/features/<slug>/). Each page targets one
 // search intent: its `keyword` drives the title, H1 and meta description.
 
@@ -227,7 +228,7 @@ export const features: Feature[] = [
       "Session replay for web apps: replay real visits with clicks, rage clicks, errors and failed API calls. Typing is masked in the browser. Same snippet as guides.",
     summary: "Replay real visits with clicks, rage clicks, errors and API calls.",
     icon: "replay",
-    video: { src: "/media/replay.webm", label: "A real session replay: a failed export, the error it caused and the rage clicks that followed", url: "app.useronboarder.com/replays" },
+    video: { src: "/media/replay.webm", label: "A real session replay: a failed export, the error it caused and the rage clicks that followed", url: `${new URL(APP_URL).host}/replays` },
     intro:
       "Session replay rebuilds real visits to your app so you can play them back: the pages people opened, where they clicked, what went wrong. It runs through the snippet you already installed — turn it on in settings.",
     points: [
