@@ -52,7 +52,7 @@ p { text-wrap: pretty; }
 :focus-visible { outline: 3px solid var(--color-brand-400); outline-offset: 2px; border-radius: 6px; }
 
 .card { background: #fff; border-radius: 1.25rem; box-shadow: var(--shadow-card); outline: 1px solid var(--color-gray-200); transition: box-shadow .2s, transform .2s; }
-a.card:hover { box-shadow: var(--shadow-card-hover); transform: translateY(-2px); }
+:is(a.card, .card:has(a)):hover { box-shadow: var(--shadow-card-hover); transform: translateY(-3px); }
 
 .sticky-note { background: var(--color-note); box-shadow: 0 10px 25px -10px rgb(80 60 0 / .35); transform: rotate(-2deg); position: relative; }
 .sticky-note::after { content: ""; position: absolute; right: 0; bottom: 0; border-width: 0 0 22px 22px; border-style: solid; border-color: transparent transparent #fbfbfd #efe28d; }
@@ -70,5 +70,51 @@ details[open] .faq-plus { transform: rotate(45deg); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .beacon::after { animation: none; }
-  * { transition: none !important; }
+  /* Keep colour/shadow feedback, drop the movement. */
+  .btn-primary:hover, :is(a.card, .card:has(a)):hover { transform: none; }
+}
+
+/* ---------- Motion (decorative, progressive enhancement) ----------
+   Only opacity and translate/scale, so it stays on the compositor.
+   Without support or with reduced motion, everything is simply shown. */
+@keyframes fade-up { from { opacity: 0; translate: 0 18px; } }
+@keyframes lift-in { from { translate: 0 14px; } }
+@keyframes rise { from { opacity: 0; translate: 0 32px; scale: .98; } }
+@keyframes grow-x { to { scale: 1 1; } }
+@keyframes header-shadow { to { opacity: 1; } }
+
+.site-header::after { content: ""; position: absolute; inset: auto 0 -1px; height: 12px; translate: 0 100%; pointer-events: none;
+  background: linear-gradient(rgb(40 30 90 / .08), transparent); opacity: 0; }
+.scroll-progress { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero: text and visual ease in on load. The h1 only moves (no fade), so LCP isn't delayed. */
+  .hero-grid > :first-child > *:first-child > p { animation: fade-up .7s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-grid > :first-child > *:first-child > p:last-child { animation-delay: .15s; }
+  .hero-grid h1 { animation: lift-in .7s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-grid > :first-child > :not(:first-child) { animation: fade-up .7s .25s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-grid > :first-child > :nth-child(3) { animation-delay: .35s; }
+  .hero-grid > :nth-child(2) { animation: rise .9s .2s cubic-bezier(.2,.7,.2,1) both; }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    /* Section headings, cards and list items rise in as they scroll into view. */
+    .reveal, main .card, main .sticky-note, main details {
+      animation: rise auto cubic-bezier(.2,.7,.2,1) backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    /* Stagger grid columns by offsetting where each one starts. */
+    .grid > :nth-child(3n+2):is(.card, .reveal, .sticky-note) { animation-range: entry 10% entry 95%; }
+    .grid > :nth-child(3n):is(.card, .reveal, .sticky-note) { animation-range: entry 20% cover 30%; }
+    .hero-grid .card, .hero-grid .reveal { animation: none; }
+  }
+
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    /* Reading progress bar under the sticky header. */
+    .scroll-progress { display: block; position: absolute; inset: auto 0 -1px; height: 2px; transform-origin: 0 50%; scale: 0 1;
+      background: linear-gradient(90deg, var(--color-brand-500), var(--color-brand-300));
+      animation: grow-x auto linear both; animation-timeline: scroll(root); }
+    /* Header shadow fades in over the first 80px of scroll. */
+    .site-header::after { animation: header-shadow auto linear both; animation-timeline: scroll(root); animation-range: 0 80px; }
+  }
 }

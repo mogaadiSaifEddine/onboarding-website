@@ -30,7 +30,7 @@ export function Header() {
           See how →
         </Link>
       </aside>
-      <header className="sticky top-0 z-40 border-b border-gray-200/70 bg-[#fbfbfd]/85 backdrop-blur">
+      <header className="site-header sticky top-0 z-40 border-b border-gray-200/70 bg-[#fbfbfd]/85 backdrop-blur">
         <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-5">
           <Link href="/" aria-label={`${SITE_NAME} home`} className="flex min-h-11 items-center">
             <Logo />
@@ -54,6 +54,7 @@ export function Header() {
             <MobileMenu items={nav.concat([{ label: "Log in", href: links.login }])} />
           </div>
         </nav>
+        <div className="scroll-progress" aria-hidden />
       </header>
     </>
   );

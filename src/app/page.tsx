@@ -65,7 +65,7 @@ export default function Home() {
 
       {/* HERO */}
       <section className="relative overflow-hidden bg-gradient-to-b from-[#f3f0ff] to-[#fbfbfd] px-5 pb-20 pt-14 sm:pt-20">
-        <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.05fr_1fr] [&>*]:min-w-0">
+        <div className="hero-grid mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.05fr_1fr] [&>*]:min-w-0">
           <div>
             <Headline
               as="h1"
@@ -166,7 +166,7 @@ export default function Home() {
             {highlights.map((slug) => {
               const f = platformFeatures.find((x) => x.slug === slug)!;
               return (
-                <li key={slug}>
+                <li key={slug} className="reveal">
                   <div className="group relative flex h-full gap-4 rounded-2xl bg-gray-50 p-5 ring-1 ring-gray-200 transition hover:bg-white hover:ring-brand-300 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-brand-500">
                     <IconTile name={f.icon} />
                     <span>

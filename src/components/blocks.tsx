@@ -22,7 +22,7 @@ export function Headline({
   dark?: boolean;
 }) {
   return (
-    <div className={className}>
+    <div className={`${H === "h2" ? "reveal" : ""} ${className}`}>
       {eyebrow && (
         <p className={`flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.16em] ${dark ? "text-brand-300" : "text-brand-600"}`}>
           <span className="beacon ml-1.5 mr-1 !h-2 !w-2" aria-hidden /> {eyebrow}
@@ -375,7 +375,7 @@ export function PageHero({
     <section className="relative overflow-hidden bg-gradient-to-b from-[#f3f0ff] to-[#fbfbfd] px-5 pb-16 pt-8 sm:pb-24">
       <div className="mx-auto max-w-6xl">
         {crumbs}
-        <div className={`mt-8 grid items-center gap-12 sm:mt-12 [&>*]:min-w-0 ${visual ? "lg:grid-cols-[1.05fr_1fr]" : ""}`}>
+        <div className={`hero-grid mt-8 grid items-center gap-12 sm:mt-12 [&>*]:min-w-0 ${visual ? "lg:grid-cols-[1.05fr_1fr]" : ""}`}>
           <div className={visual ? "" : "max-w-3xl"}>
             <Headline as="h1" eyebrow={eyebrow} title={title} accent={accent} intro={intro} />
             {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
