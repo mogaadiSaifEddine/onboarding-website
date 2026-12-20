@@ -245,7 +245,7 @@ export function Breadcrumbs({ items }: { items: { name: string; href?: string }[
           <li key={it.name} className="flex items-center gap-1.5">
             {i > 0 && <span aria-hidden>/</span>}
             {it.href ? (
-              <Link href={it.href} className="inline-flex min-h-11 items-center hover:text-brand-600">
+              <Link href={it.href} className="inline-flex min-h-11 min-w-11 items-center hover:text-brand-600">
                 {it.name}
               </Link>
             ) : (

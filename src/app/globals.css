@@ -44,7 +44,7 @@ p { text-wrap: pretty; }
 /* Two-part headlines: plain statement, then a lighter italic clause. */
 .accent { font-style: italic; font-weight: 500; color: var(--color-brand-600); }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: .75rem; padding: .75rem 1.25rem; font-weight: 700; font-size: .95rem; transition: transform .15s, box-shadow .15s, background-color .15s; }
+.btn { min-height: 2.75rem; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: .75rem; padding: .75rem 1.25rem; font-weight: 700; font-size: .95rem; transition: transform .15s, box-shadow .15s, background-color .15s; }
 .btn-primary { background: linear-gradient(135deg, var(--color-brand-600), var(--color-brand-800)); color: #fff; box-shadow: var(--shadow-brand); }
 .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgb(92 70 240 / 0.4); }
 .btn-ghost { background: #fff; color: var(--color-gray-900); box-shadow: inset 0 0 0 1px var(--color-gray-300); }
@@ -76,13 +76,14 @@ details[open] .faq-plus { transform: rotate(45deg); }
 
 /* ---------- Motion (decorative, progressive enhancement) ----------
    Only opacity, translate, scale and transform, so it stays on the compositor.
+   Content cards and numbers move but never fade, so their text always has full contrast.
    Without support or with reduced motion, everything is simply shown. */
 @keyframes fade-up { from { opacity: 0; translate: 0 32px; } }
 @keyframes lift-in { from { translate: 0 40px; } }
 @keyframes hero-visual { from { opacity: 0; translate: 0 90px; scale: .9; transform: perspective(1400px) rotateX(22deg); } }
-@keyframes rise { from { opacity: 0; translate: 0 64px; scale: .94; } }
+@keyframes rise { from { translate: 0 72px; scale: .92; } }
 @keyframes zoom-in { from { translate: 0 80px; scale: .8; } }
-@keyframes pop { from { opacity: 0; scale: .3; } 70% { scale: 1.12; } }
+@keyframes pop { from { scale: .3; } 70% { scale: 1.12; } }
 @keyframes grow-x { to { scale: 1 1; } }
 @keyframes header-shadow { to { opacity: 1; } }
 @keyframes shine { to { translate: 260% 0; } }
@@ -113,20 +114,22 @@ details[open] .faq-plus { transform: rotate(45deg); }
     .reveal, main .card, main .sticky-note {
       animation: rise auto cubic-bezier(.2,.7,.2,1) backwards;
       animation-timeline: view();
-      animation-range: entry 0% cover 28%;
+      animation-range: entry 0% entry 80%;
     }
     /* Big demo panels zoom up. */
-    main .reveal-zoom { animation: zoom-in auto cubic-bezier(.2,.7,.2,1) backwards; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    main .reveal-zoom { animation: zoom-in auto cubic-bezier(.2,.7,.2,1) backwards; animation-timeline: view(); animation-range: entry 0% entry 100%; }
     /* Stat numbers pop. */
-    .stat-num { animation: pop auto cubic-bezier(.2,.7,.2,1) backwards; animation-timeline: view(); animation-range: entry 20% cover 45%; }
+    .stat-num { animation: pop auto cubic-bezier(.2,.7,.2,1) backwards; animation-timeline: view(); animation-range: entry 0% entry 70%; }
     /* Stagger grid columns by offsetting where each one starts. */
-    .grid > :nth-child(3n+2):is(.card, .reveal, .sticky-note) { animation-range: entry 12% cover 33%; }
-    .grid > :nth-child(3n):is(.card, .reveal, .sticky-note) { animation-range: entry 24% cover 38%; }
-    .grid > :nth-child(4n+2) .stat-num { animation-range: entry 30% cover 52%; }
-    .grid > :nth-child(4n+3) .stat-num { animation-range: entry 40% cover 58%; }
-    .grid > :nth-child(4n) .stat-num { animation-range: entry 50% cover 64%; }
+    .grid > :nth-child(3n+2):is(.card, .reveal, .sticky-note) { animation-range: entry 10% entry 90%; }
+    .grid > :nth-child(3n):is(.card, .reveal, .sticky-note) { animation-range: entry 20% entry 100%; }
+    .grid > :nth-child(4n+2) .stat-num { animation-range: entry 10% entry 80%; }
+    .grid > :nth-child(4n+3) .stat-num { animation-range: entry 20% entry 90%; }
+    .grid > :nth-child(4n) .stat-num { animation-range: entry 30% entry 100%; }
     /* Inside the hero visual nothing scroll-animates: it already animates on load. */
     .hero-grid > * :is(.card, .reveal, .reveal-zoom, .sticky-note) { animation: none; }
+    /* Whatever is on screen when a page opens is shown as is. */
+    main > section:first-of-type :is(.card, .reveal, .reveal-zoom, .sticky-note) { animation: none; }
   }
 
   @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
@@ -179,14 +182,14 @@ details[open] .faq-plus { transform: rotate(45deg); }
 
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    .how { --a: 28vh; timeline-scope: --how-1, --how-2, --how-3; }
+    .how { --a: 50vh; timeline-scope: --how-1, --how-2, --how-3; }
     .how-layout { display: flex; flex-direction: column; }
     .how-steps { display: block; position: relative; padding-left: 1.5rem; }
     /* Rail beside the steps fills as you read. */
     .how-steps::before, .how-steps::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 3px; background: var(--color-gray-200); }
     .how-steps::after { background: linear-gradient(var(--color-brand-600), var(--color-brand-400)); transform-origin: 50% 0;
       animation: rail-fill linear both; animation-timeline: view(); animation-range: cover var(--a) cover calc(100% - 100vh + var(--a)); }
-    .how .how-step { min-height: 62vh; display: flex; align-items: center; background: none; box-shadow: none; outline: none; border-radius: 0; overflow: visible; position: relative;
+    .how .how-step { min-height: 48vh; padding-bottom: 1.5rem; display: flex; align-items: flex-end; background: none; box-shadow: none; outline: none; border-radius: 0; overflow: visible; position: relative;
       animation: none; }
     .how-step:nth-child(1) { view-timeline: --how-1; }
     .how-step:nth-child(2) { view-timeline: --how-2; }
@@ -200,7 +203,7 @@ details[open] .faq-plus { transform: rotate(45deg); }
     .how-text h3 { font-size: 1.6rem; line-height: 1.15; }
 
     /* Phones and tablets: the window sticks under the header, scaled to fit. */
-    .how-stage { display: block; position: sticky; top: 4.25rem; z-index: 1; order: -1; margin: 0 -1.25rem; padding: .75rem 1.25rem 1.25rem;
+    .how-stage { display: block; position: sticky; top: 4rem; z-index: 1; order: -1; margin: 0 -1.25rem; padding: .75rem 1.25rem 1.25rem;
       background: linear-gradient(#fbfbfd 85%, rgb(251 251 253 / 0)); }
     .how-window { width: calc((100vw - 2.5rem) / .6); zoom: .6; }
 
@@ -225,8 +228,7 @@ details[open] .faq-plus { transform: rotate(45deg); }
     .how-goal { animation: pop-in linear both; animation-timeline: --how-3; animation-range: cover calc(var(--a) + 26vh) cover calc(var(--a) + 34vh); }
 
     @media (min-width: 640px) {
-      .how-window { width: auto; max-width: 38rem; margin-inline: auto; zoom: 1; }
-      .how { --a: 22vh; }
+      .how-window { width: calc(min(100vw - 2.5rem, 38rem) / .75); margin-inline: auto; zoom: .75; }
     }
     /* Desktop: window on the right, reading line in the middle of the screen. */
     @media (min-width: 1024px) {
@@ -234,11 +236,11 @@ details[open] .faq-plus { transform: rotate(45deg); }
       .how-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 4.5rem; }
       .how-steps { padding-left: 2.25rem; }
       .how-step::before { left: -2.25rem; }
-      .how .how-step { min-height: 72vh; }
+      .how .how-step { min-height: 72vh; padding-bottom: 0; align-items: center; }
       .how-text h3 { font-size: 2rem; line-height: 1.1; }
       .how-text p:last-child { font-size: 1.125rem; max-width: 28rem; }
       .how-stage { order: 0; top: calc(50vh - 13.5rem); align-self: start; margin: 18vh 0; padding: 0; background: none; }
-      .how-window { max-width: none; }
+      .how-window { width: auto; max-width: none; zoom: 1; }
     }
   }
 }
@@ -256,12 +258,13 @@ details[open] .faq-plus { transform: rotate(45deg); }
     html { scroll-snap-type: y proximity; }
     .demo-tabs { display: none; }
     .demo-reel { display: block; }
-    .reel { --step: 70vh; view-timeline: --reel; position: relative; height: calc((var(--n) - 1) * var(--step) + 100vh); }
+    .reel { --step: 60vh; view-timeline: --reel; position: relative; height: calc((var(--n) - 1) * var(--step) + 100vh); }
     .reel-snap { position: absolute; left: 0; top: calc(var(--k) * var(--step)); height: 1px; width: 1px; scroll-snap-align: start; scroll-margin-top: -5rem; }
     .reel-sticky { position: sticky; top: 4rem; height: calc(100svh - 4rem); display: flex; flex-direction: column; justify-content: center; }
     .reel-window { overflow: hidden; border-radius: 1rem; }
     .reel-track { display: flex; width: calc(var(--n) * 100%); will-change: translate; animation: reel-x linear both; animation-timeline: --reel; animation-range: contain; }
     .reel-slide { flex: 1 0 0; min-width: 0; display: flex; justify-content: center; padding-inline: 2px; }
+    @media (min-width: 1024px) { .reel { --step: 70vh; } }
     .reel-frame { width: min(100%, calc((100svh - 19rem) * 11 / 7)); }
     .reel-bar > div { scale: 0 1; animation: grow-x linear both; animation-timeline: --reel; animation-range: contain; }
     @keyframes reel-x {

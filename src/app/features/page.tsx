@@ -43,12 +43,15 @@ export default function FeaturesPage() {
             {guideTypes.map((f) => (
               <FeatureCard key={f.slug} slug={f.slug} name={f.name} summary={f.intro} href={`/features/${f.slug}/`} />
             ))}
-            <a href="#platform" className="sticky-note flex flex-col justify-center p-7">
+            <div className="sticky-note flex flex-col justify-center p-7">
               <p className="text-[13px] font-bold uppercase tracking-wider text-gray-700">Also in the box</p>
               <p className="mt-3 text-[17px] font-extrabold text-gray-900">
-                Session replay, analytics, a knowledge base, product updates and {platformFeatures.length - 4} more. ↓
+                Session replay, analytics, a knowledge base, product updates and {platformFeatures.length - 4} more.
               </p>
-            </a>
+              <a href="#platform" className="mt-2 inline-flex min-h-11 items-center font-bold text-brand-800 hover:underline after:absolute after:inset-0 after:content-['']">
+                See the platform features ↓
+              </a>
+            </div>
           </div>
         </div>
       </section>
