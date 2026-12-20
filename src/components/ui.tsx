@@ -65,7 +65,7 @@ export function Footer() {
     { title: "Product", items: guideTypes.map((f) => [f.name, `/features/${f.slug}/`] as [string, string]).concat([["All features", "/features/"]]) },
     {
       title: "Platform",
-      items: platformFeatures.map((f) => [f.name, `/features/${f.slug}/`] as [string, string]).concat([["Pricing", "/pricing/"]]),
+      items: platformFeatures.map((f) => [f.name, `/features/${f.slug}/`] as [string, string]).concat([["Self-hosted", "/self-hosted/"], ["Pricing", "/pricing/"]]),
     },
     {
       title: "Alternatives",

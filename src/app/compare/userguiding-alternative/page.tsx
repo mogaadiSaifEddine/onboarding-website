@@ -24,9 +24,33 @@ const rows: [string, string, string][] = [
 ];
 
 const migrateFaq = [
-  { q: "What does the UserGuiding importer bring over?", a: "Guides (tours and modals), checklists and product updates, matched by container id. Help-center articles import separately from UserGuiding, Zendesk or Intercom." },
-  { q: "Do I need to rebuild my selectors?", a: "Imported steps keep their target selectors. Open each tour in the builder to confirm the element is found, then publish." },
+  { q: "What does the UserGuiding importer bring over?", a: "Guides with their modal, tooltip and click-to-continue steps, banners, checklists, product update posts and labels, and optionally your theme. You find it under Guides → Import from UserGuiding. Help-center articles import separately, from UserGuiding, Zendesk or Intercom." },
+  { q: "Is my UserGuiding account changed?", a: "No. UserGuiding has no export button, so the importer reads the same published data UserGuiding's own script loads on your site. Nothing in your UserGuiding account is touched." },
+  { q: "Do I need to rebuild my selectors?", a: "No. Each tooltip step is attached to the most stable of the selectors UserGuiding recorded. Open each guide in the builder to check it; a step with an amber dot needs its element picked again." },
+  { q: "Are imported guides live straight away?", a: "Imported guides are drafts unless you tick “Publish guides that are active in UserGuiding”. Leave that off while the UserGuiding snippet is still on your site, or people will see both." },
+  { q: "What about images hosted by UserGuiding?", a: "Tick “Copy images to User Onboarder” and every image in the selected guides is downloaded and stored with us, so nothing breaks when you cancel UserGuiding." },
   { q: "Can I run both tools during the switch?", a: "Yes, but don't show the same guide in both. Import, check, publish here, then remove the old snippet." },
+];
+
+// From the importer's documentation (content/docs/import-userguiding.md in the app).
+const mapping: [string, string][] = [
+  ["Guide", "Product tour"],
+  ["Modal and tooltip steps", "Modal and tooltip steps, on the same element"],
+  ["Click-to-continue step", "Tooltip that advances when the element is clicked"],
+  ["Text, images, videos, buttons", "Heading, text, image, video and button blocks with the same actions"],
+  ["Start URLs and trigger", "Page rules and automatic or manual start"],
+  ["Frequency and priority", "Show-again setting and priority"],
+  ["Banner", "Banner, with its buttons, position and colors"],
+  ["Checklist", "Checklist; each item ticks off when its guide is completed"],
+  ["Product update posts and labels", "Product updates with their dates, labels and translations"],
+  ["Theme", "Workspace theme (optional)"],
+];
+
+const byHand = [
+  "User segments: imported guides show to every identified user until you add user rules.",
+  "Translations of guides: only the default language comes across. Translate the rest with one-click AI translation.",
+  "Hotspots and surveys: rebuild them in the builder.",
+  "Buttons that run JavaScript, scheduling and a locked checklist order.",
 ];
 
 export default function ComparePage() {
@@ -61,7 +85,7 @@ export default function ComparePage() {
               </div>
               <div className="mt-3 rounded-lg bg-gray-100 px-3 py-2 font-mono text-[12px] text-gray-700">container id · 48213</div>
               <ul className="mt-4 space-y-2.5 text-[13px] font-semibold text-gray-800">
-                {[["Guides", "12"], ["Checklists", "2"], ["Product updates", "9"], ["Help articles", "31"]].map(([k, v]) => (
+                {[["Guides", "12"], ["Checklists", "2"], ["Banners", "3"], ["Product updates", "9"]].map(([k, v]) => (
                   <li key={k} className="flex items-center justify-between">
                     <span className="flex gap-2">
                       <Check /> {k}
@@ -127,6 +151,50 @@ export default function ComparePage() {
       </section>
 
       <section className="bg-white px-5 py-20 sm:py-28">
+        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.4fr_1fr] [&>*]:min-w-0">
+          <div>
+            <Headline eyebrow="The importer" title="What comes across." accent="And what it becomes." />
+            <div tabIndex={0} role="region" aria-label="What the importer converts" className="mt-10 overflow-x-auto rounded-2xl ring-1 ring-gray-200">
+              <table className="w-full min-w-[480px] text-left text-[15px]">
+                <caption className="sr-only">UserGuiding items and what they become in {SITE_NAME}</caption>
+                <thead className="bg-gray-50 text-[13px] uppercase tracking-wider text-gray-600">
+                  <tr>
+                    <th scope="col" className="px-5 py-3.5">In UserGuiding</th>
+                    <th scope="col" className="bg-brand-50 px-5 py-3.5 text-brand-800">In {SITE_NAME}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100">
+                  {mapping.map(([a, b]) => (
+                    <tr key={a}>
+                      <th scope="row" className="px-5 py-3.5 font-semibold text-gray-900">{a}</th>
+                      <td className="bg-brand-50/40 px-5 py-3.5 text-gray-800">{b}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div className="lg:pt-24">
+            <div className="rounded-2xl bg-gray-50 p-7 ring-1 ring-gray-200">
+              <h3 className="text-xl font-extrabold text-gray-900">Worth redoing by hand</h3>
+              <p className="mt-2 leading-relaxed text-gray-600">Each imported guide lists anything it couldn&apos;t bring over, so nothing is lost silently. The usual ones:</p>
+              <ul className="mt-4 space-y-3 leading-relaxed text-gray-700">
+                {byHand.map((t) => (
+                  <li key={t} className="flex gap-2.5">
+                    <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-brand-500" aria-hidden />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <a href={links.importUserGuiding} className="mt-5 inline-flex min-h-11 items-center font-bold text-brand-700 hover:underline">
+                Full import guide →
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-5 py-20 sm:py-28">
         <h2 className="text-center text-[2.1rem] font-extrabold text-gray-900 sm:text-[3rem]">
           Migration <span className="accent">questions.</span>
         </h2>

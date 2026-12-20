@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/features/", 0.9),
     ...features.map((f) => page(`/features/${f.slug}/`, 0.8)),
     page("/pricing/", 0.8),
+    page("/self-hosted/", 0.7),
     page("/compare/", 0.7),
     ...competitors.map((c) => page(`/compare/${c.slug}/`, 0.7)),
   ];

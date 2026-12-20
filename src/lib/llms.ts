@@ -34,6 +34,7 @@ ${features.map((f) => `- [${f.name}](${url(`/features/${f.slug}/`)}): ${f.summar
 - [Home](${url("/")}): overview of every feature, targeting, analytics and FAQ
 - [All features](${url("/features/")})
 - [Pricing](${url("/pricing/")}): Free, Growth and Self-hosted plans
+- [Self-hosted](${url("/self-hosted/")}): run it on your own servers with Docker Compose and your own Postgres
 - [Alternatives](${url("/compare/")}): how ${SITE_NAME} compares with other onboarding tools
 ${competitors.map((c) => `- [${c.name} alternative](${url(`/compare/${c.slug}/`)}): ${c.angle}`).join("\n")}
 

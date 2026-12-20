@@ -69,8 +69,8 @@ export const features: Feature[] = [
     slug: "onboarding-checklists",
     name: "Checklists",
     keyword: "onboarding checklist",
-    title: "Onboarding Checklists That Get Users to First Success",
-    h1: "An onboarding checklist that",
+    title: "In-App Onboarding Checklists for SaaS Products",
+    h1: "An in-app onboarding checklist that",
     h1Accent: "ticks itself off.",
     description:
       "Add an in-app onboarding checklist to your SaaS. Tasks complete automatically from user events and clicks, and each task can launch a guided tour.",
