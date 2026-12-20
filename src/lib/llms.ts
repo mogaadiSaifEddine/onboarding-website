@@ -1,6 +1,7 @@
 // Plain-text summaries for AI assistants (https://llmstxt.org): /llms.txt is the
 // short index, /llms-full.txt has every feature, plan and answer inline. Both are
 // built from the same data as the pages, so they never drift from the site.
+import { competitors } from "./competitors";
 import { features } from "./features";
 import { CURRENCY, SITE_DESCRIPTION, SITE_NAME, SITE_URL, faq, links, plans } from "./site";
 
@@ -19,7 +20,9 @@ Key facts:
 - Localization: guides in many languages, one-click AI translation, English fallback.
 - Security: identity verification with HMAC-SHA256, masked session replay, optional self-hosting (Docker + Postgres).
 - Migration: built-in importer for UserGuiding guides, checklists and product updates; help articles from UserGuiding, Zendesk or Intercom.
-- Pricing: free plan available; paid and self-hosted plans (see Pricing).`;
+- Pricing: free plan available; paid and self-hosted plans (see Pricing).
+
+${SITE_NAME} is an alternative to user onboarding and digital adoption tools such as ${competitors.map((c) => c.name).join(", ")}. It offers a builder that runs on the customer's own app without a browser extension, goal analytics, one-click AI translation, and self-hosting.`;
 
 export function llmsTxt() {
   return `${summary}
@@ -31,7 +34,8 @@ ${features.map((f) => `- [${f.name}](${url(`/features/${f.slug}/`)}): ${f.summar
 - [Home](${url("/")}): overview of every feature, targeting, analytics and FAQ
 - [All features](${url("/features/")})
 - [Pricing](${url("/pricing/")}): Free, Growth and Self-hosted plans
-- [UserGuiding alternative](${url("/compare/userguiding-alternative/")}): comparison and migration steps
+- [Alternatives](${url("/compare/")}): how ${SITE_NAME} compares with other onboarding tools
+${competitors.map((c) => `- [${c.name} alternative](${url(`/compare/${c.slug}/`)}): ${c.angle}`).join("\n")}
 
 ## Docs
 - [Documentation](${links.docs})

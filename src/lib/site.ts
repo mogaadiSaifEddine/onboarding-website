@@ -25,7 +25,7 @@ export const nav: { label: string; href: string }[] = [
   { label: "Targeting", href: "/#targeting" },
   { label: "Analytics", href: "/#analytics" },
   { label: "Pricing", href: "/pricing/" },
-  { label: "Compare", href: "/compare/userguiding-alternative/" },
+  { label: "Alternatives", href: "/compare/" },
   { label: "FAQ", href: "/#faq" },
   { label: "Docs", href: links.docs },
 ];
@@ -120,6 +120,10 @@ export const faq: { q: string; a: string }[] = [
   {
     q: "Can I show guides in several languages?",
     a: "Yes. Write in English, translate every guide with one click using AI, then fix any line by hand. Each user sees guides in their own language, with English as the fallback.",
+  },
+  {
+    q: "Is User Onboarder an alternative to UserGuiding, Userpilot or Appcues?",
+    a: "Yes. User Onboarder is a no-code alternative to user onboarding and digital adoption tools such as UserGuiding, Userpilot, Appcues, Pendo, WalkMe, Whatfix, Chameleon, Userflow and Product Fruits. It covers product tours, checklists, announcements, hotspots, surveys and an in-app help center, builds on your own app without a browser extension, and can be self-hosted.",
   },
   {
     q: "Can I move from UserGuiding?",

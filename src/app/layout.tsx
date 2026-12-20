@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: { default: `${SITE_NAME} — ${SITE_TAGLINE}`, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
-  keywords: ["product tours", "user onboarding", "onboarding checklist", "in-app surveys", "NPS", "digital adoption platform", "UserGuiding alternative", "in-app announcements", "SaaS onboarding"],
+  keywords: ["product tours", "user onboarding", "onboarding checklist", "in-app surveys", "NPS", "digital adoption platform", "UserGuiding alternative", "Userpilot alternative", "Appcues alternative", "Pendo alternative", "WalkMe alternative", "Whatfix alternative", "Chameleon alternative", "Userflow alternative", "Product Fruits alternative", "in-app announcements", "SaaS onboarding"],
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   formatDetection: { telephone: false },
 };

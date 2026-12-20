@@ -27,7 +27,8 @@ Deploy the `out/` folder to any static host (Vercel, Netlify, Cloudflare Pages, 
 | `/features/` | feature overview |
 | `/features/<slug>/` | one page per guide type (product tours, onboarding checklists, announcements, hotspots, NPS surveys, resource center, inline cards) |
 | `/pricing/` | pricing |
-| `/compare/userguiding-alternative/` | "UserGuiding alternative" |
+| `/compare/` | hub: alternatives to onboarding tools |
+| `/compare/<tool>-alternative/` | "UserGuiding / Userpilot / Appcues / Pendo / WalkMe / Whatfix / Chameleon / Userflow / Product Fruits / Intro.js alternative" — list in `src/lib/competitors.ts` (add an entry → new page, sitemap, footer, llms.txt) |
 
 ## SEO built in
 
@@ -50,5 +51,5 @@ Deploy the `out/` folder to any static host (Vercel, Netlify, Cloudflare Pages, 
 - [ ] Real domain in `NEXT_PUBLIC_SITE_URL`, app URL in `NEXT_PUBLIC_APP_URL`
 - [ ] **Pricing is placeholder** — the app has no billing yet. Replace plans in `src/lib/site.ts` and the pricing FAQ in `src/app/pricing/page.tsx`
 - [ ] Contact email (`hello@useronboarder.com` placeholder) in `src/lib/site.ts`
-- [ ] Review the UserGuiding comparison rows in `src/app/compare/userguiding-alternative/page.tsx`
+- [ ] Review the UserGuiding comparison rows in `src/app/compare/userguiding-alternative/page.tsx` and the one-line competitor descriptions in `src/lib/competitors.ts`
 - [ ] Submit the sitemap in Google Search Console

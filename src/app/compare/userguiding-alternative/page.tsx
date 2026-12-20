@@ -32,11 +32,11 @@ export default function ComparePage() {
   const path = "/compare/userguiding-alternative/";
   return (
     <>
-      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "UserGuiding alternative", path }])} />
+      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Compare", path: "/compare/" }, { name: "UserGuiding alternative", path }])} />
       <JsonLd data={faqLd(migrateFaq)} />
       <section className="grid-bg px-5 pb-16 pt-12">
         <div className="mx-auto max-w-6xl">
-          <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Compare" }, { name: "UserGuiding alternative" }]} />
+          <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Compare", href: "/compare/" }, { name: "UserGuiding alternative" }]} />
           <div className="mt-10">
             <SectionTitle
               as="h1"

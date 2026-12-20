@@ -2,6 +2,7 @@ import Link from "next/link";
 import { HeroMock } from "@/components/hero-mock";
 import { PricingTable } from "@/components/pricing";
 import { Check, ClosingCta, DemoVideo, Faq, IconTile, JsonLd, SectionTitle } from "@/components/ui";
+import { competitors } from "@/lib/competitors";
 import { features } from "@/lib/features";
 import { faqLd, organizationLd, pageMeta } from "@/lib/seo";
 import { CURRENCY, SITE_DESCRIPTION, SITE_NAME, SITE_URL, faq, links, plans } from "@/lib/site";
@@ -414,6 +415,25 @@ export default function Home() {
             </div>
           ))}
         </div>
+      </section>
+
+      {/* ALTERNATIVES */}
+      <section id="alternatives" className="px-5 pt-20">
+        <SectionTitle
+          eyebrow="Alternatives"
+          title="Switching from another onboarding tool?"
+          accent="Here's how we compare."
+          intro="User Onboarder is a no-code alternative to the user onboarding and digital adoption tools you already know — with a builder that opens on your own app, and the option to self-host."
+        />
+        <ul className="mx-auto mt-10 flex max-w-5xl flex-wrap justify-center gap-3">
+          {competitors.map((c) => (
+            <li key={c.id}>
+              <Link href={`/compare/${c.slug}/`} className="inline-block rounded-full bg-white px-4 py-2 text-[15px] font-bold text-gray-800 ring-1 ring-gray-200 hover:text-brand-700 hover:ring-brand-300">
+                {c.name} alternative
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* MIGRATE */}

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { IconName } from "@/lib/features";
 import { SITE_NAME, links, nav } from "@/lib/site";
 import { features } from "@/lib/features";
+import { competitors } from "@/lib/competitors";
 
 export function Logo({ className = "" }: { className?: string }) {
   return (
@@ -22,8 +23,8 @@ export function Header() {
       </a>
       <div className="bg-gray-900 px-4 py-2 text-center text-[13px] text-gray-200">
         <span className="mr-2 rounded bg-brand-500 px-1.5 py-0.5 text-[11px] font-bold uppercase text-white">New</span>
-        Moving from UserGuiding? Import your guides in a few clicks.{" "}
-        <Link href="/compare/userguiding-alternative/" className="font-semibold text-white underline-offset-2 hover:underline">
+        Switching from UserGuiding, Userpilot or Appcues? See how we compare.{" "}
+        <Link href="/compare/" className="font-semibold text-white underline-offset-2 hover:underline">
           See how →
         </Link>
       </div>
@@ -85,11 +86,8 @@ export function Footer() {
       ],
     },
     {
-      title: "Compare",
-      items: [
-        ["UserGuiding alternative", "/compare/userguiding-alternative/"],
-        ["Import from UserGuiding", links.importUserGuiding],
-      ],
+      title: "Alternatives",
+      items: competitors.slice(0, 6).map((c) => [`${c.name} alternative`, `/compare/${c.slug}/`] as [string, string]).concat([["All alternatives", "/compare/"]]),
     },
     {
       title: "Developers",
