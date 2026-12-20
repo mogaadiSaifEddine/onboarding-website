@@ -39,7 +39,7 @@ const code: ReactNode[] = [
   <><span className="text-sky-300">&lt;head&gt;</span></>,
   <>{"  "}<span className="text-sky-300">&lt;script</span> <span className="text-violet-300">src</span>=<span className="text-emerald-300">&quot;…/sdk.js&quot;</span> <span className="text-violet-300">defer</span><span className="text-sky-300">&gt;&lt;/script&gt;</span></>,
   <>{"  "}<span className="text-sky-300">&lt;script&gt;</span></>,
-  <>{"    "}<span className="text-gray-500">{"// after sign-in"}</span></>,
+  <>{"    "}<span className="text-gray-400">{"// after sign-in"}</span></>,
   <>{"    "}<span className="text-amber-200">identify</span>(user.id, {"{"} plan: <span className="text-emerald-300">&quot;pro&quot;</span> {"}"})</>,
   <>{"  "}<span className="text-sky-300">&lt;/script&gt;</span></>,
   <><span className="text-sky-300">&lt;/head&gt;</span></>,
@@ -60,7 +60,7 @@ function Stage() {
               <i className="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]" />
               <i className="h-2.5 w-2.5 rounded-full bg-[#28c941]" />
             </span>
-            <span className="mx-auto rounded bg-white px-3 py-0.5 font-mono text-[11px] text-gray-500 ring-1 ring-gray-200">app.acme.io</span>
+            <span className="mx-auto rounded bg-white px-3 py-0.5 font-mono text-[11px] text-gray-700 ring-1 ring-gray-200">app.acme.io</span>
           </div>
 
           {/* Scene 1: the snippet is typed into the app's layout */}
@@ -69,7 +69,7 @@ function Stage() {
             <pre className="font-mono text-[12.5px] leading-7 text-gray-200">
               {code.map((line, i) => (
                 <span key={i} className="how-line block" style={n(i)}>
-                  <span className="mr-4 inline-block w-4 text-right text-gray-600">{i + 1}</span>
+                  <span className="mr-4 inline-block w-4 text-right text-gray-400">{i + 1}</span>
                   {line}
                 </span>
               ))}
